@@ -161,8 +161,10 @@ PEFT의 `disable_adapter()`로 **한 모델에서 base ↔ FT를 즉시 전환**
 code("""ft_model = trainer.model
 ft_model.eval(); ft_model.config.use_cache = True
 
-def gen(question, use_adapter):
-    msgs = [{"role":"system","content":"You are a research assistant specialized in the Science of Science."},
+DEFAULT_SYS = "You are a research assistant specialized in the Science of Science."
+
+def gen(question, use_adapter, system=DEFAULT_SYS):
+    msgs = [{"role":"system","content":system},
             {"role":"user","content":question}]
     text = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
     inp = tok([text], return_tensors="pt").to(ft_model.device)
@@ -184,7 +186,43 @@ for q in QUESTIONS:
     print("\\n[BEFORE (base)]", gen(q, use_adapter=False)[:350])
     print("\\n[AFTER (FT)]  ", gen(q, use_adapter=True)[:350])""")
 
-md("""## 이 커리큘럼이 이렇게 생긴 이유 — 설계 하나하나가 실패의 흔적
+md("""### 미니 실험: 프롬프트 vs FT — "입맛 맞추기"의 두 수단
+
+FT만이 행동을 바꾸는 수단이 아닙니다. 같은 함정 질문을 **세 조건**으로 비교해보세요:
+프롬프트만으로도 꽤 멀리 갑니다 — 그럼 FT는 왜? 아래 결과에서 직접 판단해보세요.
+""")
+
+code("""trap = QUESTIONS[1]   # 존재하지 않는 연구를 묻는 함정 질문
+REFUSE_SYS = DEFAULT_SYS + " If you do not know of such a study or the premise seems wrong, say so clearly — do not guess."
+
+print("[A] base + 기본 프롬프트     ]", gen(trap, use_adapter=False)[:200], "\\n")
+print("[B] base + 거부 지시 프롬프트]", gen(trap, use_adapter=False, system=REFUSE_SYS)[:200], "\\n")
+print("[C] FT   + 기본 프롬프트     ]", gen(trap, use_adapter=True)[:200])""")
+
+md("""**해석 가이드**:
+- [B]가 [A]보다 낫다면 → **입맛 맞추기의 1차 수단은 프롬프트**입니다 (원본 실측: base도
+  거부 지시 프롬프트만으로 정직성 2.0 달성)
+- **셋 다 거부해도 정상입니다** — 명백한 함정은 base도 잡습니다. 원본 실측에서 갈린 지점은
+  더 교묘한 함정과 일관성이었고, 결정적 반례는 반대쪽에 있었습니다: 거부 데이터 **없이**
+  FT한 v1은 [C] 자리에서 무조건 지어냈습니다(정직성 2.0→0.0, LESSONS A8) — FT는 행동을
+  좋게도 나쁘게도 '체화'시킵니다
+- 그럼에도 FT[C]의 가치: 프롬프트 **없이도** 그 행동이 나옴(토큰 절약·프롬프트 누락에 강건),
+  프롬프트로 잘 안 잡히는 **미세 형식 습관**(인용 포맷·출처 표기), 여러 행동의 동시 체화
+
+## FT를 "입맛 조각 도구"로 이해하기 — 각주 셋
+
+> **FT는 답변의 '형(形)'을 조각하고, RAG는 '내용'을 공급한다.**
+> "입맛에 맞게 파인튜닝하면 더 좋다"는 맞되, 세 조건이 붙습니다:
+
+1. **FT는 원하는 입맛만 골라 배우지 않습니다** — 데이터의 행동 분포를 통째로 흡수.
+   "인용하며 답하기"만 넣었더니 "뭐든 무조건 답하기"까지 배운 게 정직성 붕괴(0.00)였습니다.
+   → 원치 않는 상황의 올바른 대응(거부)까지 데이터에 명시할 것
+2. **입맛끼리도 공짜가 아닙니다** — 거부 23%를 넣자 multi-hop 종합 이득을 반납(1.58→1.17).
+   행동에도 예산이 있다 → 트레이드오프를 어려운 평가로 측정할 것
+3. **프롬프트가 먼저, FT는 그다음** — 위 미니 실험이 보여주듯, 되는 건 프롬프트로 먼저.
+   FT는 프롬프트로 부족하거나 일관성·체화가 필요할 때
+
+## 이 커리큘럼이 이렇게 생긴 이유 — 설계 하나하나가 실패의 흔적
 
 지금까지 실행한 셀들의 설정값은 임의가 아니라 **각각 실패 하나씩을 딛고** 정해졌습니다:
 
