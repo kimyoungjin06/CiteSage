@@ -1,0 +1,30 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.env
+
+# Editor / OS
+.ipynb_checkpoints/
+.DS_Store
+*.log
+
+# Large / regeneratable data (rebuild via the fetch+index pipeline).
+# NOTE: no inline comments on pattern lines — git treats them as part of the pattern.
+data/pdfs/
+data/index/
+data/corpus/
+data/train/
+models/
+
+# Kept in-repo (small, reproducible results): data/eval/ and data/viz/
+
+# Workshop build outputs
+workshop/executed_test.ipynb
+workshop/node_modules/

@@ -1,0 +1,8042 @@
+{
+ "k": 40,
+ "clusters": [
+  {
+   "c": 0,
+   "size": 180,
+   "median_year": 2020,
+   "terms": [
+    "access",
+    "open",
+    "publishing",
+    "journals",
+    "impact",
+    "article"
+   ],
+   "top": [
+    {
+     "id": "W2016860460",
+     "t": "The Development of Open Access Journal Publishing from 1993 to 2009",
+     "y": 2011,
+     "cc": 768
+    },
+    {
+     "id": "W2140880926",
+     "t": "Open Access to the Scientific Journal Literature: Situation 2009",
+     "y": 2010,
+     "cc": 530
+    },
+    {
+     "id": "W2023783748",
+     "t": "Open access versus subscription journals: a comparison of scientific impact",
+     "y": 2012,
+     "cc": 480
+    },
+    {
+     "id": "W2115339903",
+     "t": "Anatomy of open access publishing: a study of longitudinal development and internal structure",
+     "y": 2012,
+     "cc": 366
+    },
+    {
+     "id": "W2090174702",
+     "t": "Publication fees in open access publishing: Sources of funding and factors influencing choice of journal",
+     "y": 2011,
+     "cc": 265
+    },
+    {
+     "id": "W2052434321",
+     "t": "A Study of Innovative Features in Scholarly Open Access Journals",
+     "y": 2011,
+     "cc": 82
+    },
+    {
+     "id": "W3092602406",
+     "t": "Who’s writing open access (OA) articles? Characteristics of OA authors at Ph.D.-granting institutions in the United States",
+     "y": 2020,
+     "cc": 74
+    },
+    {
+     "id": "W1587957360",
+     "t": "Patterns of Citations of Open Access and Non‐Open Access Conservation Biology Journal Papers and Book Chapters",
+     "y": 2010,
+     "cc": 74
+    }
+   ],
+   "label": "오픈 액세스 저널 연구",
+   "desc": "1993년부터 2009년까지의 오픈 액세스 저널 성장과 구조, 출판 비용 및 자금원, 저자 특성, 그리고 구독형 저널과의 인용·학술적 영향 비교 등을 다룬 연구들을 의미한다."
+  },
+  {
+   "c": 1,
+   "size": 151,
+   "median_year": 2022,
+   "terms": [
+    "open",
+    "practices",
+    "review",
+    "researchers",
+    "access",
+    "transparency"
+   ],
+   "top": [
+    {
+     "id": "W2463568293",
+     "t": "How open science helps researchers succeed",
+     "y": 2016,
+     "cc": 827
+    },
+    {
+     "id": "W2235693693",
+     "t": "The Peer Reviewers' Openness Initiative: incentivizing open research practices through peer review",
+     "y": 2016,
+     "cc": 309
+    },
+    {
+     "id": "W4385397741",
+     "t": "Philosophy of Open Science",
+     "y": 2023,
+     "cc": 146
+    },
+    {
+     "id": "W2966090140",
+     "t": "Making Open Science Work for Science and Society",
+     "y": 2019,
+     "cc": 134
+    },
+    {
+     "id": "W2969391534",
+     "t": "Open Science Promotes Diverse, Just, and Sustainable Research and Educational Outcomes",
+     "y": 2019,
+     "cc": 60
+    },
+    {
+     "id": "W4205735344",
+     "t": "Promoting Open Science: A Holistic Approach to Changing Behaviour",
+     "y": 2021,
+     "cc": 58
+    },
+    {
+     "id": "W3022665482",
+     "t": "From Open Access to Open Science: The Path From Scientific Reality to Open Scientific Communication",
+     "y": 2020,
+     "cc": 57
+    },
+    {
+     "id": "W2946849875",
+     "t": "The Economic Impacts of Open Science: A Rapid Evidence Assessment",
+     "y": 2019,
+     "cc": 57
+    }
+   ],
+   "label": "오픈 사이언스 실천 및 영향",
+   "desc": "이 연구군은 오픈 사이언스의 철학적 근거와 실천을 촉진하기 위한 행동 변화 전략을 탐구하고, 개방형 접근·투명성이 연구 성과, 다양성, 지속가능성 및 경제적 효과에 미치는 영향을 종합적으로 분석한다."
+  },
+  {
+   "c": 2,
+   "size": 197,
+   "median_year": 2016,
+   "terms": [
+    "authorship",
+    "co-authorship",
+    "networks",
+    "collaboration",
+    "credit",
+    "author"
+   ],
+   "top": [
+    {
+     "id": "W189804332",
+     "t": "Analysing Scientific Networks Through Co-Authorship",
+     "y": 2006,
+     "cc": 810
+    },
+    {
+     "id": "W2167872491",
+     "t": "Co‐Authorship in Management and Organizational Studies: An Empirical and Network Analysis*",
+     "y": 2006,
+     "cc": 768
+    },
+    {
+     "id": "W1559698545",
+     "t": "Coauthorship patterns and trends in the sciences (1980-1998): A bibliometric study with implications for database indexing and search strategies",
+     "y": 2002,
+     "cc": 292
+    },
+    {
+     "id": "W2273395868",
+     "t": "The rise in co-authorship in the social sciences (1980–2013)",
+     "y": 2016,
+     "cc": 259
+    },
+    {
+     "id": "W2037997493",
+     "t": "Collective credit allocation in science",
+     "y": 2014,
+     "cc": 202
+    },
+    {
+     "id": "W2095909306",
+     "t": "Network Effects on Scientific Collaborations",
+     "y": 2013,
+     "cc": 155
+    },
+    {
+     "id": "W1968686188",
+     "t": "A Small World of Citations? The Influence of Collaboration Networks on Citation Practices",
+     "y": 2012,
+     "cc": 138
+    },
+    {
+     "id": "W1728984519",
+     "t": "Coauthorship and citation patterns in the Physical Review",
+     "y": 2013,
+     "cc": 130
+    }
+   ],
+   "label": "공동저자 네트워크와 협업 효과",
+   "desc": "이 연구군은 공동저자 관계와 협업 네트워크가 학문 분야별 출판·인용 패턴, 신용 배분, 그리고 과학 발전에 미치는 영향을 분석한다."
+  },
+  {
+   "c": 3,
+   "size": 213,
+   "median_year": 2020,
+   "terms": [
+    "information",
+    "interdisciplinarity",
+    "interdisciplinary",
+    "social",
+    "journal",
+    "academic"
+   ],
+   "top": [
+    {
+     "id": "W2138260574",
+     "t": "Interdisciplinarity: A Critical Assessment",
+     "y": 2009,
+     "cc": 590
+    },
+    {
+     "id": "W2115825262",
+     "t": "Interdisciplinarity in science: A tentative typology of disciplines and research areas",
+     "y": 2003,
+     "cc": 309
+    },
+    {
+     "id": "W1970372549",
+     "t": "Long-Distance Interdisciplinarity Leads to Higher Scientific Impact",
+     "y": 2015,
+     "cc": 208
+    },
+    {
+     "id": "W4247068105",
+     "t": "Is multidisciplinary research more highly cited? A macrolevel study",
+     "y": 2008,
+     "cc": 167
+    },
+    {
+     "id": "W1998590636",
+     "t": "Understanding Interdisciplinary Collaborations as Social Networks",
+     "y": 2010,
+     "cc": 59
+    },
+    {
+     "id": "W2728594344",
+     "t": "Using text analysis to quantify the similarity and evolution of scientific disciplines",
+     "y": 2018,
+     "cc": 53
+    },
+    {
+     "id": "W4283371020",
+     "t": "Are social sciences becoming more interdisciplinary? Evidence from publications 1960–2014",
+     "y": 2022,
+     "cc": 30
+    },
+    {
+     "id": "W4281607124",
+     "t": "Disciplinary contributions to research topics and methodology in Library and Information Science—Leading to fragmentation?",
+     "y": 2022,
+     "cc": 30
+    }
+   ],
+   "label": "학제간 연구와 영향 분석",
+   "desc": "학제간 연구의 유형과 측정 방법을 탐구하고, 인용 영향, 사회적 네트워크, 텍스트 분석 등을 활용해 학문 간 융합의 발전 양상과 과학적 영향을 평가한다."
+  },
+  {
+   "c": 4,
+   "size": 205,
+   "median_year": 2015,
+   "terms": [
+    "bibliometric",
+    "bibliometrics",
+    "scientometrics",
+    "review",
+    "indicators",
+    "literature"
+   ],
+   "top": [
+    {
+     "id": "W1888811121",
+     "t": "The Literature of Bibliometrics, Scientometrics, and Informetrics",
+     "y": 2001,
+     "cc": 960
+    },
+    {
+     "id": "W2147002372",
+     "t": "Bibliometric monitoring of research performance in the Social Sciences and the Humanities: A Review",
+     "y": 2006,
+     "cc": 798
+    },
+    {
+     "id": "W4250810012",
+     "t": "Bibliometrics and Citation Analysis: From the Science Citation Index to Cybermetrics",
+     "y": 2009,
+     "cc": 659
+    },
+    {
+     "id": "W2772451958",
+     "t": "Some bibliometric procedures for analyzing and evaluating research fields",
+     "y": 2017,
+     "cc": 430
+    },
+    {
+     "id": "W2024766536",
+     "t": "The Use of Bibliometrics to Measure Research Performance in Education Sciences",
+     "y": 2012,
+     "cc": 333
+    },
+    {
+     "id": "W134224908",
+     "t": "The Use of Bibliometrics for Assessing Research: Possibilities, Limitations and Adverse Effects",
+     "y": 2014,
+     "cc": 265
+    },
+    {
+     "id": "W4285034497",
+     "t": "Bibliometric Analysis for Medical Research",
+     "y": 2022,
+     "cc": 263
+    },
+    {
+     "id": "W4396835361",
+     "t": "Bibliometric analysis: A few suggestions",
+     "y": 2024,
+     "cc": 253
+    }
+   ],
+   "label": "Bibliometrics and Performance Assessment",
+   "desc": "이 연구군은 다양한 학문 분야에서 연구 성과를 측정·평가하기 위한 서지계량학적 방법과 지표, 그리고 그 활용과 한계에 대한 문헌 리뷰와 실증 분석을 다룬다."
+  },
+  {
+   "c": 5,
+   "size": 102,
+   "median_year": 2021,
+   "terms": [
+    "authorship",
+    "gender",
+    "journals",
+    "medical",
+    "female",
+    "review"
+   ],
+   "top": [
+    {
+     "id": "W2781889220",
+     "t": "Gender disparities in high-quality research revealed by Nature Index journals",
+     "y": 2018,
+     "cc": 436
+    },
+    {
+     "id": "W2123682157",
+     "t": "The gender imbalance in academic medicine: a study of female authorship in the United Kingdom",
+     "y": 2009,
+     "cc": 187
+    },
+    {
+     "id": "W2251092212",
+     "t": "Gender Trends in Radiology Authorship: A 35-Year Analysis",
+     "y": 2015,
+     "cc": 142
+    },
+    {
+     "id": "W2981836905",
+     "t": "Gender Disparities in Invited Commentary Authorship in 2459 Medical Journals",
+     "y": 2019,
+     "cc": 124
+    },
+    {
+     "id": "W2796724225",
+     "t": "Gender disparities in high-quality dermatology research: a descriptive bibliometric study on scientific authorships",
+     "y": 2018,
+     "cc": 104
+    },
+    {
+     "id": "W3106956327",
+     "t": "Gender in authorship and editorship in medical education journals: A bibliometric review",
+     "y": 2020,
+     "cc": 59
+    },
+    {
+     "id": "W2967660528",
+     "t": "Sex Disparities in Ophthalmic Research",
+     "y": 2019,
+     "cc": 59
+    },
+    {
+     "id": "W4284879930",
+     "t": "Gender Inequalities in Citations of Articles Published in High-Impact General Medical Journals: a Cross-Sectional Study",
+     "y": 2022,
+     "cc": 34
+    }
+   ],
+   "label": "의학 저자 성별 격차",
+   "desc": "고품질 의학·전문의 저널에서 여성 저자 비율, 초청 논평, 인용 등에서 나타나는 성별 불균형을 분석하고, 분야별·시간적 추세를 제시한다."
+  },
+  {
+   "c": 6,
+   "size": 245,
+   "median_year": 2022,
+   "terms": [
+    "publishing",
+    "journals",
+    "academic",
+    "publication",
+    "publish",
+    "journal"
+   ],
+   "top": [
+    {
+     "id": "W1966297423",
+     "t": "Do Pressures to Publish Increase Scientists' Bias? An Empirical Support from US States Data",
+     "y": 2010,
+     "cc": 812
+    },
+    {
+     "id": "W2617867351",
+     "t": "Untangling Academic Publishing: A history of the relationship between commercial interests, academic prestige and the circulation of research",
+     "y": 2017,
+     "cc": 223
+    },
+    {
+     "id": "W2794258166",
+     "t": "Prestigious Science Journals Struggle to Reach Even Average Reliability",
+     "y": 2018,
+     "cc": 218
+    },
+    {
+     "id": "W2168677642",
+     "t": "Publish or perish: The myth and reality of academic publishing",
+     "y": 2012,
+     "cc": 185
+    },
+    {
+     "id": "W2904255874",
+     "t": "Too Much Academic Research Is Being Published",
+     "y": 2018,
+     "cc": 90
+    },
+    {
+     "id": "W2070486653",
+     "t": "WHICH JOURNAL RANKINGS BEST EXPLAIN ACADEMIC SALARIES? EVIDENCE FROM THE UNIVERSITY OF CALIFORNIA",
+     "y": 2014,
+     "cc": 72
+    },
+    {
+     "id": "W3031596372",
+     "t": "Scholarly communication in the digital environment",
+     "y": 2005,
+     "cc": 69
+    },
+    {
+     "id": "W4366472751",
+     "t": "The Evaluation Game",
+     "y": 2023,
+     "cc": 45
+    }
+   ],
+   "label": "학술 출판과 평가 메커니즘",
+   "desc": "학술지 출판 압력, 논문 과다 생산, 저널 순위와 급여 연계, 그리고 출판 신뢰성 문제를 다루며, 디지털 환경 속 학술 커뮤니케이션과 평가 게임이 연구 성과와 과학자 행동에 미치는 영향을 분석한다."
+  },
+  {
+   "c": 7,
+   "size": 217,
+   "median_year": 2013,
+   "terms": [
+    "collaboration",
+    "international",
+    "impact",
+    "collaborations",
+    "network",
+    "networks"
+   ],
+   "top": [
+    {
+     "id": "W4211050138",
+     "t": "Scientific collaboration",
+     "y": 2007,
+     "cc": 561
+    },
+    {
+     "id": "W2060348061",
+     "t": "Investigating different types of research collaboration and citation impact: a case study of Harvard University’s publications",
+     "y": 2011,
+     "cc": 216
+    },
+    {
+     "id": "W1990061168",
+     "t": "University research centers and the composition of research collaborations",
+     "y": 2008,
+     "cc": 213
+    },
+    {
+     "id": "W2043325845",
+     "t": "The organization of scientific collaborations",
+     "y": 2002,
+     "cc": 193
+    },
+    {
+     "id": "W2761077435",
+     "t": "The relationship among research productivity, research collaboration, and their determinants",
+     "y": 2017,
+     "cc": 181
+    },
+    {
+     "id": "W2049292921",
+     "t": "Peering inside research networks: Some observations on the effect of the intensity of collaboration on the variability of research quality",
+     "y": 2005,
+     "cc": 158
+    },
+    {
+     "id": "W1999501996",
+     "t": "The impact of funding on research collaboration: Evidence from a developing country",
+     "y": 2011,
+     "cc": 113
+    },
+    {
+     "id": "W2621173488",
+     "t": "The impact of research collaboration on academic performance: An empirical analysis for some European countries",
+     "y": 2017,
+     "cc": 112
+    }
+   ],
+   "label": "연구 협업 및 성과 영향",
+   "desc": "이 연구군은 대학 및 국가 차원에서의 과학 협업 구조와 유형을 분석하고, 협업 강도·자금 지원·네트워크 특성이 논문 인용·학업 성과에 미치는 영향을 실증적으로 조사한다."
+  },
+  {
+   "c": 8,
+   "size": 127,
+   "median_year": 2012,
+   "terms": [
+    "impact",
+    "journal",
+    "factor",
+    "journals",
+    "citation",
+    "factors"
+   ],
+   "top": [
+    {
+     "id": "W2132631086",
+     "t": "The History and Meaning of the Journal Impact Factor",
+     "y": 2006,
+     "cc": 2786
+    },
+    {
+     "id": "W767067438",
+     "t": "A review of the literature on citation impact indicators",
+     "y": 2016,
+     "cc": 1286
+    },
+    {
+     "id": "W3099350049",
+     "t": "Measuring Scholarly Impact",
+     "y": 2014,
+     "cc": 670
+    },
+    {
+     "id": "W2054988762",
+     "t": "Measuring contextual citation impact of scientific journals",
+     "y": 2010,
+     "cc": 639
+    },
+    {
+     "id": "W1856837095",
+     "t": "Journal impact measures in bibliometric research",
+     "y": 2002,
+     "cc": 564
+    },
+    {
+     "id": "W2068355084",
+     "t": "Journal Impact Factor: Its Use, Significance and Limitations",
+     "y": 2014,
+     "cc": 146
+    },
+    {
+     "id": "W2902016156",
+     "t": "Predicting publication long-term impact through a combination of early citations and journal impact factor",
+     "y": 2018,
+     "cc": 120
+    },
+    {
+     "id": "W2015398090",
+     "t": "A combined bibliometric indicator to predict article impact",
+     "y": 2010,
+     "cc": 87
+    }
+   ],
+   "label": "학술지 영향력 측정",
+   "desc": "학술지 임팩트 팩터와 인용 지표를 활용해 논문·학술지의 학술적 영향을 평가하고, 초기 인용과 결합한 예측 모델을 제시하는 연구 흐름을 다룬다."
+  },
+  {
+   "c": 9,
+   "size": 129,
+   "median_year": 2014,
+   "terms": [
+    "industry",
+    "academic",
+    "university",
+    "innovation",
+    "knowledge",
+    "collaboration"
+   ],
+   "top": [
+    {
+     "id": "W3135140931",
+     "t": "Knowledge Spillovers and Corporate Investment in Scientific Research",
+     "y": 2021,
+     "cc": 324
+    },
+    {
+     "id": "W2111453178",
+     "t": "Bridging the Mutual Knowledge Gap: Coordination and the Commercialization of University Science",
+     "y": 2012,
+     "cc": 204
+    },
+    {
+     "id": "W2311171423",
+     "t": "An Empirical Assessment",
+     "y": 2000,
+     "cc": 193
+    },
+    {
+     "id": "W2912980833",
+     "t": "Bridging Academia and Industry: How Geographic Hubs Connect University Science and Corporate Technology",
+     "y": 2019,
+     "cc": 137
+    },
+    {
+     "id": "W2140799492",
+     "t": "Industry collaboration, scientific sharing, and the dissemination of knowledge",
+     "y": 2010,
+     "cc": 129
+    },
+    {
+     "id": "W2802204170",
+     "t": "Experience matters: The role of academic scientist mobility for industrial innovation",
+     "y": 2018,
+     "cc": 122
+    },
+    {
+     "id": "W2032738561",
+     "t": "University–industry collaboration: the network embeddedness approach",
+     "y": 2007,
+     "cc": 119
+    },
+    {
+     "id": "W2159482161",
+     "t": "When publications lead to products: The open science conundrum in new product development",
+     "y": 2014,
+     "cc": 84
+    }
+   ],
+   "label": "University-Industry Knowledge Transfer",
+   "desc": "대학과 기업 간의 협력·지식 흐름을 통해 과학 연구가 산업 혁신으로 연결되는 메커니즘을 탐구하며, 지리적 허브, 연구자 이동성, 오픈 사이언스 등이 혁신 성과에 미치는 영향을 실증적으로 분석한다."
+  },
+  {
+   "c": 10,
+   "size": 326,
+   "median_year": 2020,
+   "terms": [
+    "review",
+    "peer",
+    "reviewers",
+    "process",
+    "journals",
+    "journal"
+   ],
+   "top": [
+    {
+     "id": "W2566768989",
+     "t": "Peer Review in Scientific Publications: Benefits, Critiques, & A Survival Guide.",
+     "y": 2014,
+     "cc": 400
+    },
+    {
+     "id": "W3021454583",
+     "t": "The limitations to our understanding of peer review",
+     "y": 2020,
+     "cc": 361
+    },
+    {
+     "id": "W2297737328",
+     "t": "Peer review and the publication process",
+     "y": 2016,
+     "cc": 123
+    },
+    {
+     "id": "W1594458610",
+     "t": "Peer review in scholarly journals: Perspective of the scholarly community – Results from an international study",
+     "y": 2008,
+     "cc": 106
+    },
+    {
+     "id": "W4399757216",
+     "t": "The Peer Review Process: Past, Present, and Future",
+     "y": 2024,
+     "cc": 95
+    },
+    {
+     "id": "W2008911773",
+     "t": "The Influence of Peer Review on the Research Assessment Exercise",
+     "y": 2004,
+     "cc": 86
+    },
+    {
+     "id": "W2176558818",
+     "t": "Is Peer Review a Game of Chance?",
+     "y": 2006,
+     "cc": 82
+    },
+    {
+     "id": "W4236398364",
+     "t": "Editorial peer review for improving the quality of reports of biomedical studies",
+     "y": 2006,
+     "cc": 73
+    }
+   ],
+   "label": "학술 논문 동료 검토 연구",
+   "desc": "학술지 논문에 대한 동료 검토의 절차와 역할, 장점·비판·제한점 등을 국제적 사례와 설문조사를 통해 분석하고, 현재의 문제점을 진단하며 향후 개선 방향과 미래 전망을 제시하는 연구 분야이다."
+  },
+  {
+   "c": 11,
+   "size": 133,
+   "median_year": 2021,
+   "terms": [
+    "bibliometric",
+    "articles",
+    "surgery",
+    "cited",
+    "most",
+    "publications"
+   ],
+   "top": [
+    {
+     "id": "W2891933157",
+     "t": "Top-cited Articles in Regenerative Endodontics: A Bibliometric Analysis",
+     "y": 2018,
+     "cc": 120
+    },
+    {
+     "id": "W2333381267",
+     "t": "Publication Trends in Bariatric Surgery: a Bibliometric Study",
+     "y": 2016,
+     "cc": 113
+    },
+    {
+     "id": "W2430677771",
+     "t": "The 100 most-cited articles in neuroimaging: A bibliometric analysis",
+     "y": 2016,
+     "cc": 91
+    },
+    {
+     "id": "W2766789429",
+     "t": "The Evolution of Bariatric Surgery Publications and Global Productivity: A Bibliometric Analysis",
+     "y": 2017,
+     "cc": 79
+    },
+    {
+     "id": "W2282367734",
+     "t": "Worldwide research productivity in the field of spine surgery: a 10-year bibliometric analysis",
+     "y": 2016,
+     "cc": 77
+    },
+    {
+     "id": "W2127187340",
+     "t": "A worldwide bibliometric analysis of published literature in plastic and reconstructive surgery",
+     "y": 2015,
+     "cc": 63
+    },
+    {
+     "id": "W2766203711",
+     "t": "Most cited publications in oral and maxillofacial surgery: a bibliometric analysis",
+     "y": 2017,
+     "cc": 58
+    },
+    {
+     "id": "W4353055854",
+     "t": "The Last 40 Years of Orthognathic Surgery: A Bibliometric Analysis",
+     "y": 2023,
+     "cc": 16
+    }
+   ],
+   "label": "외과 분야 서지계량 분석",
+   "desc": "이 클러스터는 재생 치과, 비만 수술, 신경영상, 척추·성형·구강악안면·악교정 수술 등 다양한 외과 분야에서 가장 많이 인용된 논문과 출판 추세를 서지계량적으로 조사하여 연구 생산성 및 영향력을 파악한다."
+  },
+  {
+   "c": 12,
+   "size": 272,
+   "median_year": 2022,
+   "terms": [
+    "bibliometric",
+    "bibliometrics",
+    "mapping",
+    "review",
+    "literature",
+    "indicators"
+   ],
+   "top": [
+    {
+     "id": "W1021000864",
+     "t": "The bibliometric analysis of scholarly production: How great is the impact?",
+     "y": 2015,
+     "cc": 3033
+    },
+    {
+     "id": "W2113037525",
+     "t": "Bibliometric indicators: opportunities and limits",
+     "y": 2015,
+     "cc": 303
+    },
+    {
+     "id": "W3204279168",
+     "t": "Exploring Topics in Bibliometric Research Through Citation Networks and Semantic Analysis",
+     "y": 2021,
+     "cc": 299
+    },
+    {
+     "id": "W2740850297",
+     "t": "Advances in bibliometric analysis: research performance assessment and science mapping",
+     "y": 2014,
+     "cc": 155
+    },
+    {
+     "id": "W4323251020",
+     "t": "Mapping the Literature on Academic Publishing: A Bibliometric Analysis on WOS",
+     "y": 2023,
+     "cc": 155
+    },
+    {
+     "id": "W4406074929",
+     "t": "Bibliometric Analysis: Comprehensive Insights into Tools, Techniques, Applications, and Solutions for Research Excellence",
+     "y": 2025,
+     "cc": 130
+    },
+    {
+     "id": "W2896487251",
+     "t": "Bibliometrics in a Digital Age: Help or Hindrance",
+     "y": 2018,
+     "cc": 75
+    },
+    {
+     "id": "W4400742633",
+     "t": "A Bibliometric Study of Publication- Citations in a Range of Journal Articles",
+     "y": 2024,
+     "cc": 50
+    }
+   ],
+   "label": "Bibliometric Analysis and Science Mapping",
+   "desc": "학술 생산과 인용을 정량적으로 평가하고, 주제·네트워크 맵핑을 통해 연구 성과와 학문 분야의 구조·동향을 파악하는 연구입니다."
+  },
+  {
+   "c": 13,
+   "size": 302,
+   "median_year": 2014,
+   "terms": [
+    "knowledge",
+    "technology",
+    "mapping",
+    "network",
+    "information",
+    "networks"
+   ],
+   "top": [
+    {
+     "id": "W1973867393",
+     "t": "Identifying emerging topics in science and technology",
+     "y": 2014,
+     "cc": 376
+    },
+    {
+     "id": "W2052710775",
+     "t": "Tracking and predicting growth areas in science",
+     "y": 2006,
+     "cc": 288
+    },
+    {
+     "id": "W2069122309",
+     "t": "Tracing the links between science and technology: An exploratory analysis of scientists’ and inventors’ networks",
+     "y": 2009,
+     "cc": 230
+    },
+    {
+     "id": "W2765179427",
+     "t": "Understanding the topic evolution in a scientific domain: An exploratory study for the field of information retrieval",
+     "y": 2017,
+     "cc": 115
+    },
+    {
+     "id": "W2072119404",
+     "t": "Detecting, identifying and visualizing research groups in co-authorship networks",
+     "y": 2009,
+     "cc": 113
+    },
+    {
+     "id": "W1987307193",
+     "t": "Finding a Way Through the Scientific Literature: Indexes and Measures",
+     "y": 2011,
+     "cc": 110
+    },
+    {
+     "id": "W1965602189",
+     "t": "Mixed-indicators model for identifying emerging research areas",
+     "y": 2011,
+     "cc": 110
+    },
+    {
+     "id": "W2090396658",
+     "t": "Mapping scientific institutions",
+     "y": 2011,
+     "cc": 105
+    }
+   ],
+   "label": "과학·기술 네트워크 매핑",
+   "desc": "네트워크와 혼합 지표를 이용해 과학·기술 분야의 신흥 주제와 성장 영역을 탐지·예측하고, 연구자·기관·발명가 간의 연결 구조와 주제 진화를 시각화·분석하는 연구이다."
+  },
+  {
+   "c": 14,
+   "size": 239,
+   "median_year": 2022,
+   "terms": [
+    "bibliometric",
+    "trends",
+    "articles",
+    "cited",
+    "global",
+    "most"
+   ],
+   "top": [
+    {
+     "id": "W2996003298",
+     "t": "A Bibliometric Analysis of Top-Cited Journal Articles in Obstetrics and Gynecology",
+     "y": 2019,
+     "cc": 288
+    },
+    {
+     "id": "W2087427836",
+     "t": "The Hundred Most-Cited Publications in Orthopaedic Knee Research",
+     "y": 2014,
+     "cc": 108
+    },
+    {
+     "id": "W2511751023",
+     "t": "Bibliometric profile of the global scientific research on autism spectrum disorders",
+     "y": 2016,
+     "cc": 83
+    },
+    {
+     "id": "W2414827608",
+     "t": "Bibliometric analysis of the scientific production in implantology (2009–2013)",
+     "y": 2016,
+     "cc": 78
+    },
+    {
+     "id": "W2516161469",
+     "t": "Influential journals in health research: a bibliometric study",
+     "y": 2016,
+     "cc": 76
+    },
+    {
+     "id": "W2905849199",
+     "t": "The 100 top‐cited publications in psoriatic arthritis: a bibliometric analysis",
+     "y": 2018,
+     "cc": 53
+    },
+    {
+     "id": "W4220823455",
+     "t": "Trends and hot topics in radiology, nuclear medicine and medical imaging from 2011–2021: a bibliometric analysis of highly cited papers",
+     "y": 2022,
+     "cc": 35
+    },
+    {
+     "id": "W4305014580",
+     "t": "Bibliometric analysis of top-cited articles in Journal of Dental Sciences",
+     "y": 2022,
+     "cc": 28
+    }
+   ],
+   "label": "의학 분야 고인용 논문 서지분석",
+   "desc": "산부인과, 정형외과 무릎, 자폐 스펙트럼, 임플란트, 건선성 관절염, 방사선·핵의학·영상, 치과 등 다양한 의료 분야에서 가장 많이 인용된 논문들을 대상으로 인용 횟수, 연구 흐름, 핵심 저널 등을 분석한 연구들이다."
+  },
+  {
+   "c": 15,
+   "size": 414,
+   "median_year": 2015,
+   "terms": [
+    "citation",
+    "citations",
+    "impact",
+    "articles",
+    "papers",
+    "counts"
+   ],
+   "top": [
+    {
+     "id": "W2913788248",
+     "t": "Citations, Citation Indicators, and Research Quality: An Overview of Basic Concepts and Theories",
+     "y": 2019,
+     "cc": 1212
+    },
+    {
+     "id": "W2145617564",
+     "t": "What Causes a Management Article to be Cited—Article, Author, or Journal?",
+     "y": 2007,
+     "cc": 403
+    },
+    {
+     "id": "W2152513188",
+     "t": "Reputation and impact in academic careers",
+     "y": 2014,
+     "cc": 314
+    },
+    {
+     "id": "W3128893582",
+     "t": "Global citation inequality is on the rise",
+     "y": 2021,
+     "cc": 224
+    },
+    {
+     "id": "W4250545246",
+     "t": "Citation rates and perceptions of scientific contribution",
+     "y": 2005,
+     "cc": 137
+    },
+    {
+     "id": "W4206622121",
+     "t": "How status of research papers affects the way they are read and cited",
+     "y": 2022,
+     "cc": 120
+    },
+    {
+     "id": "W3015626609",
+     "t": "How much is too much? The difference between research influence and self-citation excess",
+     "y": 2020,
+     "cc": 118
+    },
+    {
+     "id": "W2612430136",
+     "t": "Citation analysis of scientific categories",
+     "y": 2017,
+     "cc": 117
+    }
+   ],
+   "label": "Citation Impact and Inequality",
+   "desc": "이 연구는 논문의 인용 횟수와 인용 지표가 연구 품질, 학자·저널의 명성, 자기인용 과다 등과 어떻게 연관되는지와 전 세계적인 인용 불평등의 증가 현상을 분석한다."
+  },
+  {
+   "c": 16,
+   "size": 152,
+   "median_year": 2015,
+   "terms": [
+    "journal",
+    "journals",
+    "citation",
+    "impact",
+    "ranking",
+    "bibliometric"
+   ],
+   "top": [
+    {
+     "id": "W2121493052",
+     "t": "Comparison of SCImago journal rank indicator with journal impact factor",
+     "y": 2008,
+     "cc": 553
+    },
+    {
+     "id": "W2949208154",
+     "t": "How are new citation‐based journal indicators adding to the bibliometric toolbox?",
+     "y": 2009,
+     "cc": 188
+    },
+    {
+     "id": "W2085692706",
+     "t": "Effectiveness of Journal Ranking Schemes as a Tool for Locating Information",
+     "y": 2008,
+     "cc": 183
+    },
+    {
+     "id": "W2135336774",
+     "t": "The level of non-citation of articles within a journal as a measure of quality: a comparison to the impact factor",
+     "y": 2004,
+     "cc": 156
+    },
+    {
+     "id": "W3121785410",
+     "t": "New Approaches to Ranking Economics Journals",
+     "y": 2006,
+     "cc": 113
+    },
+    {
+     "id": "W1506517477",
+     "t": "The SJR indicator: A new indicator of journals' scientific prestige",
+     "y": 2009,
+     "cc": 105
+    },
+    {
+     "id": "W2764329006",
+     "t": "Journal rankings in management and business studies: What rules do we play by?",
+     "y": 2017,
+     "cc": 102
+    },
+    {
+     "id": "W2151667393",
+     "t": "What lies behind the averages and significance of citation indicators in different disciplines?",
+     "y": 2010,
+     "cc": 78
+    }
+   ],
+   "label": "학술지 인용 지표 비교",
+   "desc": "학술지의 영향력과 품질을 평가하기 위해 임팩트 팩터, SJR 등 다양한 인용 기반 지표를 비교·분석하고, 이들 지표의 신뢰성·적용 범위와 학문 분야별 차이를 탐구하는 연구이다."
+  },
+  {
+   "c": 17,
+   "size": 225,
+   "median_year": 2017,
+   "terms": [
+    "open",
+    "access",
+    "publishing",
+    "impact",
+    "journal",
+    "journals"
+   ],
+   "top": [
+    {
+     "id": "W2322381034",
+     "t": "The academic, economic and societal impacts of Open Access: an evidence-based review",
+     "y": 2016,
+     "cc": 562
+    },
+    {
+     "id": "W2088909840",
+     "t": "Open Access and Global Participation in Science",
+     "y": 2009,
+     "cc": 264
+    },
+    {
+     "id": "W2003844967",
+     "t": "The impact of free access to the scientific literature: a review of recent research",
+     "y": 2011,
+     "cc": 210
+    },
+    {
+     "id": "W2997143876",
+     "t": "The academic, economic and societal impacts of Open Access: an evidence-based review",
+     "y": 2016,
+     "cc": 185
+    },
+    {
+     "id": "W3121567788",
+     "t": "IDENTIFYING THE EFFECT OF OPEN ACCESS ON CITATIONS USING A PANEL OF SCIENCE JOURNALS",
+     "y": 2014,
+     "cc": 170
+    },
+    {
+     "id": "W2096345420",
+     "t": "Open access and openly accessible: a study of scientific publications shared via the internet",
+     "y": 2005,
+     "cc": 99
+    },
+    {
+     "id": "W1595946397",
+     "t": "The access principle: The case for open access to research",
+     "y": 2006,
+     "cc": 97
+    },
+    {
+     "id": "W4390674594",
+     "t": "Open access research outputs receive more diverse citations",
+     "y": 2024,
+     "cc": 89
+    }
+   ],
+   "label": "Open Access Impact on Science",
+   "desc": "오픈 액세스가 학술 논문의 인용량, 경제·사회적 효과 등에 미치는 영향을 실증적으로 분석한 연구들을 다룹니다."
+  },
+  {
+   "c": 18,
+   "size": 185,
+   "median_year": 2011,
+   "terms": [
+    "h-index",
+    "index",
+    "academic",
+    "impact",
+    "bibliometric",
+    "citation"
+   ],
+   "top": [
+    {
+     "id": "W2130247873",
+     "t": "The inconsistency of the h‐index",
+     "y": 2011,
+     "cc": 336
+    },
+    {
+     "id": "W2030364323",
+     "t": "On the h-index - A mathematical approach to a new measure of publication activity and citation impact",
+     "y": 2006,
+     "cc": 308
+    },
+    {
+     "id": "W2053928690",
+     "t": "Using the <i>h</i>‐index to rank influential information scientistss",
+     "y": 2006,
+     "cc": 303
+    },
+    {
+     "id": "W1534953242",
+     "t": "Use of the h index in neurosurgery",
+     "y": 2009,
+     "cc": 231
+    },
+    {
+     "id": "W2100721575",
+     "t": "hg-index: a new index to characterize the scientific output of researchers based on the h- and g-indices",
+     "y": 2009,
+     "cc": 229
+    },
+    {
+     "id": "W2588022491",
+     "t": "The Use of the h-Index in Academic Orthopaedic Surgery",
+     "y": 2017,
+     "cc": 161
+    },
+    {
+     "id": "W3172167978",
+     "t": "A review on h-index and its alternative indices",
+     "y": 2021,
+     "cc": 108
+    },
+    {
+     "id": "W2802794772",
+     "t": "Researcher and Author Impact Metrics: Variety, Value, and Context",
+     "y": 2018,
+     "cc": 96
+    }
+   ],
+   "label": "h-index 및 변형 지표",
+   "desc": "학술 논문의 인용과 생산성을 정량화하기 위해 h-index와 g-index, hg-index 등 다양한 지표의 정의, 수학적 특성, 적용 사례 및 한계 등을 분석하는 연구 분야."
+  },
+  {
+   "c": 19,
+   "size": 226,
+   "median_year": 2020,
+   "terms": [
+    "impact",
+    "collaboration",
+    "scientists",
+    "knowledge",
+    "social",
+    "teams"
+   ],
+   "top": [
+    {
+     "id": "W2122831750",
+     "t": "The Impact of Research Collaboration on Scientific Productivity",
+     "y": 2005,
+     "cc": 1658
+    },
+    {
+     "id": "W2096523843",
+     "t": "Multi-University Research Teams: Shifting Impact, Geography, and Stratification in Science",
+     "y": 2008,
+     "cc": 798
+    },
+    {
+     "id": "W1972499088",
+     "t": "Persistence and uncertainty in the academic career",
+     "y": 2012,
+     "cc": 190
+    },
+    {
+     "id": "W2148434025",
+     "t": "Quantifying the impact of weak, strong, and super ties in scientific careers",
+     "y": 2015,
+     "cc": 165
+    },
+    {
+     "id": "W2905469878",
+     "t": "Increasing trend of scientists to switch between topics",
+     "y": 2019,
+     "cc": 141
+    },
+    {
+     "id": "W4310337193",
+     "t": "Interdisciplinary collaboration from diverse science teams can produce significant outcomes",
+     "y": 2022,
+     "cc": 120
+    },
+    {
+     "id": "W4292475382",
+     "t": "Untangling the network effects of productivity and prominence among scientists",
+     "y": 2022,
+     "cc": 70
+    },
+    {
+     "id": "W2766381993",
+     "t": "Understanding persistent scientific collaboration",
+     "y": 2017,
+     "cc": 66
+    }
+   ],
+   "label": "과학 협업과 영향력 네트워크",
+   "desc": "과학자들의 협업 구조(약결, 강결, 초강결)와 팀 다양성이 연구 생산성, 경력 지속성, 그리고 학술적 영향에 미치는 메커니즘을 정량적으로 분석한다."
+  },
+  {
+   "c": 20,
+   "size": 279,
+   "median_year": 2019,
+   "terms": [
+    "publication",
+    "journals",
+    "bias",
+    "psychology",
+    "published",
+    "medical"
+   ],
+   "top": [
+    {
+     "id": "W3082857103",
+     "t": "An Excess of Positive Results: Comparing the Standard Psychology Literature With Registered Reports",
+     "y": 2021,
+     "cc": 388
+    },
+    {
+     "id": "W2788406885",
+     "t": "Publication bias examined in meta-analyses from psychology and medicine: A meta-meta-analysis",
+     "y": 2019,
+     "cc": 347
+    },
+    {
+     "id": "W2962850237",
+     "t": "An empirical assessment of transparency and reproducibility-related research practices in the social sciences (2014–2017)",
+     "y": 2020,
+     "cc": 190
+    },
+    {
+     "id": "W3134007699",
+     "t": "Estimating the Prevalence of Transparency and Reproducibility-Related Research Practices in Psychology (2014–2017)",
+     "y": 2021,
+     "cc": 185
+    },
+    {
+     "id": "W2782009241",
+     "t": "Analytic reproducibility in articles receiving open data badges at the journal <i>Psychological Science</i> : an observational study",
+     "y": 2021,
+     "cc": 105
+    },
+    {
+     "id": "W2038606278",
+     "t": "Publication Bias in Recent Meta-Analyses",
+     "y": 2013,
+     "cc": 98
+    },
+    {
+     "id": "W2012890844",
+     "t": "Publication Bias in Orthopaedic Research: An Analysis of Scientific Factors Associated with Publication in The Journal of Bone and Joint Surgery (American Volume)",
+     "y": 2008,
+     "cc": 98
+    },
+    {
+     "id": "W2083614844",
+     "t": "Bias towards publishing positive results in orthopedic and general surgery: a patient safety issue?",
+     "y": 2007,
+     "cc": 82
+    }
+   ],
+   "label": "Publication Bias and Reproducibility",
+   "desc": "이 연구군은 심리학·의학 분야에서 긍정적 결과에 대한 출판 편향과 연구 투명성·재현성 관행을 조사하고, 메타분석 및 등록 보고서 등을 통해 그 정도와 영향을 분석한다."
+  },
+  {
+   "c": 21,
+   "size": 287,
+   "median_year": 2017,
+   "terms": [
+    "publishing",
+    "journals",
+    "publication",
+    "papers",
+    "academic",
+    "journal"
+   ],
+   "top": [
+    {
+     "id": "W1977862340",
+     "t": "Scientific peer review",
+     "y": 2011,
+     "cc": 566
+    },
+    {
+     "id": "W1968878949",
+     "t": "The publishing delay in scholarly peer-reviewed journals",
+     "y": 2013,
+     "cc": 434
+    },
+    {
+     "id": "W2159013620",
+     "t": "Testing and adjusting for publication bias",
+     "y": 2001,
+     "cc": 425
+    },
+    {
+     "id": "W2093193983",
+     "t": "Registered Reports: Realigning incentives in scientific publishing",
+     "y": 2015,
+     "cc": 195
+    },
+    {
+     "id": "W2053401144",
+     "t": "Recognition, reward and responsibility: Why the authorship of scientific papers matters",
+     "y": 2009,
+     "cc": 115
+    },
+    {
+     "id": "W2016991730",
+     "t": "Authorship problems in scholarly journals: considerations for authors, peer reviewers and editors",
+     "y": 2012,
+     "cc": 85
+    },
+    {
+     "id": "W1599686513",
+     "t": "Evolving Standards For Academic Publishing: A q-r Theory",
+     "y": 2000,
+     "cc": 72
+    },
+    {
+     "id": "W2111696364",
+     "t": "Overturning some assumptions about the effects of evaluation systems on publication performance",
+     "y": 2010,
+     "cc": 61
+    }
+   ],
+   "label": "학술 출판 및 평가",
+   "desc": "학술 논문의 심사·출판 과정, 저자 책임, 출판 지연, 편향 조정, 그리고 평가 제도가 논문 성과에 미치는 영향을 분석해 과학 출판 시스템의 인센티브와 품질을 이해하는 연구이다."
+  },
+  {
+   "c": 22,
+   "size": 286,
+   "median_year": 2013,
+   "terms": [
+    "academic",
+    "impact",
+    "university",
+    "productivity",
+    "funding",
+    "performance"
+   ],
+   "top": [
+    {
+     "id": "W2160556470",
+     "t": "University Research Evaluation and Funding: An International Comparison",
+     "y": 2003,
+     "cc": 639
+    },
+    {
+     "id": "W2088591118",
+     "t": "University research funding and publication performance—An international comparison",
+     "y": 2010,
+     "cc": 494
+    },
+    {
+     "id": "W1965582716",
+     "t": "Measuring researcher interdisciplinarity",
+     "y": 2007,
+     "cc": 398
+    },
+    {
+     "id": "W2402806665",
+     "t": "Academic research in innovation: a country analysis",
+     "y": 2016,
+     "cc": 319
+    },
+    {
+     "id": "W2139282251",
+     "t": "Measuring the societal impact of research",
+     "y": 2012,
+     "cc": 256
+    },
+    {
+     "id": "W2081242040",
+     "t": "Influencing scientists’ collaboration and productivity patterns through new institutions: University research centers and scientific and technical human capital",
+     "y": 2010,
+     "cc": 217
+    },
+    {
+     "id": "W3122858658",
+     "t": "Highly cited leaders and the performance of research universities",
+     "y": 2009,
+     "cc": 183
+    },
+    {
+     "id": "W2097950172",
+     "t": "Research productivity and academics’ conceptions of research",
+     "y": 2015,
+     "cc": 113
+    }
+   ],
+   "label": "University Research Performance and Impact",
+   "desc": "대학의 연구 성과와 재정 지원, 학제간 융합 및 사회적·학술적 영향을 비교·측정하여 연구 효율성 및 정책 효과를 분석하는 연구 주제이다."
+  },
+  {
+   "c": 23,
+   "size": 207,
+   "median_year": 2021,
+   "terms": [
+    "systematic",
+    "reviews",
+    "review",
+    "search",
+    "literature",
+    "reporting"
+   ],
+   "top": [
+    {
+     "id": "W2092255211",
+     "t": "Expediting systematic reviews: methods and implications of rapid reviews",
+     "y": 2010,
+     "cc": 769
+    },
+    {
+     "id": "W2973631095",
+     "t": "Meeting the review family: exploring review types and associated information retrieval requirements",
+     "y": 2019,
+     "cc": 554
+    },
+    {
+     "id": "W2768314176",
+     "t": "A comparison of results of empirical studies of supplementary search techniques and recommendations in review methodology handbooks: a methodological review",
+     "y": 2017,
+     "cc": 138
+    },
+    {
+     "id": "W2554603683",
+     "t": "Exploring issues in the conduct of website searching and other online sources for systematic reviews: how can we be systematic?",
+     "y": 2016,
+     "cc": 124
+    },
+    {
+     "id": "W4281788268",
+     "t": "Search strategy formulation for systematic reviews: Issues, challenges and opportunities",
+     "y": 2022,
+     "cc": 90
+    },
+    {
+     "id": "W2043759984",
+     "t": "Examining the Evidence in Anesthesia Literature: A Critical Appraisal of Systematic Reviews",
+     "y": 2001,
+     "cc": 76
+    },
+    {
+     "id": "W2119792013",
+     "t": "How to read and understand and use systematic reviews and meta‐analyses",
+     "y": 2009,
+     "cc": 65
+    },
+    {
+     "id": "W2196703117",
+     "t": "Citation analysis as a literature search method for systematic reviews",
+     "y": 2015,
+     "cc": 64
+    }
+   ],
+   "label": "Systematic Review Search Strategies",
+   "desc": "시스템적 문헌고찰에서 검색 전략, 보조 검색 기법, 신속 리뷰 등 방법론을 탐구하고, 온라인 소스와 인용 분석 등 다양한 검색 방법의 효율성과 한계를 평가한다."
+  },
+  {
+   "c": 24,
+   "size": 170,
+   "median_year": 2020,
+   "terms": [
+    "gender",
+    "women",
+    "differences",
+    "productivity",
+    "publication",
+    "academic"
+   ],
+   "top": [
+    {
+     "id": "W3006753318",
+     "t": "Historical comparison of gender inequality in scientific careers across countries and disciplines",
+     "y": 2020,
+     "cc": 943
+    },
+    {
+     "id": "W2066520537",
+     "t": "The Role of Gender in Scholarly Authorship",
+     "y": 2013,
+     "cc": 906
+    },
+    {
+     "id": "W4283373899",
+     "t": "Women are credited less in science than men",
+     "y": 2022,
+     "cc": 415
+    },
+    {
+     "id": "W1979943489",
+     "t": "Gender Differences in Publication Output: Towards an Unbiased Metric of Research Performance",
+     "y": 2006,
+     "cc": 364
+    },
+    {
+     "id": "W2949934363",
+     "t": "Unravelling the gender productivity gap in science: a meta-analytical review",
+     "y": 2019,
+     "cc": 136
+    },
+    {
+     "id": "W2608433037",
+     "t": "GENDER DISPARITIES IN SCIENCE? DROPOUT, PRODUCTIVITY, COLLABORATIONS AND SUCCESS OF MALE AND FEMALE COMPUTER SCIENTISTS",
+     "y": 2017,
+     "cc": 117
+    },
+    {
+     "id": "W2945894199",
+     "t": "The publication gender gap in psychology.",
+     "y": 2019,
+     "cc": 86
+    },
+    {
+     "id": "W2956849592",
+     "t": "Historical comparison of gender inequality in scientific careers across countries and disciplines",
+     "y": 2019,
+     "cc": 73
+    }
+   ],
+   "label": "Gender Gap in Scientific Publication",
+   "desc": "이 연구군은 성별에 따른 학술 논문 저자 비중, 생산성, 인용 및 경력 지속성 차이를 다양한 분야와 국가·시계열로 분석한다."
+  },
+  {
+   "c": 25,
+   "size": 152,
+   "median_year": 2018,
+   "terms": [
+    "altmetrics",
+    "altmetric",
+    "impact",
+    "social",
+    "citations",
+    "attention"
+   ],
+   "top": [
+    {
+     "id": "W2073023209",
+     "t": "Do Altmetrics Work? Twitter and Ten Other Social Web Services",
+     "y": 2013,
+     "cc": 917
+    },
+    {
+     "id": "W2164277894",
+     "t": "Do “altmetrics” correlate with citations? Extensive comparison of altmetric indicators with citations from a multidisciplinary perspective",
+     "y": 2014,
+     "cc": 728
+    },
+    {
+     "id": "W1553564559",
+     "t": "Altmetrics in the wild: Using social media to explore scholarly impact",
+     "y": 2012,
+     "cc": 361
+    },
+    {
+     "id": "W2166317738",
+     "t": "An Introduction to Altmetrics",
+     "y": 2014,
+     "cc": 116
+    },
+    {
+     "id": "W3007946056",
+     "t": "What Is the Predictive Ability and Academic Impact of the Altmetrics Score and Social Media Attention?",
+     "y": 2020,
+     "cc": 98
+    },
+    {
+     "id": "W3175072106",
+     "t": "A critical review on altmetrics: can we measure the social impact factor?",
+     "y": 2021,
+     "cc": 88
+    },
+    {
+     "id": "W2736564473",
+     "t": "Comparing alternative and traditional dissemination metrics in medical education",
+     "y": 2017,
+     "cc": 82
+    },
+    {
+     "id": "W2736076983",
+     "t": "Altmetrics – A Collated Adjunct Beyond Citations for Scholarly Impact: A Systematic Review",
+     "y": 2017,
+     "cc": 77
+    }
+   ],
+   "label": "대안 지표와 학술 영향",
+   "desc": "소셜 미디어와 온라인 플랫폼에서 수집된 Altmetrics가 전통적인 인용 지표와 어떻게 연관되는지, 그리고 학술적·사회적 영향력을 예측·평가하는 방법을 탐구한다."
+  },
+  {
+   "c": 26,
+   "size": 180,
+   "median_year": 2020,
+   "terms": [
+    "collaboration",
+    "international",
+    "global",
+    "china",
+    "impact",
+    "citation"
+   ],
+   "top": [
+    {
+     "id": "W2056179849",
+     "t": "Mapping world scientific collaboration: Authors, institutions, and countries",
+     "y": 2011,
+     "cc": 453
+    },
+    {
+     "id": "W3015488948",
+     "t": "What large-scale publication and citation data tell us about international research collaboration in Europe: changing national patterns in global contexts",
+     "y": 2020,
+     "cc": 217
+    },
+    {
+     "id": "W2041312511",
+     "t": "The Scientific Impact of Nations: Journal Placement and Citation Performance",
+     "y": 2014,
+     "cc": 148
+    },
+    {
+     "id": "W2949884440",
+     "t": "Follow the leader: On the relationship between leadership and scholarly impact in international collaborations",
+     "y": 2019,
+     "cc": 125
+    },
+    {
+     "id": "W1988672444",
+     "t": "The Internationalization of Research in Europe",
+     "y": 2015,
+     "cc": 113
+    },
+    {
+     "id": "W2155166945",
+     "t": "The Social Capital of Global Ties in Science: The Added Value of International Collaboration",
+     "y": 2010,
+     "cc": 93
+    },
+    {
+     "id": "W2795055323",
+     "t": "Openness and Impact of Leading Scientific Countries",
+     "y": 2018,
+     "cc": 60
+    },
+    {
+     "id": "W4210244546",
+     "t": "An evolving international research collaboration network: spatial and thematic developments in co-authored higher education research, 1998–2018",
+     "y": 2022,
+     "cc": 57
+    }
+   ],
+   "label": "국제 과학 협업과 영향",
+   "desc": "국가·기관·연구자 간 국제 공동연구 네트워크가 논문 인용·학술적 영향에 미치는 메커니즘과 변화를 분석한다."
+  },
+  {
+   "c": 27,
+   "size": 262,
+   "median_year": 2018,
+   "terms": [
+    "reproducibility",
+    "public",
+    "policy",
+    "social",
+    "sciences",
+    "what"
+   ],
+   "top": [
+    {
+     "id": "W2570760970",
+     "t": "A manifesto for reproducible science",
+     "y": 2017,
+     "cc": 3531
+    },
+    {
+     "id": "W2790858109",
+     "t": "Is science really facing a reproducibility crisis, and do we need it to?",
+     "y": 2018,
+     "cc": 427
+    },
+    {
+     "id": "W2949716378",
+     "t": "Modelling science trustworthiness under publish or perish pressure",
+     "y": 2018,
+     "cc": 236
+    },
+    {
+     "id": "W4302805728",
+     "t": "Scientific Utopia: II. Restructuring incentives and practices to promote truth over publishability",
+     "y": 2012,
+     "cc": 221
+    },
+    {
+     "id": "W2786094103",
+     "t": "Rethinking Reproducibility as a Criterion for Research Quality",
+     "y": 2018,
+     "cc": 138
+    },
+    {
+     "id": "W2127007930",
+     "t": "Replication, Communication, and the Population Dynamics of Scientific Discovery",
+     "y": 2015,
+     "cc": 132
+    },
+    {
+     "id": "W2139598698",
+     "t": "Scientific Utopia: II. Restructuring incentives and practices to promote truth over publishability",
+     "y": 2016,
+     "cc": 116
+    },
+    {
+     "id": "W2104122913",
+     "t": "Attacks on Science: The Risks to Evidence-Based Policy",
+     "y": 2002,
+     "cc": 108
+    }
+   ],
+   "label": "과학 재현성 및 신뢰성",
+   "desc": "재현성 위기와 과학적 진실성을 다루며, 출판 압력과 인센티브 구조가 연구 신뢰도에 미치는 영향을 모델링하고, 이러한 문제들이 증거 기반 정책에 미치는 위험을 분석한다."
+  },
+  {
+   "c": 28,
+   "size": 163,
+   "median_year": 2020,
+   "terms": [
+    "predatory",
+    "journals",
+    "publishing",
+    "what",
+    "review",
+    "publishers"
+   ],
+   "top": [
+    {
+     "id": "W2800975350",
+     "t": "Problems and challenges of predatory journals",
+     "y": 2018,
+     "cc": 222
+    },
+    {
+     "id": "W2913304944",
+     "t": "Blacklists and Whitelists To Tackle Predatory Publishing: a Cross-Sectional Comparison and Thematic Analysis",
+     "y": 2019,
+     "cc": 139
+    },
+    {
+     "id": "W3102480278",
+     "t": "How is open access accused of being predatory? The impact of Beall's lists of predatory journals on academic publishing",
+     "y": 2020,
+     "cc": 122
+    },
+    {
+     "id": "W2529714221",
+     "t": "Study of Predatory Open Access Nursing Journals",
+     "y": 2016,
+     "cc": 106
+    },
+    {
+     "id": "W2756498337",
+     "t": "Predatory publications in evidence syntheses",
+     "y": 2019,
+     "cc": 82
+    },
+    {
+     "id": "W2322676759",
+     "t": "Ranking Predatory Journals; Solve the Problem Instead of Removing It!",
+     "y": 2016,
+     "cc": 81
+    },
+    {
+     "id": "W2750942890",
+     "t": "Predatory and fake scientific journals/publishers: A global outbreak with rising trend: A review",
+     "y": 2014,
+     "cc": 80
+    },
+    {
+     "id": "W3050327845",
+     "t": "Predatory Open Access Journals are Indexed in Reputable Databases: a Revisiting Issue or an Unsolved Problem",
+     "y": 2020,
+     "cc": 69
+    }
+   ],
+   "label": "Predatory Publishing and Indexing",
+   "desc": "학술지의 사기성 출판 관행, 블랙리스트·화이트리스트 활용, 오픈액세스와의 연관성, 그리고 신뢰할 수 있는 데이터베이스 색인 문제 등을 분석하는 연구 분야."
+  },
+  {
+   "c": 29,
+   "size": 245,
+   "median_year": 2018,
+   "terms": [
+    "impact",
+    "evaluation",
+    "assessment",
+    "metrics",
+    "quality",
+    "academic"
+   ],
+   "top": [
+    {
+     "id": "W2263556835",
+     "t": "Bibliometrics: tracking research impact by selecting the appropriate metrics",
+     "y": 2015,
+     "cc": 631
+    },
+    {
+     "id": "W2012470677",
+     "t": "New developments in the use of citation analysis in research evaluation",
+     "y": 2009,
+     "cc": 502
+    },
+    {
+     "id": "W2790377064",
+     "t": "Are university rankings useful to improve research? A systematic review",
+     "y": 2018,
+     "cc": 194
+    },
+    {
+     "id": "W1696956904",
+     "t": "Multidimensional assessment of scholarly research impact",
+     "y": 2015,
+     "cc": 166
+    },
+    {
+     "id": "W2765514182",
+     "t": "Thinking with indicators. Exploring the epistemic impacts of academic performance indicators in the life sciences",
+     "y": 2017,
+     "cc": 137
+    },
+    {
+     "id": "W2616425602",
+     "t": "Indicators as judgment devices: An empirical study of citizen bibliometrics in research evaluation",
+     "y": 2017,
+     "cc": 123
+    },
+    {
+     "id": "W2021834881",
+     "t": "The use of bibliometrics to measure research quality in UK higher education institutions",
+     "y": 2009,
+     "cc": 105
+    },
+    {
+     "id": "W2051021140",
+     "t": "Validating research performance metrics against peer rankings",
+     "y": 2008,
+     "cc": 101
+    }
+   ],
+   "label": "연구 성과 측정 및 평가",
+   "desc": "이 클러스터는 논문 인용·지표를 활용해 학술 연구의 영향력, 품질 및 대학 순위 등을 정량화하고, 동료 평가와 비교해 그 타당성을 검증하는 방법을 탐구한다."
+  },
+  {
+   "c": 30,
+   "size": 190,
+   "median_year": 2018,
+   "terms": [
+    "scopus",
+    "scholar",
+    "google",
+    "citation",
+    "comparison",
+    "coverage"
+   ],
+   "top": [
+    {
+     "id": "W2120109270",
+     "t": "Comparison of PubMed, Scopus, Web of Science, and Google Scholar: strengths and weaknesses",
+     "y": 2007,
+     "cc": 4861
+    },
+    {
+     "id": "W2145535121",
+     "t": "A Comparison between Two Main Academic Literature Collections: Web of Science and Scopus Databases",
+     "y": 2013,
+     "cc": 1887
+    },
+    {
+     "id": "W4255356361",
+     "t": "Impact of data sources on citation counts and rankings of LIS faculty: Web of science versus scopus and google scholar",
+     "y": 2007,
+     "cc": 970
+    },
+    {
+     "id": "W1986759740",
+     "t": "Comparisons of Citations in Web of Science, Scopus, and Google Scholar for Articles Published in General Medical Journals",
+     "y": 2009,
+     "cc": 828
+    },
+    {
+     "id": "W4243763775",
+     "t": "Citation counting, citation ranking, and <i>h</i>‐index of human‐computer interaction researchers: A comparison of Scopus and Web of Science",
+     "y": 2008,
+     "cc": 351
+    },
+    {
+     "id": "W1520879087",
+     "t": "Web of Science, Scopus and Google Scholar",
+     "y": 2013,
+     "cc": 285
+    },
+    {
+     "id": "W2002117998",
+     "t": "Citation Analysis: A Comparison of Google Scholar, Scopus, and Web of Science",
+     "y": 2006,
+     "cc": 258
+    },
+    {
+     "id": "W3102325394",
+     "t": "Coverage of highly-cited documents in Google Scholar, Web of Science, and Scopus: a multidisciplinary comparison",
+     "y": 2018,
+     "cc": 188
+    }
+   ],
+   "label": "학술 데이터베이스 인용 비교",
+   "desc": "Scopus, Web of Science, Google Scholar 등 주요 학술 데이터베이스의 인용 수, h‑index, 문헌 커버리지를 비교·평가하여 각 데이터소스의 강점과 약점을 규명하는 연구."
+  },
+  {
+   "c": 31,
+   "size": 87,
+   "median_year": 2018,
+   "terms": [
+    "gender",
+    "differences",
+    "academic",
+    "authorship",
+    "disparities",
+    "women"
+   ],
+   "top": [
+    {
+     "id": "W2050990045",
+     "t": "Bibliometrics: Global gender disparities in science",
+     "y": 2013,
+     "cc": 1497
+    },
+    {
+     "id": "W2136945077",
+     "t": "Gender differences in grant peer review: A meta-analysis",
+     "y": 2007,
+     "cc": 347
+    },
+    {
+     "id": "W2037915805",
+     "t": "Gender differences in research productivity: A bibliometric analysis of the Italian academic system",
+     "y": 2009,
+     "cc": 226
+    },
+    {
+     "id": "W2075991632",
+     "t": "Gender differences in research collaboration",
+     "y": 2013,
+     "cc": 203
+    },
+    {
+     "id": "W1979161062",
+     "t": "Research trends in gender differences in higher education and science: a co-word analysis",
+     "y": 2014,
+     "cc": 96
+    },
+    {
+     "id": "W2072550673",
+     "t": "Gender inequality in awarded research grants",
+     "y": 2012,
+     "cc": 88
+    },
+    {
+     "id": "W2060789134",
+     "t": "Scientific output and impact of postdoctoral scientists: a gender perspective",
+     "y": 2009,
+     "cc": 87
+    },
+    {
+     "id": "W1483919244",
+     "t": "Gender and scholarly productivity",
+     "y": 2002,
+     "cc": 70
+    }
+   ],
+   "label": "Gender Disparities in Academic Science",
+   "desc": "이 연구군은 과학 분야에서 성별에 따른 연구 생산성, 협업, 연구비 수여 등 다양한 지표의 차이를 계량적으로 분석하고, 여성 과학자의 불평등 현상을 밝히는 데 초점을 둔다."
+  },
+  {
+   "c": 32,
+   "size": 191,
+   "median_year": 2022,
+   "terms": [
+    "academic",
+    "productivity",
+    "career",
+    "researchers",
+    "medical",
+    "doctoral"
+   ],
+   "top": [
+    {
+     "id": "W2942862229",
+     "t": "Productivity, prominence, and the effects of academic environment",
+     "y": 2019,
+     "cc": 220
+    },
+    {
+     "id": "W2096266753",
+     "t": "What Should I Be Doing, and Where Are They Doing It? Scholarly Productivity of Academic Psychologists",
+     "y": 2006,
+     "cc": 99
+    },
+    {
+     "id": "W2021622204",
+     "t": "Comparing Research Productivity Across Disciplines and Career Stages",
+     "y": 2013,
+     "cc": 80
+    },
+    {
+     "id": "W2983135935",
+     "t": "Early career performance and its correlation with gender and publication output during doctoral education",
+     "y": 2019,
+     "cc": 61
+    },
+    {
+     "id": "W2067547467",
+     "t": "Recognition and weak ties: is there a positive effect of postdoctoral position on academic performance and career development?",
+     "y": 2009,
+     "cc": 57
+    },
+    {
+     "id": "W2166055197",
+     "t": "Crossing the hurdle: the determinants of individual scientific performance",
+     "y": 2014,
+     "cc": 57
+    },
+    {
+     "id": "W2796465735",
+     "t": "Academic breeding grounds: Home department conditions and early career performance of academic researchers",
+     "y": 2019,
+     "cc": 53
+    },
+    {
+     "id": "W3047603579",
+     "t": "Do successful PhD outcomes reflect the research environment rather than academic ability?",
+     "y": 2020,
+     "cc": 52
+    }
+   ],
+   "label": "초기 학술 생산성 요인",
+   "desc": "학위 과정·포스트닥 등 연구 환경이 초기 연구자들의 생산성과 경력 발전에 미치는 영향을 성별·학문 분야별로 분석한다."
+  },
+  {
+   "c": 33,
+   "size": 134,
+   "median_year": 2010,
+   "terms": [
+    "impact",
+    "factor",
+    "journal",
+    "factors",
+    "journals",
+    "citation"
+   ],
+   "top": [
+    {
+     "id": "W1575605140",
+     "t": "Impact factor: a valid measure of journal quality?",
+     "y": 2003,
+     "cc": 589
+    },
+    {
+     "id": "W1837245417",
+     "t": "UNDERSTANDING THE LIMITATIONS OF THE JOURNAL IMPACT FACTOR",
+     "y": 2003,
+     "cc": 304
+    },
+    {
+     "id": "W1482062756",
+     "t": "The \"impact factor\" revisited",
+     "y": 2005,
+     "cc": 233
+    },
+    {
+     "id": "W1987191136",
+     "t": "The use and misuse of journal metrics and other citation indicators",
+     "y": 2009,
+     "cc": 227
+    },
+    {
+     "id": "W2029304379",
+     "t": "Impact factors: uses and abuses",
+     "y": 2002,
+     "cc": 125
+    },
+    {
+     "id": "W4292079670",
+     "t": "Citation counts and journal impact factors do not capture some indicators of research quality in the behavioural and brain sciences",
+     "y": 2022,
+     "cc": 121
+    },
+    {
+     "id": "W2013731798",
+     "t": "Assessing citations with the Eigenfactor™ Metrics",
+     "y": 2008,
+     "cc": 116
+    },
+    {
+     "id": "W2070315769",
+     "t": "Author Impact Factor: tracking the dynamics of individual scientific impact",
+     "y": 2014,
+     "cc": 113
+    }
+   ],
+   "label": "Journal Impact Factor Evaluation",
+   "desc": "학술지 영향력 지표인 임팩트 팩터의 정의·한계·오용을 검토하고, Eigenfactor와 저자 임팩트 팩터 등 대안적 측정법을 논의한다."
+  },
+  {
+   "c": 34,
+   "size": 288,
+   "median_year": 2014,
+   "terms": [
+    "citation",
+    "citations",
+    "impact",
+    "papers",
+    "literature",
+    "co-citation"
+   ],
+   "top": [
+    {
+     "id": "W2277805675",
+     "t": "Factors affecting number of citations: a comprehensive review of the literature",
+     "y": 2016,
+     "cc": 906
+    },
+    {
+     "id": "W1966498024",
+     "t": "Scholarly publishing in the Internet age: a citation analysis of computer science literature",
+     "y": 2001,
+     "cc": 192
+    },
+    {
+     "id": "W2143043008",
+     "t": "Citations to scientific articles: Its distribution and dependence on the article features",
+     "y": 2009,
+     "cc": 179
+    },
+    {
+     "id": "W2236548145",
+     "t": "Citation and content analysis",
+     "y": 2004,
+     "cc": 159
+    },
+    {
+     "id": "W2079432766",
+     "t": "The distribution of references across texts: Some implications for citation analysis",
+     "y": 2013,
+     "cc": 138
+    },
+    {
+     "id": "W1999636793",
+     "t": "Regression for citation data: An evaluation of different methods",
+     "y": 2014,
+     "cc": 129
+    },
+    {
+     "id": "W1541089782",
+     "t": "Predicting the long-term citation impact of recent publications",
+     "y": 2015,
+     "cc": 102
+    },
+    {
+     "id": "W2044326206",
+     "t": "A new look at evidence of scholarly citation in citation indexes and from web sources",
+     "y": 2007,
+     "cc": 85
+    }
+   ],
+   "label": "Citation Impact Prediction and Analysis",
+   "desc": "이 연구군은 논문의 인용 수에 영향을 주는 요인, 인용 분포와 특성, 인용 데이터에 대한 회귀·통계 모델링, 그리고 장기 인용 영향 예측 방법 등을 다룬다."
+  },
+  {
+   "c": 35,
+   "size": 262,
+   "median_year": 2017,
+   "terms": [
+    "scientists",
+    "global",
+    "impact",
+    "world",
+    "knowledge",
+    "china"
+   ],
+   "top": [
+    {
+     "id": "W2322006099",
+     "t": "The Statistical Crisis in Science",
+     "y": 2014,
+     "cc": 965
+    },
+    {
+     "id": "W2100484636",
+     "t": "Mapping the backbone of science",
+     "y": 2005,
+     "cc": 954
+    },
+    {
+     "id": "W2581942536",
+     "t": "On doing better science: From thrill of discovery to policy implications",
+     "y": 2017,
+     "cc": 478
+    },
+    {
+     "id": "W2074040980",
+     "t": "Let's make science metrics more scientific",
+     "y": 2010,
+     "cc": 307
+    },
+    {
+     "id": "W2028321792",
+     "t": "The mismeasurement of science",
+     "y": 2007,
+     "cc": 302
+    },
+    {
+     "id": "W1968900087",
+     "t": "Predicting scientific success",
+     "y": 2012,
+     "cc": 248
+    },
+    {
+     "id": "W890714660",
+     "t": "The bureaucratization of science",
+     "y": 2015,
+     "cc": 110
+    },
+    {
+     "id": "W3097609122",
+     "t": "Science and public policy",
+     "y": 2020,
+     "cc": 98
+    }
+   ],
+   "label": "과학 평가와 정책 메트릭",
+   "desc": "전 세계 과학의 영향과 지식 흐름을 정량화하는 방법을 비판·개선하고, 측정 오류와 통계 위기를 다루며, 이러한 메트릭이 과학 정책·관료화에 미치는 영향을 탐구한다."
+  },
+  {
+   "c": 36,
+   "size": 198,
+   "median_year": 2020,
+   "terms": [
+    "funding",
+    "grant",
+    "impact",
+    "national",
+    "review",
+    "public"
+   ],
+   "top": [
+    {
+     "id": "W2025864890",
+     "t": "Big Science vs. Little Science: How Scientific Impact Scales with Funding",
+     "y": 2013,
+     "cc": 187
+    },
+    {
+     "id": "W1867868077",
+     "t": "How to Receive More Funding for Your Research? Get Connected to the Right People!",
+     "y": 2015,
+     "cc": 127
+    },
+    {
+     "id": "W2808695277",
+     "t": "Contest models highlight inherent inefficiencies of scientific funding competitions",
+     "y": 2019,
+     "cc": 122
+    },
+    {
+     "id": "W2970662515",
+     "t": "Concentration or dispersal of research funding?",
+     "y": 2019,
+     "cc": 113
+    },
+    {
+     "id": "W1828262756",
+     "t": "Anatomy of funded research in science",
+     "y": 2015,
+     "cc": 102
+    },
+    {
+     "id": "W2744367301",
+     "t": "What do we know about grant peer review in the health sciences?",
+     "y": 2018,
+     "cc": 102
+    },
+    {
+     "id": "W1919087151",
+     "t": "The impact of research funding on scientific outputs: Evidence from six smaller <scp>E</scp>uropean countries",
+     "y": 2015,
+     "cc": 99
+    },
+    {
+     "id": "W2412531419",
+     "t": "Bias in Research Grant Evaluation Has Dire Consequences for Small Universities",
+     "y": 2016,
+     "cc": 89
+    }
+   ],
+   "label": "연구비 배분과 과학적 영향",
+   "desc": "연구비가 어떻게 배분되고 평가되는지가 과학적 산출물과 영향에 미치는 효과와 효율성을 분석하고, 자금 집중·분산, 평가 편향, 경쟁 구조의 비효율성을 탐구한다."
+  },
+  {
+   "c": 37,
+   "size": 172,
+   "median_year": 2020,
+   "terms": [
+    "writing",
+    "publishing",
+    "review",
+    "academic",
+    "preprints",
+    "journals"
+   ],
+   "top": [
+    {
+     "id": "W2111060111",
+     "t": "Ten Simple Rules for Writing a Literature Review",
+     "y": 2013,
+     "cc": 370
+    },
+    {
+     "id": "W4313894866",
+     "t": "The Science of Literature Reviews: Searching, Identifying, Selecting, and Synthesising",
+     "y": 2023,
+     "cc": 233
+    },
+    {
+     "id": "W1536119709",
+     "t": "Writing Scientific Research Articles: Strategy and Steps",
+     "y": 2009,
+     "cc": 128
+    },
+    {
+     "id": "W3006841776",
+     "t": "Rise of the Rxivs: How Preprint Servers are Changing the Publishing Process",
+     "y": 2020,
+     "cc": 91
+    },
+    {
+     "id": "W3043305063",
+     "t": "Improving transparency and scientific rigor in academic publishing",
+     "y": 2018,
+     "cc": 82
+    },
+    {
+     "id": "W2797768256",
+     "t": "Ten simple rules for responsible referencing",
+     "y": 2018,
+     "cc": 70
+    },
+    {
+     "id": "W2889684729",
+     "t": "Improving transparency and scientific rigor in academic publishing",
+     "y": 2018,
+     "cc": 62
+    },
+    {
+     "id": "W4390937355",
+     "t": "Writing a Scientific Review Article: Comprehensive Insights for Beginners",
+     "y": 2024,
+     "cc": 28
+    }
+   ],
+   "label": "학술 논문 작성 및 투명성",
+   "desc": "학술 논문과 리뷰 작성 방법, 참고문헌 관리, 프리프린트 활용 및 출판 과정의 투명성과 엄격성을 향상시키는 연구를 다룬다."
+  },
+  {
+   "c": 38,
+   "size": 173,
+   "median_year": 2021,
+   "terms": [
+    "bibliometric",
+    "countries",
+    "global",
+    "publications",
+    "africa",
+    "health"
+   ],
+   "top": [
+    {
+     "id": "W2980894577",
+     "t": "Stuck in the middle: a systematic review of authorship in collaborative health research in Africa, 2014–2016",
+     "y": 2019,
+     "cc": 295
+    },
+    {
+     "id": "W2145404576",
+     "t": "Arab nations lagging behind other Middle Eastern countries in biomedical research: a comparative study",
+     "y": 2009,
+     "cc": 160
+    },
+    {
+     "id": "W1556932601",
+     "t": "Increasing International Gaps in Health-Related Publications",
+     "y": 2005,
+     "cc": 106
+    },
+    {
+     "id": "W2114779871",
+     "t": "Worldwide research productivity in the field of rheumatology from 1996 to 2010: a bibliometric analysis",
+     "y": 2013,
+     "cc": 105
+    },
+    {
+     "id": "W1980757397",
+     "t": "Global Cardiovascular Research Output, Citations, and Collaborations: A Time-Trend, Bibliometric Analysis (1999–2008)",
+     "y": 2013,
+     "cc": 97
+    },
+    {
+     "id": "W1859296017",
+     "t": "A bibliometric analysis in the fields of preventive medicine, occupational and environmental medicine, epidemiology, and public health",
+     "y": 2006,
+     "cc": 94
+    },
+    {
+     "id": "W1560588388",
+     "t": "A bibliometric analysis of research productivity in Parasitology by different world regions during a 9-year period (1995–2003)",
+     "y": 2006,
+     "cc": 92
+    },
+    {
+     "id": "W2093929163",
+     "t": "Mapping the health research landscape in Sub-Saharan Africa: a study of trends in biomedical publications",
+     "y": 2009,
+     "cc": 84
+    }
+   ],
+   "label": "Global Health Research Bibliometrics",
+   "desc": "전 세계와 지역(아프리카, 중동 등) 보건 분야 연구의 생산성, 인용 및 협업 패턴을 서지계량적으로 분석한 연구들"
+  },
+  {
+   "c": 39,
+   "size": 283,
+   "median_year": 2021,
+   "terms": [
+    "knowledge",
+    "patent",
+    "mapping",
+    "networks",
+    "network",
+    "information"
+   ],
+   "top": [
+    {
+     "id": "W2135216654",
+     "t": "Patterns of connections and movements in dual‐map overlays: A new method of publication portfolio analysis",
+     "y": 2013,
+     "cc": 627
+    },
+    {
+     "id": "W2888592790",
+     "t": "Dimensions: Building Context for Search and Evaluation",
+     "y": 2018,
+     "cc": 318
+    },
+    {
+     "id": "W1504939813",
+     "t": "Creation of a highly detailed, dynamic, global model and map of science",
+     "y": 2013,
+     "cc": 168
+    },
+    {
+     "id": "W2011634531",
+     "t": "Mapping knowledge domains: Characterizing PNAS",
+     "y": 2004,
+     "cc": 140
+    },
+    {
+     "id": "W3013821317",
+     "t": "Trends and Features of the Applications of Natural Language Processing Techniques for Clinical Trials Text Analysis",
+     "y": 2020,
+     "cc": 65
+    },
+    {
+     "id": "W4206478242",
+     "t": "Citation network analysis",
+     "y": 2022,
+     "cc": 56
+    },
+    {
+     "id": "W4389775318",
+     "t": "What's next? Forecasting scientific research trends",
+     "y": 2023,
+     "cc": 22
+    },
+    {
+     "id": "W2008757894",
+     "t": "Advancing Science through Mining Libraries, Ontologies, and Communities",
+     "y": 2011,
+     "cc": 18
+    }
+   ],
+   "label": "과학 지식 네트워크 매핑",
+   "desc": "과학, 특허, 정보 등 다양한 데이터의 네트워크와 시각화 기법을 이용해 지식 영역을 정량·정성적으로 분석하고, 연구 흐름·트렌드와 미래 예측을 수행하는 연구 분야입니다."
+  }
+ ],
+ "links": [
+  {
+   "s": 19,
+   "t": 27,
+   "v": 121
+  },
+  {
+   "s": 8,
+   "t": 27,
+   "v": 11
+  },
+  {
+   "s": 35,
+   "t": 27,
+   "v": 116
+  },
+  {
+   "s": 34,
+   "t": 27,
+   "v": 21
+  },
+  {
+   "s": 24,
+   "t": 27,
+   "v": 17
+  },
+  {
+   "s": 32,
+   "t": 27,
+   "v": 19
+  },
+  {
+   "s": 15,
+   "t": 27,
+   "v": 78
+  },
+  {
+   "s": 21,
+   "t": 27,
+   "v": 73
+  },
+  {
+   "s": 3,
+   "t": 27,
+   "v": 9
+  },
+  {
+   "s": 18,
+   "t": 27,
+   "v": 25
+  },
+  {
+   "s": 29,
+   "t": 27,
+   "v": 31
+  },
+  {
+   "s": 7,
+   "t": 27,
+   "v": 15
+  },
+  {
+   "s": 2,
+   "t": 27,
+   "v": 35
+  },
+  {
+   "s": 36,
+   "t": 27,
+   "v": 41
+  },
+  {
+   "s": 4,
+   "t": 27,
+   "v": 29
+  },
+  {
+   "s": 25,
+   "t": 27,
+   "v": 9
+  },
+  {
+   "s": 13,
+   "t": 27,
+   "v": 24
+  },
+  {
+   "s": 26,
+   "t": 27,
+   "v": 14
+  },
+  {
+   "s": 19,
+   "t": 35,
+   "v": 227
+  },
+  {
+   "s": 27,
+   "t": 35,
+   "v": 81
+  },
+  {
+   "s": 15,
+   "t": 35,
+   "v": 156
+  },
+  {
+   "s": 6,
+   "t": 35,
+   "v": 47
+  },
+  {
+   "s": 30,
+   "t": 35,
+   "v": 24
+  },
+  {
+   "s": 9,
+   "t": 35,
+   "v": 50
+  },
+  {
+   "s": 19,
+   "t": 15,
+   "v": 177
+  },
+  {
+   "s": 35,
+   "t": 15,
+   "v": 208
+  },
+  {
+   "s": 18,
+   "t": 15,
+   "v": 269
+  },
+  {
+   "s": 21,
+   "t": 15,
+   "v": 146
+  },
+  {
+   "s": 34,
+   "t": 15,
+   "v": 562
+  },
+  {
+   "s": 16,
+   "t": 15,
+   "v": 156
+  },
+  {
+   "s": 13,
+   "t": 15,
+   "v": 125
+  },
+  {
+   "s": 17,
+   "t": 15,
+   "v": 70
+  },
+  {
+   "s": 33,
+   "t": 15,
+   "v": 154
+  },
+  {
+   "s": 8,
+   "t": 15,
+   "v": 209
+  },
+  {
+   "s": 27,
+   "t": 15,
+   "v": 68
+  },
+  {
+   "s": 24,
+   "t": 35,
+   "v": 47
+  },
+  {
+   "s": 35,
+   "t": 19,
+   "v": 197
+  },
+  {
+   "s": 15,
+   "t": 19,
+   "v": 193
+  },
+  {
+   "s": 2,
+   "t": 19,
+   "v": 111
+  },
+  {
+   "s": 21,
+   "t": 19,
+   "v": 39
+  },
+  {
+   "s": 31,
+   "t": 19,
+   "v": 25
+  },
+  {
+   "s": 4,
+   "t": 19,
+   "v": 36
+  },
+  {
+   "s": 8,
+   "t": 19,
+   "v": 20
+  },
+  {
+   "s": 22,
+   "t": 19,
+   "v": 118
+  },
+  {
+   "s": 13,
+   "t": 19,
+   "v": 54
+  },
+  {
+   "s": 17,
+   "t": 19,
+   "v": 8
+  },
+  {
+   "s": 32,
+   "t": 19,
+   "v": 64
+  },
+  {
+   "s": 16,
+   "t": 19,
+   "v": 21
+  },
+  {
+   "s": 18,
+   "t": 19,
+   "v": 27
+  },
+  {
+   "s": 39,
+   "t": 19,
+   "v": 38
+  },
+  {
+   "s": 34,
+   "t": 19,
+   "v": 53
+  },
+  {
+   "s": 36,
+   "t": 19,
+   "v": 56
+  },
+  {
+   "s": 29,
+   "t": 19,
+   "v": 46
+  },
+  {
+   "s": 27,
+   "t": 19,
+   "v": 148
+  },
+  {
+   "s": 6,
+   "t": 19,
+   "v": 39
+  },
+  {
+   "s": 10,
+   "t": 19,
+   "v": 27
+  },
+  {
+   "s": 9,
+   "t": 19,
+   "v": 66
+  },
+  {
+   "s": 32,
+   "t": 6,
+   "v": 41
+  },
+  {
+   "s": 19,
+   "t": 39,
+   "v": 70
+  },
+  {
+   "s": 3,
+   "t": 39,
+   "v": 39
+  },
+  {
+   "s": 19,
+   "t": 6,
+   "v": 36
+  },
+  {
+   "s": 18,
+   "t": 6,
+   "v": 17
+  },
+  {
+   "s": 15,
+   "t": 6,
+   "v": 78
+  },
+  {
+   "s": 9,
+   "t": 6,
+   "v": 11
+  },
+  {
+   "s": 35,
+   "t": 6,
+   "v": 59
+  },
+  {
+   "s": 0,
+   "t": 17,
+   "v": 419
+  },
+  {
+   "s": 20,
+   "t": 17,
+   "v": 66
+  },
+  {
+   "s": 21,
+   "t": 17,
+   "v": 54
+  },
+  {
+   "s": 16,
+   "t": 17,
+   "v": 11
+  },
+  {
+   "s": 6,
+   "t": 17,
+   "v": 56
+  },
+  {
+   "s": 34,
+   "t": 17,
+   "v": 54
+  },
+  {
+   "s": 37,
+   "t": 19,
+   "v": 12
+  },
+  {
+   "s": 7,
+   "t": 19,
+   "v": 168
+  },
+  {
+   "s": 20,
+   "t": 27,
+   "v": 164
+  },
+  {
+   "s": 17,
+   "t": 27,
+   "v": 39
+  },
+  {
+   "s": 6,
+   "t": 27,
+   "v": 46
+  },
+  {
+   "s": 39,
+   "t": 27,
+   "v": 12
+  },
+  {
+   "s": 9,
+   "t": 27,
+   "v": 24
+  },
+  {
+   "s": 16,
+   "t": 35,
+   "v": 23
+  },
+  {
+   "s": 32,
+   "t": 35,
+   "v": 26
+  },
+  {
+   "s": 18,
+   "t": 35,
+   "v": 43
+  },
+  {
+   "s": 22,
+   "t": 35,
+   "v": 106
+  },
+  {
+   "s": 26,
+   "t": 19,
+   "v": 50
+  },
+  {
+   "s": 30,
+   "t": 19,
+   "v": 10
+  },
+  {
+   "s": 19,
+   "t": 24,
+   "v": 115
+  },
+  {
+   "s": 26,
+   "t": 24,
+   "v": 33
+  },
+  {
+   "s": 35,
+   "t": 24,
+   "v": 40
+  },
+  {
+   "s": 36,
+   "t": 24,
+   "v": 52
+  },
+  {
+   "s": 22,
+   "t": 24,
+   "v": 53
+  },
+  {
+   "s": 19,
+   "t": 13,
+   "v": 102
+  },
+  {
+   "s": 15,
+   "t": 13,
+   "v": 159
+  },
+  {
+   "s": 29,
+   "t": 13,
+   "v": 21
+  },
+  {
+   "s": 3,
+   "t": 13,
+   "v": 79
+  },
+  {
+   "s": 2,
+   "t": 13,
+   "v": 63
+  },
+  {
+   "s": 39,
+   "t": 13,
+   "v": 69
+  },
+  {
+   "s": 24,
+   "t": 13,
+   "v": 12
+  },
+  {
+   "s": 35,
+   "t": 13,
+   "v": 121
+  },
+  {
+   "s": 32,
+   "t": 13,
+   "v": 11
+  },
+  {
+   "s": 16,
+   "t": 13,
+   "v": 47
+  },
+  {
+   "s": 36,
+   "t": 13,
+   "v": 53
+  },
+  {
+   "s": 10,
+   "t": 35,
+   "v": 15
+  },
+  {
+   "s": 2,
+   "t": 35,
+   "v": 57
+  },
+  {
+   "s": 6,
+   "t": 34,
+   "v": 34
+  },
+  {
+   "s": 35,
+   "t": 34,
+   "v": 97
+  },
+  {
+   "s": 22,
+   "t": 34,
+   "v": 67
+  },
+  {
+   "s": 19,
+   "t": 34,
+   "v": 63
+  },
+  {
+   "s": 12,
+   "t": 19,
+   "v": 12
+  },
+  {
+   "s": 36,
+   "t": 22,
+   "v": 126
+  },
+  {
+   "s": 19,
+   "t": 22,
+   "v": 158
+  },
+  {
+   "s": 25,
+   "t": 22,
+   "v": 30
+  },
+  {
+   "s": 15,
+   "t": 22,
+   "v": 98
+  },
+  {
+   "s": 9,
+   "t": 22,
+   "v": 68
+  },
+  {
+   "s": 27,
+   "t": 22,
+   "v": 79
+  },
+  {
+   "s": 39,
+   "t": 22,
+   "v": 14
+  },
+  {
+   "s": 35,
+   "t": 22,
+   "v": 152
+  },
+  {
+   "s": 12,
+   "t": 22,
+   "v": 28
+  },
+  {
+   "s": 19,
+   "t": 10,
+   "v": 24
+  },
+  {
+   "s": 21,
+   "t": 10,
+   "v": 179
+  },
+  {
+   "s": 27,
+   "t": 10,
+   "v": 48
+  },
+  {
+   "s": 29,
+   "t": 10,
+   "v": 35
+  },
+  {
+   "s": 8,
+   "t": 35,
+   "v": 31
+  },
+  {
+   "s": 26,
+   "t": 35,
+   "v": 41
+  },
+  {
+   "s": 36,
+   "t": 35,
+   "v": 50
+  },
+  {
+   "s": 20,
+   "t": 35,
+   "v": 26
+  },
+  {
+   "s": 29,
+   "t": 35,
+   "v": 47
+  },
+  {
+   "s": 3,
+   "t": 35,
+   "v": 37
+  },
+  {
+   "s": 33,
+   "t": 35,
+   "v": 13
+  },
+  {
+   "s": 31,
+   "t": 35,
+   "v": 20
+  },
+  {
+   "s": 4,
+   "t": 35,
+   "v": 60
+  },
+  {
+   "s": 7,
+   "t": 35,
+   "v": 80
+  },
+  {
+   "s": 13,
+   "t": 35,
+   "v": 87
+  },
+  {
+   "s": 34,
+   "t": 35,
+   "v": 67
+  },
+  {
+   "s": 39,
+   "t": 35,
+   "v": 25
+  },
+  {
+   "s": 1,
+   "t": 35,
+   "v": 16
+  },
+  {
+   "s": 35,
+   "t": 9,
+   "v": 42
+  },
+  {
+   "s": 6,
+   "t": 9,
+   "v": 21
+  },
+  {
+   "s": 22,
+   "t": 9,
+   "v": 66
+  },
+  {
+   "s": 3,
+   "t": 19,
+   "v": 44
+  },
+  {
+   "s": 37,
+   "t": 35,
+   "v": 8
+  },
+  {
+   "s": 38,
+   "t": 35,
+   "v": 8
+  },
+  {
+   "s": 31,
+   "t": 22,
+   "v": 17
+  },
+  {
+   "s": 34,
+   "t": 22,
+   "v": 47
+  },
+  {
+   "s": 24,
+   "t": 22,
+   "v": 28
+  },
+  {
+   "s": 1,
+   "t": 22,
+   "v": 11
+  },
+  {
+   "s": 35,
+   "t": 39,
+   "v": 45
+  },
+  {
+   "s": 20,
+   "t": 19,
+   "v": 18
+  },
+  {
+   "s": 7,
+   "t": 26,
+   "v": 384
+  },
+  {
+   "s": 32,
+   "t": 26,
+   "v": 26
+  },
+  {
+   "s": 19,
+   "t": 26,
+   "v": 117
+  },
+  {
+   "s": 35,
+   "t": 26,
+   "v": 126
+  },
+  {
+   "s": 15,
+   "t": 26,
+   "v": 113
+  },
+  {
+   "s": 21,
+   "t": 26,
+   "v": 40
+  },
+  {
+   "s": 34,
+   "t": 26,
+   "v": 72
+  },
+  {
+   "s": 36,
+   "t": 26,
+   "v": 18
+  },
+  {
+   "s": 24,
+   "t": 26,
+   "v": 21
+  },
+  {
+   "s": 27,
+   "t": 39,
+   "v": 35
+  },
+  {
+   "s": 17,
+   "t": 39,
+   "v": 15
+  },
+  {
+   "s": 20,
+   "t": 39,
+   "v": 30
+  },
+  {
+   "s": 9,
+   "t": 39,
+   "v": 20
+  },
+  {
+   "s": 30,
+   "t": 39,
+   "v": 37
+  },
+  {
+   "s": 12,
+   "t": 39,
+   "v": 29
+  },
+  {
+   "s": 15,
+   "t": 39,
+   "v": 74
+  },
+  {
+   "s": 22,
+   "t": 39,
+   "v": 20
+  },
+  {
+   "s": 1,
+   "t": 39,
+   "v": 9
+  },
+  {
+   "s": 27,
+   "t": 9,
+   "v": 13
+  },
+  {
+   "s": 36,
+   "t": 9,
+   "v": 26
+  },
+  {
+   "s": 35,
+   "t": 3,
+   "v": 64
+  },
+  {
+   "s": 16,
+   "t": 3,
+   "v": 68
+  },
+  {
+   "s": 27,
+   "t": 3,
+   "v": 35
+  },
+  {
+   "s": 29,
+   "t": 15,
+   "v": 175
+  },
+  {
+   "s": 6,
+   "t": 15,
+   "v": 98
+  },
+  {
+   "s": 10,
+   "t": 27,
+   "v": 53
+  },
+  {
+   "s": 17,
+   "t": 20,
+   "v": 61
+  },
+  {
+   "s": 29,
+   "t": 20,
+   "v": 13
+  },
+  {
+   "s": 19,
+   "t": 20,
+   "v": 21
+  },
+  {
+   "s": 34,
+   "t": 20,
+   "v": 19
+  },
+  {
+   "s": 22,
+   "t": 20,
+   "v": 13
+  },
+  {
+   "s": 6,
+   "t": 20,
+   "v": 62
+  },
+  {
+   "s": 27,
+   "t": 20,
+   "v": 153
+  },
+  {
+   "s": 15,
+   "t": 20,
+   "v": 61
+  },
+  {
+   "s": 20,
+   "t": 34,
+   "v": 12
+  },
+  {
+   "s": 29,
+   "t": 34,
+   "v": 76
+  },
+  {
+   "s": 15,
+   "t": 34,
+   "v": 620
+  },
+  {
+   "s": 27,
+   "t": 13,
+   "v": 52
+  },
+  {
+   "s": 19,
+   "t": 32,
+   "v": 83
+  },
+  {
+   "s": 15,
+   "t": 32,
+   "v": 84
+  },
+  {
+   "s": 36,
+   "t": 32,
+   "v": 35
+  },
+  {
+   "s": 27,
+   "t": 32,
+   "v": 41
+  },
+  {
+   "s": 35,
+   "t": 32,
+   "v": 63
+  },
+  {
+   "s": 4,
+   "t": 32,
+   "v": 36
+  },
+  {
+   "s": 24,
+   "t": 32,
+   "v": 87
+  },
+  {
+   "s": 1,
+   "t": 32,
+   "v": 13
+  },
+  {
+   "s": 39,
+   "t": 32,
+   "v": 8
+  },
+  {
+   "s": 22,
+   "t": 32,
+   "v": 125
+  },
+  {
+   "s": 24,
+   "t": 19,
+   "v": 58
+  },
+  {
+   "s": 12,
+   "t": 36,
+   "v": 30
+  },
+  {
+   "s": 27,
+   "t": 36,
+   "v": 61
+  },
+  {
+   "s": 39,
+   "t": 15,
+   "v": 29
+  },
+  {
+   "s": 36,
+   "t": 15,
+   "v": 50
+  },
+  {
+   "s": 10,
+   "t": 15,
+   "v": 41
+  },
+  {
+   "s": 4,
+   "t": 15,
+   "v": 232
+  },
+  {
+   "s": 14,
+   "t": 39,
+   "v": 9
+  },
+  {
+   "s": 25,
+   "t": 19,
+   "v": 20
+  },
+  {
+   "s": 18,
+   "t": 10,
+   "v": 15
+  },
+  {
+   "s": 20,
+   "t": 10,
+   "v": 106
+  },
+  {
+   "s": 36,
+   "t": 10,
+   "v": 69
+  },
+  {
+   "s": 9,
+   "t": 13,
+   "v": 32
+  },
+  {
+   "s": 34,
+   "t": 39,
+   "v": 35
+  },
+  {
+   "s": 19,
+   "t": 1,
+   "v": 21
+  },
+  {
+   "s": 2,
+   "t": 1,
+   "v": 17
+  },
+  {
+   "s": 25,
+   "t": 1,
+   "v": 33
+  },
+  {
+   "s": 17,
+   "t": 1,
+   "v": 214
+  },
+  {
+   "s": 32,
+   "t": 1,
+   "v": 18
+  },
+  {
+   "s": 15,
+   "t": 1,
+   "v": 47
+  },
+  {
+   "s": 35,
+   "t": 1,
+   "v": 48
+  },
+  {
+   "s": 9,
+   "t": 1,
+   "v": 15
+  },
+  {
+   "s": 27,
+   "t": 1,
+   "v": 181
+  },
+  {
+   "s": 36,
+   "t": 1,
+   "v": 17
+  },
+  {
+   "s": 3,
+   "t": 1,
+   "v": 21
+  },
+  {
+   "s": 24,
+   "t": 1,
+   "v": 12
+  },
+  {
+   "s": 10,
+   "t": 1,
+   "v": 103
+  },
+  {
+   "s": 6,
+   "t": 1,
+   "v": 27
+  },
+  {
+   "s": 22,
+   "t": 1,
+   "v": 24
+  },
+  {
+   "s": 32,
+   "t": 36,
+   "v": 25
+  },
+  {
+   "s": 15,
+   "t": 36,
+   "v": 64
+  },
+  {
+   "s": 19,
+   "t": 36,
+   "v": 68
+  },
+  {
+   "s": 35,
+   "t": 36,
+   "v": 70
+  },
+  {
+   "s": 21,
+   "t": 36,
+   "v": 37
+  },
+  {
+   "s": 16,
+   "t": 36,
+   "v": 16
+  },
+  {
+   "s": 18,
+   "t": 36,
+   "v": 45
+  },
+  {
+   "s": 34,
+   "t": 36,
+   "v": 18
+  },
+  {
+   "s": 13,
+   "t": 36,
+   "v": 52
+  },
+  {
+   "s": 4,
+   "t": 36,
+   "v": 37
+  },
+  {
+   "s": 2,
+   "t": 15,
+   "v": 138
+  },
+  {
+   "s": 24,
+   "t": 15,
+   "v": 39
+  },
+  {
+   "s": 32,
+   "t": 15,
+   "v": 25
+  },
+  {
+   "s": 22,
+   "t": 15,
+   "v": 88
+  },
+  {
+   "s": 13,
+   "t": 39,
+   "v": 82
+  },
+  {
+   "s": 10,
+   "t": 39,
+   "v": 16
+  },
+  {
+   "s": 36,
+   "t": 8,
+   "v": 16
+  },
+  {
+   "s": 19,
+   "t": 8,
+   "v": 31
+  },
+  {
+   "s": 35,
+   "t": 8,
+   "v": 51
+  },
+  {
+   "s": 15,
+   "t": 8,
+   "v": 186
+  },
+  {
+   "s": 16,
+   "t": 8,
+   "v": 94
+  },
+  {
+   "s": 18,
+   "t": 8,
+   "v": 194
+  },
+  {
+   "s": 34,
+   "t": 8,
+   "v": 130
+  },
+  {
+   "s": 32,
+   "t": 8,
+   "v": 9
+  },
+  {
+   "s": 4,
+   "t": 8,
+   "v": 72
+  },
+  {
+   "s": 13,
+   "t": 8,
+   "v": 40
+  },
+  {
+   "s": 12,
+   "t": 27,
+   "v": 13
+  },
+  {
+   "s": 22,
+   "t": 27,
+   "v": 37
+  },
+  {
+   "s": 15,
+   "t": 24,
+   "v": 82
+  },
+  {
+   "s": 18,
+   "t": 24,
+   "v": 52
+  },
+  {
+   "s": 27,
+   "t": 24,
+   "v": 15
+  },
+  {
+   "s": 5,
+   "t": 24,
+   "v": 90
+  },
+  {
+   "s": 30,
+   "t": 24,
+   "v": 20
+  },
+  {
+   "s": 7,
+   "t": 13,
+   "v": 80
+  },
+  {
+   "s": 16,
+   "t": 39,
+   "v": 20
+  },
+  {
+   "s": 37,
+   "t": 39,
+   "v": 21
+  },
+  {
+   "s": 33,
+   "t": 19,
+   "v": 10
+  },
+  {
+   "s": 21,
+   "t": 8,
+   "v": 42
+  },
+  {
+   "s": 17,
+   "t": 8,
+   "v": 10
+  },
+  {
+   "s": 33,
+   "t": 8,
+   "v": 205
+  },
+  {
+   "s": 37,
+   "t": 15,
+   "v": 55
+  },
+  {
+   "s": 9,
+   "t": 15,
+   "v": 29
+  },
+  {
+   "s": 1,
+   "t": 15,
+   "v": 20
+  },
+  {
+   "s": 12,
+   "t": 4,
+   "v": 115
+  },
+  {
+   "s": 13,
+   "t": 4,
+   "v": 131
+  },
+  {
+   "s": 3,
+   "t": 4,
+   "v": 45
+  },
+  {
+   "s": 34,
+   "t": 4,
+   "v": 158
+  },
+  {
+   "s": 2,
+   "t": 4,
+   "v": 69
+  },
+  {
+   "s": 16,
+   "t": 4,
+   "v": 71
+  },
+  {
+   "s": 39,
+   "t": 12,
+   "v": 44
+  },
+  {
+   "s": 35,
+   "t": 12,
+   "v": 66
+  },
+  {
+   "s": 3,
+   "t": 12,
+   "v": 48
+  },
+  {
+   "s": 13,
+   "t": 12,
+   "v": 134
+  },
+  {
+   "s": 4,
+   "t": 12,
+   "v": 381
+  },
+  {
+   "s": 2,
+   "t": 12,
+   "v": 64
+  },
+  {
+   "s": 34,
+   "t": 12,
+   "v": 121
+  },
+  {
+   "s": 22,
+   "t": 12,
+   "v": 44
+  },
+  {
+   "s": 15,
+   "t": 12,
+   "v": 153
+  },
+  {
+   "s": 4,
+   "t": 30,
+   "v": 117
+  },
+  {
+   "s": 3,
+   "t": 30,
+   "v": 51
+  },
+  {
+   "s": 16,
+   "t": 30,
+   "v": 79
+  },
+  {
+   "s": 34,
+   "t": 30,
+   "v": 149
+  },
+  {
+   "s": 13,
+   "t": 30,
+   "v": 73
+  },
+  {
+   "s": 37,
+   "t": 27,
+   "v": 38
+  },
+  {
+   "s": 1,
+   "t": 27,
+   "v": 54
+  },
+  {
+   "s": 33,
+   "t": 12,
+   "v": 51
+  },
+  {
+   "s": 38,
+   "t": 12,
+   "v": 20
+  },
+  {
+   "s": 8,
+   "t": 12,
+   "v": 108
+  },
+  {
+   "s": 7,
+   "t": 12,
+   "v": 58
+  },
+  {
+   "s": 18,
+   "t": 12,
+   "v": 150
+  },
+  {
+   "s": 16,
+   "t": 12,
+   "v": 65
+  },
+  {
+   "s": 20,
+   "t": 12,
+   "v": 13
+  },
+  {
+   "s": 29,
+   "t": 12,
+   "v": 109
+  },
+  {
+   "s": 27,
+   "t": 17,
+   "v": 16
+  },
+  {
+   "s": 15,
+   "t": 4,
+   "v": 178
+  },
+  {
+   "s": 30,
+   "t": 4,
+   "v": 112
+  },
+  {
+   "s": 21,
+   "t": 4,
+   "v": 50
+  },
+  {
+   "s": 18,
+   "t": 4,
+   "v": 283
+  },
+  {
+   "s": 8,
+   "t": 4,
+   "v": 126
+  },
+  {
+   "s": 12,
+   "t": 13,
+   "v": 59
+  },
+  {
+   "s": 34,
+   "t": 13,
+   "v": 127
+  },
+  {
+   "s": 18,
+   "t": 13,
+   "v": 62
+  },
+  {
+   "s": 8,
+   "t": 13,
+   "v": 54
+  },
+  {
+   "s": 4,
+   "t": 13,
+   "v": 111
+  },
+  {
+   "s": 8,
+   "t": 30,
+   "v": 55
+  },
+  {
+   "s": 29,
+   "t": 30,
+   "v": 48
+  },
+  {
+   "s": 17,
+   "t": 30,
+   "v": 39
+  },
+  {
+   "s": 18,
+   "t": 30,
+   "v": 184
+  },
+  {
+   "s": 28,
+   "t": 30,
+   "v": 22
+  },
+  {
+   "s": 12,
+   "t": 30,
+   "v": 69
+  },
+  {
+   "s": 35,
+   "t": 30,
+   "v": 35
+  },
+  {
+   "s": 36,
+   "t": 30,
+   "v": 18
+  },
+  {
+   "s": 21,
+   "t": 30,
+   "v": 41
+  },
+  {
+   "s": 6,
+   "t": 30,
+   "v": 28
+  },
+  {
+   "s": 22,
+   "t": 30,
+   "v": 39
+  },
+  {
+   "s": 0,
+   "t": 30,
+   "v": 42
+  },
+  {
+   "s": 15,
+   "t": 30,
+   "v": 132
+  },
+  {
+   "s": 23,
+   "t": 30,
+   "v": 34
+  },
+  {
+   "s": 39,
+   "t": 30,
+   "v": 19
+  },
+  {
+   "s": 33,
+   "t": 30,
+   "v": 32
+  },
+  {
+   "s": 30,
+   "t": 23,
+   "v": 87
+  },
+  {
+   "s": 15,
+   "t": 23,
+   "v": 17
+  },
+  {
+   "s": 25,
+   "t": 30,
+   "v": 25
+  },
+  {
+   "s": 7,
+   "t": 30,
+   "v": 22
+  },
+  {
+   "s": 25,
+   "t": 12,
+   "v": 53
+  },
+  {
+   "s": 30,
+   "t": 12,
+   "v": 260
+  },
+  {
+   "s": 21,
+   "t": 12,
+   "v": 36
+  },
+  {
+   "s": 17,
+   "t": 35,
+   "v": 13
+  },
+  {
+   "s": 23,
+   "t": 12,
+   "v": 24
+  },
+  {
+   "s": 37,
+   "t": 12,
+   "v": 14
+  },
+  {
+   "s": 12,
+   "t": 15,
+   "v": 101
+  },
+  {
+   "s": 7,
+   "t": 15,
+   "v": 144
+  },
+  {
+   "s": 6,
+   "t": 12,
+   "v": 25
+  },
+  {
+   "s": 24,
+   "t": 31,
+   "v": 249
+  },
+  {
+   "s": 35,
+   "t": 20,
+   "v": 62
+  },
+  {
+   "s": 26,
+   "t": 30,
+   "v": 12
+  },
+  {
+   "s": 4,
+   "t": 23,
+   "v": 14
+  },
+  {
+   "s": 7,
+   "t": 4,
+   "v": 89
+  },
+  {
+   "s": 39,
+   "t": 4,
+   "v": 29
+  },
+  {
+   "s": 11,
+   "t": 12,
+   "v": 13
+  },
+  {
+   "s": 30,
+   "t": 8,
+   "v": 75
+  },
+  {
+   "s": 12,
+   "t": 8,
+   "v": 26
+  },
+  {
+   "s": 2,
+   "t": 8,
+   "v": 21
+  },
+  {
+   "s": 7,
+   "t": 8,
+   "v": 19
+  },
+  {
+   "s": 22,
+   "t": 8,
+   "v": 24
+  },
+  {
+   "s": 29,
+   "t": 8,
+   "v": 61
+  },
+  {
+   "s": 3,
+   "t": 8,
+   "v": 12
+  },
+  {
+   "s": 25,
+   "t": 8,
+   "v": 34
+  },
+  {
+   "s": 27,
+   "t": 23,
+   "v": 16
+  },
+  {
+   "s": 21,
+   "t": 35,
+   "v": 48
+  },
+  {
+   "s": 17,
+   "t": 0,
+   "v": 422
+  },
+  {
+   "s": 30,
+   "t": 0,
+   "v": 87
+  },
+  {
+   "s": 1,
+   "t": 0,
+   "v": 34
+  },
+  {
+   "s": 21,
+   "t": 0,
+   "v": 47
+  },
+  {
+   "s": 25,
+   "t": 15,
+   "v": 144
+  },
+  {
+   "s": 14,
+   "t": 15,
+   "v": 24
+  },
+  {
+   "s": 26,
+   "t": 15,
+   "v": 48
+  },
+  {
+   "s": 30,
+   "t": 15,
+   "v": 161
+  },
+  {
+   "s": 20,
+   "t": 15,
+   "v": 60
+  },
+  {
+   "s": 19,
+   "t": 30,
+   "v": 9
+  },
+  {
+   "s": 7,
+   "t": 39,
+   "v": 26
+  },
+  {
+   "s": 18,
+   "t": 39,
+   "v": 54
+  },
+  {
+   "s": 8,
+   "t": 39,
+   "v": 13
+  },
+  {
+   "s": 2,
+   "t": 39,
+   "v": 35
+  },
+  {
+   "s": 22,
+   "t": 7,
+   "v": 162
+  },
+  {
+   "s": 4,
+   "t": 7,
+   "v": 89
+  },
+  {
+   "s": 26,
+   "t": 7,
+   "v": 132
+  },
+  {
+   "s": 2,
+   "t": 7,
+   "v": 253
+  },
+  {
+   "s": 4,
+   "t": 22,
+   "v": 91
+  },
+  {
+   "s": 21,
+   "t": 22,
+   "v": 91
+  },
+  {
+   "s": 37,
+   "t": 10,
+   "v": 47
+  },
+  {
+   "s": 24,
+   "t": 10,
+   "v": 42
+  },
+  {
+   "s": 6,
+   "t": 10,
+   "v": 100
+  },
+  {
+   "s": 31,
+   "t": 10,
+   "v": 73
+  },
+  {
+   "s": 5,
+   "t": 10,
+   "v": 50
+  },
+  {
+   "s": 4,
+   "t": 10,
+   "v": 29
+  },
+  {
+   "s": 35,
+   "t": 10,
+   "v": 39
+  },
+  {
+   "s": 2,
+   "t": 10,
+   "v": 24
+  },
+  {
+   "s": 17,
+   "t": 10,
+   "v": 18
+  },
+  {
+   "s": 29,
+   "t": 4,
+   "v": 94
+  },
+  {
+   "s": 25,
+   "t": 4,
+   "v": 36
+  },
+  {
+   "s": 35,
+   "t": 4,
+   "v": 65
+  },
+  {
+   "s": 6,
+   "t": 4,
+   "v": 21
+  },
+  {
+   "s": 22,
+   "t": 4,
+   "v": 79
+  },
+  {
+   "s": 33,
+   "t": 4,
+   "v": 70
+  },
+  {
+   "s": 37,
+   "t": 4,
+   "v": 10
+  },
+  {
+   "s": 19,
+   "t": 4,
+   "v": 30
+  },
+  {
+   "s": 13,
+   "t": 18,
+   "v": 28
+  },
+  {
+   "s": 0,
+   "t": 15,
+   "v": 58
+  },
+  {
+   "s": 38,
+   "t": 15,
+   "v": 16
+  },
+  {
+   "s": 23,
+   "t": 37,
+   "v": 8
+  },
+  {
+   "s": 13,
+   "t": 37,
+   "v": 11
+  },
+  {
+   "s": 4,
+   "t": 37,
+   "v": 15
+  },
+  {
+   "s": 30,
+   "t": 37,
+   "v": 8
+  },
+  {
+   "s": 20,
+   "t": 30,
+   "v": 8
+  },
+  {
+   "s": 31,
+   "t": 24,
+   "v": 298
+  },
+  {
+   "s": 10,
+   "t": 24,
+   "v": 43
+  },
+  {
+   "s": 32,
+   "t": 24,
+   "v": 47
+  },
+  {
+   "s": 15,
+   "t": 25,
+   "v": 421
+  },
+  {
+   "s": 12,
+   "t": 25,
+   "v": 59
+  },
+  {
+   "s": 17,
+   "t": 25,
+   "v": 28
+  },
+  {
+   "s": 16,
+   "t": 25,
+   "v": 29
+  },
+  {
+   "s": 33,
+   "t": 25,
+   "v": 30
+  },
+  {
+   "s": 13,
+   "t": 25,
+   "v": 46
+  },
+  {
+   "s": 29,
+   "t": 25,
+   "v": 78
+  },
+  {
+   "s": 8,
+   "t": 25,
+   "v": 100
+  },
+  {
+   "s": 30,
+   "t": 25,
+   "v": 37
+  },
+  {
+   "s": 21,
+   "t": 24,
+   "v": 38
+  },
+  {
+   "s": 0,
+   "t": 34,
+   "v": 20
+  },
+  {
+   "s": 14,
+   "t": 34,
+   "v": 18
+  },
+  {
+   "s": 7,
+   "t": 34,
+   "v": 94
+  },
+  {
+   "s": 33,
+   "t": 34,
+   "v": 90
+  },
+  {
+   "s": 2,
+   "t": 34,
+   "v": 113
+  },
+  {
+   "s": 8,
+   "t": 34,
+   "v": 195
+  },
+  {
+   "s": 11,
+   "t": 34,
+   "v": 20
+  },
+  {
+   "s": 26,
+   "t": 34,
+   "v": 36
+  },
+  {
+   "s": 18,
+   "t": 34,
+   "v": 188
+  },
+  {
+   "s": 17,
+   "t": 34,
+   "v": 33
+  },
+  {
+   "s": 36,
+   "t": 34,
+   "v": 18
+  },
+  {
+   "s": 16,
+   "t": 34,
+   "v": 106
+  },
+  {
+   "s": 21,
+   "t": 34,
+   "v": 94
+  },
+  {
+   "s": 30,
+   "t": 34,
+   "v": 144
+  },
+  {
+   "s": 33,
+   "t": 27,
+   "v": 18
+  },
+  {
+   "s": 8,
+   "t": 18,
+   "v": 61
+  },
+  {
+   "s": 7,
+   "t": 18,
+   "v": 13
+  },
+  {
+   "s": 34,
+   "t": 18,
+   "v": 56
+  },
+  {
+   "s": 22,
+   "t": 18,
+   "v": 59
+  },
+  {
+   "s": 33,
+   "t": 18,
+   "v": 50
+  },
+  {
+   "s": 30,
+   "t": 18,
+   "v": 141
+  },
+  {
+   "s": 35,
+   "t": 18,
+   "v": 58
+  },
+  {
+   "s": 4,
+   "t": 18,
+   "v": 64
+  },
+  {
+   "s": 15,
+   "t": 18,
+   "v": 83
+  },
+  {
+   "s": 16,
+   "t": 18,
+   "v": 35
+  },
+  {
+   "s": 8,
+   "t": 21,
+   "v": 50
+  },
+  {
+   "s": 12,
+   "t": 21,
+   "v": 25
+  },
+  {
+   "s": 19,
+   "t": 21,
+   "v": 52
+  },
+  {
+   "s": 4,
+   "t": 21,
+   "v": 42
+  },
+  {
+   "s": 15,
+   "t": 21,
+   "v": 122
+  },
+  {
+   "s": 2,
+   "t": 21,
+   "v": 75
+  },
+  {
+   "s": 36,
+   "t": 21,
+   "v": 20
+  },
+  {
+   "s": 24,
+   "t": 21,
+   "v": 28
+  },
+  {
+   "s": 34,
+   "t": 21,
+   "v": 59
+  },
+  {
+   "s": 35,
+   "t": 21,
+   "v": 58
+  },
+  {
+   "s": 29,
+   "t": 21,
+   "v": 56
+  },
+  {
+   "s": 6,
+   "t": 21,
+   "v": 107
+  },
+  {
+   "s": 34,
+   "t": 0,
+   "v": 48
+  },
+  {
+   "s": 0,
+   "t": 1,
+   "v": 132
+  },
+  {
+   "s": 20,
+   "t": 1,
+   "v": 166
+  },
+  {
+   "s": 33,
+   "t": 1,
+   "v": 18
+  },
+  {
+   "s": 21,
+   "t": 1,
+   "v": 52
+  },
+  {
+   "s": 34,
+   "t": 1,
+   "v": 11
+  },
+  {
+   "s": 29,
+   "t": 1,
+   "v": 20
+  },
+  {
+   "s": 37,
+   "t": 1,
+   "v": 53
+  },
+  {
+   "s": 17,
+   "t": 28,
+   "v": 43
+  },
+  {
+   "s": 21,
+   "t": 28,
+   "v": 27
+  },
+  {
+   "s": 0,
+   "t": 28,
+   "v": 84
+  },
+  {
+   "s": 6,
+   "t": 28,
+   "v": 51
+  },
+  {
+   "s": 10,
+   "t": 28,
+   "v": 93
+  },
+  {
+   "s": 20,
+   "t": 6,
+   "v": 69
+  },
+  {
+   "s": 27,
+   "t": 6,
+   "v": 54
+  },
+  {
+   "s": 29,
+   "t": 6,
+   "v": 71
+  },
+  {
+   "s": 34,
+   "t": 6,
+   "v": 44
+  },
+  {
+   "s": 7,
+   "t": 2,
+   "v": 262
+  },
+  {
+   "s": 36,
+   "t": 2,
+   "v": 8
+  },
+  {
+   "s": 34,
+   "t": 2,
+   "v": 99
+  },
+  {
+   "s": 18,
+   "t": 37,
+   "v": 15
+  },
+  {
+   "s": 2,
+   "t": 37,
+   "v": 8
+  },
+  {
+   "s": 27,
+   "t": 37,
+   "v": 35
+  },
+  {
+   "s": 17,
+   "t": 37,
+   "v": 30
+  },
+  {
+   "s": 10,
+   "t": 37,
+   "v": 76
+  },
+  {
+   "s": 1,
+   "t": 37,
+   "v": 13
+  },
+  {
+   "s": 2,
+   "t": 3,
+   "v": 55
+  },
+  {
+   "s": 4,
+   "t": 3,
+   "v": 86
+  },
+  {
+   "s": 22,
+   "t": 3,
+   "v": 72
+  },
+  {
+   "s": 21,
+   "t": 3,
+   "v": 42
+  },
+  {
+   "s": 24,
+   "t": 3,
+   "v": 14
+  },
+  {
+   "s": 7,
+   "t": 3,
+   "v": 104
+  },
+  {
+   "s": 13,
+   "t": 3,
+   "v": 93
+  },
+  {
+   "s": 39,
+   "t": 3,
+   "v": 28
+  },
+  {
+   "s": 39,
+   "t": 0,
+   "v": 8
+  },
+  {
+   "s": 37,
+   "t": 2,
+   "v": 32
+  },
+  {
+   "s": 15,
+   "t": 2,
+   "v": 123
+  },
+  {
+   "s": 8,
+   "t": 24,
+   "v": 14
+  },
+  {
+   "s": 29,
+   "t": 24,
+   "v": 22
+  },
+  {
+   "s": 16,
+   "t": 20,
+   "v": 11
+  },
+  {
+   "s": 29,
+   "t": 7,
+   "v": 19
+  },
+  {
+   "s": 32,
+   "t": 3,
+   "v": 20
+  },
+  {
+   "s": 12,
+   "t": 3,
+   "v": 58
+  },
+  {
+   "s": 22,
+   "t": 13,
+   "v": 61
+  },
+  {
+   "s": 30,
+   "t": 16,
+   "v": 105
+  },
+  {
+   "s": 13,
+   "t": 16,
+   "v": 53
+  },
+  {
+   "s": 18,
+   "t": 16,
+   "v": 158
+  },
+  {
+   "s": 6,
+   "t": 16,
+   "v": 72
+  },
+  {
+   "s": 15,
+   "t": 16,
+   "v": 169
+  },
+  {
+   "s": 3,
+   "t": 22,
+   "v": 61
+  },
+  {
+   "s": 10,
+   "t": 18,
+   "v": 11
+  },
+  {
+   "s": 5,
+   "t": 2,
+   "v": 69
+  },
+  {
+   "s": 21,
+   "t": 2,
+   "v": 157
+  },
+  {
+   "s": 39,
+   "t": 2,
+   "v": 13
+  },
+  {
+   "s": 18,
+   "t": 14,
+   "v": 90
+  },
+  {
+   "s": 4,
+   "t": 14,
+   "v": 94
+  },
+  {
+   "s": 34,
+   "t": 14,
+   "v": 53
+  },
+  {
+   "s": 22,
+   "t": 14,
+   "v": 13
+  },
+  {
+   "s": 15,
+   "t": 14,
+   "v": 96
+  },
+  {
+   "s": 12,
+   "t": 7,
+   "v": 19
+  },
+  {
+   "s": 3,
+   "t": 7,
+   "v": 71
+  },
+  {
+   "s": 35,
+   "t": 7,
+   "v": 110
+  },
+  {
+   "s": 15,
+   "t": 7,
+   "v": 108
+  },
+  {
+   "s": 13,
+   "t": 7,
+   "v": 80
+  },
+  {
+   "s": 16,
+   "t": 7,
+   "v": 15
+  },
+  {
+   "s": 4,
+   "t": 29,
+   "v": 187
+  },
+  {
+   "s": 8,
+   "t": 29,
+   "v": 105
+  },
+  {
+   "s": 33,
+   "t": 29,
+   "v": 94
+  },
+  {
+   "s": 18,
+   "t": 29,
+   "v": 290
+  },
+  {
+   "s": 25,
+   "t": 29,
+   "v": 62
+  },
+  {
+   "s": 5,
+   "t": 29,
+   "v": 10
+  },
+  {
+   "s": 19,
+   "t": 29,
+   "v": 42
+  },
+  {
+   "s": 30,
+   "t": 29,
+   "v": 68
+  },
+  {
+   "s": 17,
+   "t": 29,
+   "v": 15
+  },
+  {
+   "s": 15,
+   "t": 29,
+   "v": 207
+  },
+  {
+   "s": 24,
+   "t": 29,
+   "v": 17
+  },
+  {
+   "s": 0,
+   "t": 29,
+   "v": 9
+  },
+  {
+   "s": 2,
+   "t": 29,
+   "v": 46
+  },
+  {
+   "s": 21,
+   "t": 29,
+   "v": 83
+  },
+  {
+   "s": 24,
+   "t": 36,
+   "v": 58
+  },
+  {
+   "s": 10,
+   "t": 13,
+   "v": 14
+  },
+  {
+   "s": 23,
+   "t": 13,
+   "v": 9
+  },
+  {
+   "s": 27,
+   "t": 21,
+   "v": 32
+  },
+  {
+   "s": 12,
+   "t": 18,
+   "v": 20
+  },
+  {
+   "s": 7,
+   "t": 16,
+   "v": 22
+  },
+  {
+   "s": 12,
+   "t": 16,
+   "v": 38
+  },
+  {
+   "s": 3,
+   "t": 16,
+   "v": 28
+  },
+  {
+   "s": 35,
+   "t": 16,
+   "v": 27
+  },
+  {
+   "s": 2,
+   "t": 16,
+   "v": 22
+  },
+  {
+   "s": 34,
+   "t": 16,
+   "v": 114
+  },
+  {
+   "s": 4,
+   "t": 16,
+   "v": 94
+  },
+  {
+   "s": 8,
+   "t": 16,
+   "v": 173
+  },
+  {
+   "s": 13,
+   "t": 1,
+   "v": 26
+  },
+  {
+   "s": 15,
+   "t": 0,
+   "v": 64
+  },
+  {
+   "s": 20,
+   "t": 0,
+   "v": 15
+  },
+  {
+   "s": 29,
+   "t": 0,
+   "v": 17
+  },
+  {
+   "s": 16,
+   "t": 0,
+   "v": 19
+  },
+  {
+   "s": 6,
+   "t": 0,
+   "v": 64
+  },
+  {
+   "s": 37,
+   "t": 0,
+   "v": 8
+  },
+  {
+   "s": 4,
+   "t": 0,
+   "v": 21
+  },
+  {
+   "s": 34,
+   "t": 3,
+   "v": 94
+  },
+  {
+   "s": 8,
+   "t": 3,
+   "v": 39
+  },
+  {
+   "s": 29,
+   "t": 22,
+   "v": 77
+  },
+  {
+   "s": 32,
+   "t": 22,
+   "v": 74
+  },
+  {
+   "s": 7,
+   "t": 22,
+   "v": 109
+  },
+  {
+   "s": 10,
+   "t": 22,
+   "v": 36
+  },
+  {
+   "s": 8,
+   "t": 22,
+   "v": 42
+  },
+  {
+   "s": 16,
+   "t": 22,
+   "v": 32
+  },
+  {
+   "s": 6,
+   "t": 22,
+   "v": 38
+  },
+  {
+   "s": 33,
+   "t": 22,
+   "v": 32
+  },
+  {
+   "s": 3,
+   "t": 25,
+   "v": 21
+  },
+  {
+   "s": 26,
+   "t": 25,
+   "v": 20
+  },
+  {
+   "s": 21,
+   "t": 25,
+   "v": 55
+  },
+  {
+   "s": 10,
+   "t": 25,
+   "v": 15
+  },
+  {
+   "s": 34,
+   "t": 25,
+   "v": 91
+  },
+  {
+   "s": 4,
+   "t": 25,
+   "v": 53
+  },
+  {
+   "s": 32,
+   "t": 25,
+   "v": 9
+  },
+  {
+   "s": 21,
+   "t": 31,
+   "v": 14
+  },
+  {
+   "s": 20,
+   "t": 21,
+   "v": 45
+  },
+  {
+   "s": 37,
+   "t": 21,
+   "v": 24
+  },
+  {
+   "s": 10,
+   "t": 21,
+   "v": 128
+  },
+  {
+   "s": 39,
+   "t": 21,
+   "v": 8
+  },
+  {
+   "s": 31,
+   "t": 21,
+   "v": 12
+  },
+  {
+   "s": 18,
+   "t": 21,
+   "v": 62
+  },
+  {
+   "s": 34,
+   "t": 23,
+   "v": 14
+  },
+  {
+   "s": 36,
+   "t": 31,
+   "v": 20
+  },
+  {
+   "s": 10,
+   "t": 31,
+   "v": 31
+  },
+  {
+   "s": 5,
+   "t": 31,
+   "v": 58
+  },
+  {
+   "s": 15,
+   "t": 17,
+   "v": 109
+  },
+  {
+   "s": 13,
+   "t": 17,
+   "v": 22
+  },
+  {
+   "s": 28,
+   "t": 17,
+   "v": 36
+  },
+  {
+   "s": 10,
+   "t": 17,
+   "v": 39
+  },
+  {
+   "s": 22,
+   "t": 17,
+   "v": 11
+  },
+  {
+   "s": 33,
+   "t": 17,
+   "v": 18
+  },
+  {
+   "s": 1,
+   "t": 17,
+   "v": 35
+  },
+  {
+   "s": 25,
+   "t": 17,
+   "v": 37
+  },
+  {
+   "s": 9,
+   "t": 7,
+   "v": 20
+  },
+  {
+   "s": 19,
+   "t": 7,
+   "v": 231
+  },
+  {
+   "s": 21,
+   "t": 7,
+   "v": 41
+  },
+  {
+   "s": 27,
+   "t": 7,
+   "v": 23
+  },
+  {
+   "s": 26,
+   "t": 12,
+   "v": 30
+  },
+  {
+   "s": 35,
+   "t": 23,
+   "v": 10
+  },
+  {
+   "s": 21,
+   "t": 23,
+   "v": 12
+  },
+  {
+   "s": 10,
+   "t": 23,
+   "v": 28
+  },
+  {
+   "s": 33,
+   "t": 16,
+   "v": 146
+  },
+  {
+   "s": 29,
+   "t": 16,
+   "v": 73
+  },
+  {
+   "s": 34,
+   "t": 24,
+   "v": 31
+  },
+  {
+   "s": 6,
+   "t": 24,
+   "v": 29
+  },
+  {
+   "s": 36,
+   "t": 4,
+   "v": 17
+  },
+  {
+   "s": 10,
+   "t": 12,
+   "v": 10
+  },
+  {
+   "s": 19,
+   "t": 12,
+   "v": 21
+  },
+  {
+   "s": 39,
+   "t": 9,
+   "v": 12
+  },
+  {
+   "s": 22,
+   "t": 16,
+   "v": 60
+  },
+  {
+   "s": 16,
+   "t": 29,
+   "v": 63
+  },
+  {
+   "s": 35,
+   "t": 29,
+   "v": 89
+  },
+  {
+   "s": 26,
+   "t": 4,
+   "v": 33
+  },
+  {
+   "s": 21,
+   "t": 20,
+   "v": 69
+  },
+  {
+   "s": 6,
+   "t": 18,
+   "v": 10
+  },
+  {
+   "s": 20,
+   "t": 29,
+   "v": 17
+  },
+  {
+   "s": 37,
+   "t": 29,
+   "v": 20
+  },
+  {
+   "s": 3,
+   "t": 29,
+   "v": 36
+  },
+  {
+   "s": 6,
+   "t": 29,
+   "v": 71
+  },
+  {
+   "s": 1,
+   "t": 29,
+   "v": 10
+  },
+  {
+   "s": 27,
+   "t": 29,
+   "v": 63
+  },
+  {
+   "s": 32,
+   "t": 7,
+   "v": 25
+  },
+  {
+   "s": 36,
+   "t": 7,
+   "v": 19
+  },
+  {
+   "s": 13,
+   "t": 20,
+   "v": 31
+  },
+  {
+   "s": 37,
+   "t": 20,
+   "v": 75
+  },
+  {
+   "s": 25,
+   "t": 20,
+   "v": 31
+  },
+  {
+   "s": 31,
+   "t": 15,
+   "v": 33
+  },
+  {
+   "s": 3,
+   "t": 15,
+   "v": 93
+  },
+  {
+   "s": 36,
+   "t": 16,
+   "v": 21
+  },
+  {
+   "s": 21,
+   "t": 16,
+   "v": 51
+  },
+  {
+   "s": 6,
+   "t": 13,
+   "v": 21
+  },
+  {
+   "s": 19,
+   "t": 9,
+   "v": 66
+  },
+  {
+   "s": 13,
+   "t": 9,
+   "v": 23
+  },
+  {
+   "s": 19,
+   "t": 3,
+   "v": 82
+  },
+  {
+   "s": 14,
+   "t": 12,
+   "v": 35
+  },
+  {
+   "s": 31,
+   "t": 5,
+   "v": 112
+  },
+  {
+   "s": 14,
+   "t": 4,
+   "v": 11
+  },
+  {
+   "s": 27,
+   "t": 4,
+   "v": 8
+  },
+  {
+   "s": 0,
+   "t": 4,
+   "v": 11
+  },
+  {
+   "s": 11,
+   "t": 4,
+   "v": 13
+  },
+  {
+   "s": 9,
+   "t": 4,
+   "v": 8
+  },
+  {
+   "s": 38,
+   "t": 4,
+   "v": 18
+  },
+  {
+   "s": 10,
+   "t": 4,
+   "v": 17
+  },
+  {
+   "s": 31,
+   "t": 4,
+   "v": 19
+  },
+  {
+   "s": 4,
+   "t": 2,
+   "v": 48
+  },
+  {
+   "s": 29,
+   "t": 2,
+   "v": 26
+  },
+  {
+   "s": 19,
+   "t": 2,
+   "v": 143
+  },
+  {
+   "s": 18,
+   "t": 2,
+   "v": 134
+  },
+  {
+   "s": 16,
+   "t": 2,
+   "v": 16
+  },
+  {
+   "s": 27,
+   "t": 2,
+   "v": 28
+  },
+  {
+   "s": 22,
+   "t": 2,
+   "v": 47
+  },
+  {
+   "s": 9,
+   "t": 2,
+   "v": 11
+  },
+  {
+   "s": 35,
+   "t": 2,
+   "v": 61
+  },
+  {
+   "s": 13,
+   "t": 2,
+   "v": 41
+  },
+  {
+   "s": 30,
+   "t": 2,
+   "v": 27
+  },
+  {
+   "s": 20,
+   "t": 37,
+   "v": 61
+  },
+  {
+   "s": 21,
+   "t": 37,
+   "v": 33
+  },
+  {
+   "s": 6,
+   "t": 37,
+   "v": 31
+  },
+  {
+   "s": 34,
+   "t": 37,
+   "v": 21
+  },
+  {
+   "s": 33,
+   "t": 37,
+   "v": 17
+  },
+  {
+   "s": 37,
+   "t": 23,
+   "v": 8
+  },
+  {
+   "s": 33,
+   "t": 21,
+   "v": 42
+  },
+  {
+   "s": 38,
+   "t": 21,
+   "v": 14
+  },
+  {
+   "s": 13,
+   "t": 21,
+   "v": 32
+  },
+  {
+   "s": 17,
+   "t": 21,
+   "v": 41
+  },
+  {
+   "s": 25,
+   "t": 33,
+   "v": 8
+  },
+  {
+   "s": 27,
+   "t": 33,
+   "v": 13
+  },
+  {
+   "s": 6,
+   "t": 33,
+   "v": 26
+  },
+  {
+   "s": 8,
+   "t": 33,
+   "v": 145
+  },
+  {
+   "s": 20,
+   "t": 33,
+   "v": 17
+  },
+  {
+   "s": 35,
+   "t": 33,
+   "v": 33
+  },
+  {
+   "s": 15,
+   "t": 33,
+   "v": 99
+  },
+  {
+   "s": 10,
+   "t": 33,
+   "v": 12
+  },
+  {
+   "s": 12,
+   "t": 33,
+   "v": 15
+  },
+  {
+   "s": 21,
+   "t": 33,
+   "v": 24
+  },
+  {
+   "s": 17,
+   "t": 33,
+   "v": 11
+  },
+  {
+   "s": 29,
+   "t": 33,
+   "v": 37
+  },
+  {
+   "s": 22,
+   "t": 33,
+   "v": 21
+  },
+  {
+   "s": 16,
+   "t": 33,
+   "v": 61
+  },
+  {
+   "s": 29,
+   "t": 31,
+   "v": 13
+  },
+  {
+   "s": 15,
+   "t": 31,
+   "v": 33
+  },
+  {
+   "s": 32,
+   "t": 31,
+   "v": 16
+  },
+  {
+   "s": 19,
+   "t": 31,
+   "v": 46
+  },
+  {
+   "s": 22,
+   "t": 26,
+   "v": 98
+  },
+  {
+   "s": 2,
+   "t": 26,
+   "v": 109
+  },
+  {
+   "s": 22,
+   "t": 21,
+   "v": 61
+  },
+  {
+   "s": 12,
+   "t": 23,
+   "v": 21
+  },
+  {
+   "s": 1,
+   "t": 10,
+   "v": 23
+  },
+  {
+   "s": 2,
+   "t": 5,
+   "v": 56
+  },
+  {
+   "s": 15,
+   "t": 5,
+   "v": 16
+  },
+  {
+   "s": 24,
+   "t": 5,
+   "v": 183
+  },
+  {
+   "s": 34,
+   "t": 5,
+   "v": 10
+  },
+  {
+   "s": 0,
+   "t": 21,
+   "v": 63
+  },
+  {
+   "s": 21,
+   "t": 13,
+   "v": 38
+  },
+  {
+   "s": 33,
+   "t": 13,
+   "v": 16
+  },
+  {
+   "s": 0,
+   "t": 20,
+   "v": 14
+  },
+  {
+   "s": 3,
+   "t": 2,
+   "v": 28
+  },
+  {
+   "s": 22,
+   "t": 6,
+   "v": 66
+  },
+  {
+   "s": 14,
+   "t": 2,
+   "v": 8
+  },
+  {
+   "s": 33,
+   "t": 2,
+   "v": 12
+  },
+  {
+   "s": 36,
+   "t": 6,
+   "v": 38
+  },
+  {
+   "s": 9,
+   "t": 24,
+   "v": 10
+  },
+  {
+   "s": 20,
+   "t": 2,
+   "v": 19
+  },
+  {
+   "s": 4,
+   "t": 34,
+   "v": 136
+  },
+  {
+   "s": 12,
+   "t": 34,
+   "v": 64
+  },
+  {
+   "s": 0,
+   "t": 37,
+   "v": 13
+  },
+  {
+   "s": 31,
+   "t": 18,
+   "v": 14
+  },
+  {
+   "s": 0,
+   "t": 6,
+   "v": 88
+  },
+  {
+   "s": 10,
+   "t": 6,
+   "v": 139
+  },
+  {
+   "s": 29,
+   "t": 18,
+   "v": 63
+  },
+  {
+   "s": 13,
+   "t": 24,
+   "v": 17
+  },
+  {
+   "s": 2,
+   "t": 24,
+   "v": 58
+  },
+  {
+   "s": 38,
+   "t": 26,
+   "v": 37
+  },
+  {
+   "s": 36,
+   "t": 20,
+   "v": 12
+  },
+  {
+   "s": 1,
+   "t": 20,
+   "v": 34
+  },
+  {
+   "s": 2,
+   "t": 17,
+   "v": 8
+  },
+  {
+   "s": 31,
+   "t": 34,
+   "v": 10
+  },
+  {
+   "s": 0,
+   "t": 8,
+   "v": 10
+  },
+  {
+   "s": 6,
+   "t": 8,
+   "v": 16
+  },
+  {
+   "s": 10,
+   "t": 8,
+   "v": 13
+  },
+  {
+   "s": 20,
+   "t": 8,
+   "v": 11
+  },
+  {
+   "s": 8,
+   "t": 2,
+   "v": 31
+  },
+  {
+   "s": 7,
+   "t": 25,
+   "v": 11
+  },
+  {
+   "s": 34,
+   "t": 29,
+   "v": 103
+  },
+  {
+   "s": 10,
+   "t": 29,
+   "v": 76
+  },
+  {
+   "s": 12,
+   "t": 29,
+   "v": 72
+  },
+  {
+   "s": 7,
+   "t": 29,
+   "v": 41
+  },
+  {
+   "s": 4,
+   "t": 39,
+   "v": 30
+  },
+  {
+   "s": 30,
+   "t": 33,
+   "v": 18
+  },
+  {
+   "s": 18,
+   "t": 33,
+   "v": 69
+  },
+  {
+   "s": 4,
+   "t": 33,
+   "v": 28
+  },
+  {
+   "s": 14,
+   "t": 29,
+   "v": 13
+  },
+  {
+   "s": 3,
+   "t": 0,
+   "v": 8
+  },
+  {
+   "s": 21,
+   "t": 6,
+   "v": 135
+  },
+  {
+   "s": 33,
+   "t": 14,
+   "v": 65
+  },
+  {
+   "s": 29,
+   "t": 14,
+   "v": 35
+  },
+  {
+   "s": 11,
+   "t": 14,
+   "v": 140
+  },
+  {
+   "s": 37,
+   "t": 28,
+   "v": 8
+  },
+  {
+   "s": 27,
+   "t": 12,
+   "v": 16
+  },
+  {
+   "s": 3,
+   "t": 34,
+   "v": 78
+  },
+  {
+   "s": 13,
+   "t": 34,
+   "v": 121
+  },
+  {
+   "s": 25,
+   "t": 34,
+   "v": 65
+  },
+  {
+   "s": 39,
+   "t": 34,
+   "v": 45
+  },
+  {
+   "s": 8,
+   "t": 10,
+   "v": 15
+  },
+  {
+   "s": 34,
+   "t": 10,
+   "v": 24
+  },
+  {
+   "s": 13,
+   "t": 10,
+   "v": 17
+  },
+  {
+   "s": 0,
+   "t": 10,
+   "v": 27
+  },
+  {
+   "s": 32,
+   "t": 10,
+   "v": 9
+  },
+  {
+   "s": 23,
+   "t": 10,
+   "v": 22
+  },
+  {
+   "s": 33,
+   "t": 10,
+   "v": 18
+  },
+  {
+   "s": 13,
+   "t": 22,
+   "v": 71
+  },
+  {
+   "s": 12,
+   "t": 35,
+   "v": 13
+  },
+  {
+   "s": 27,
+   "t": 34,
+   "v": 21
+  },
+  {
+   "s": 7,
+   "t": 1,
+   "v": 9
+  },
+  {
+   "s": 4,
+   "t": 17,
+   "v": 14
+  },
+  {
+   "s": 7,
+   "t": 24,
+   "v": 45
+  },
+  {
+   "s": 12,
+   "t": 10,
+   "v": 14
+  },
+  {
+   "s": 26,
+   "t": 2,
+   "v": 38
+  },
+  {
+   "s": 6,
+   "t": 2,
+   "v": 30
+  },
+  {
+   "s": 21,
+   "t": 18,
+   "v": 16
+  },
+  {
+   "s": 2,
+   "t": 18,
+   "v": 49
+  },
+  {
+   "s": 5,
+   "t": 15,
+   "v": 13
+  },
+  {
+   "s": 13,
+   "t": 23,
+   "v": 32
+  },
+  {
+   "s": 24,
+   "t": 4,
+   "v": 16
+  },
+  {
+   "s": 21,
+   "t": 9,
+   "v": 10
+  },
+  {
+   "s": 15,
+   "t": 10,
+   "v": 61
+  },
+  {
+   "s": 39,
+   "t": 16,
+   "v": 8
+  },
+  {
+   "s": 39,
+   "t": 7,
+   "v": 16
+  },
+  {
+   "s": 33,
+   "t": 20,
+   "v": 25
+  },
+  {
+   "s": 8,
+   "t": 20,
+   "v": 16
+  },
+  {
+   "s": 24,
+   "t": 2,
+   "v": 20
+  },
+  {
+   "s": 30,
+   "t": 22,
+   "v": 49
+  },
+  {
+   "s": 18,
+   "t": 22,
+   "v": 124
+  },
+  {
+   "s": 26,
+   "t": 22,
+   "v": 40
+  },
+  {
+   "s": 29,
+   "t": 39,
+   "v": 22
+  },
+  {
+   "s": 21,
+   "t": 38,
+   "v": 33
+  },
+  {
+   "s": 37,
+   "t": 34,
+   "v": 20
+  },
+  {
+   "s": 6,
+   "t": 3,
+   "v": 44
+  },
+  {
+   "s": 17,
+   "t": 22,
+   "v": 24
+  },
+  {
+   "s": 2,
+   "t": 22,
+   "v": 58
+  },
+  {
+   "s": 34,
+   "t": 33,
+   "v": 33
+  },
+  {
+   "s": 29,
+   "t": 3,
+   "v": 19
+  },
+  {
+   "s": 3,
+   "t": 17,
+   "v": 45
+  },
+  {
+   "s": 30,
+   "t": 17,
+   "v": 96
+  },
+  {
+   "s": 38,
+   "t": 2,
+   "v": 15
+  },
+  {
+   "s": 15,
+   "t": 9,
+   "v": 16
+  },
+  {
+   "s": 7,
+   "t": 38,
+   "v": 71
+  },
+  {
+   "s": 2,
+   "t": 38,
+   "v": 46
+  },
+  {
+   "s": 35,
+   "t": 38,
+   "v": 29
+  },
+  {
+   "s": 7,
+   "t": 9,
+   "v": 21
+  },
+  {
+   "s": 24,
+   "t": 18,
+   "v": 20
+  },
+  {
+   "s": 38,
+   "t": 7,
+   "v": 26
+  },
+  {
+   "s": 25,
+   "t": 21,
+   "v": 17
+  },
+  {
+   "s": 24,
+   "t": 14,
+   "v": 8
+  },
+  {
+   "s": 12,
+   "t": 14,
+   "v": 87
+  },
+  {
+   "s": 30,
+   "t": 10,
+   "v": 14
+  },
+  {
+   "s": 37,
+   "t": 13,
+   "v": 12
+  },
+  {
+   "s": 30,
+   "t": 13,
+   "v": 62
+  },
+  {
+   "s": 33,
+   "t": 6,
+   "v": 69
+  },
+  {
+   "s": 16,
+   "t": 24,
+   "v": 12
+  },
+  {
+   "s": 35,
+   "t": 37,
+   "v": 19
+  },
+  {
+   "s": 13,
+   "t": 26,
+   "v": 59
+  },
+  {
+   "s": 6,
+   "t": 32,
+   "v": 58
+  },
+  {
+   "s": 29,
+   "t": 32,
+   "v": 41
+  },
+  {
+   "s": 33,
+   "t": 32,
+   "v": 14
+  },
+  {
+   "s": 12,
+   "t": 17,
+   "v": 10
+  },
+  {
+   "s": 0,
+   "t": 26,
+   "v": 16
+  },
+  {
+   "s": 25,
+   "t": 26,
+   "v": 13
+  },
+  {
+   "s": 29,
+   "t": 26,
+   "v": 31
+  },
+  {
+   "s": 4,
+   "t": 26,
+   "v": 60
+  },
+  {
+   "s": 8,
+   "t": 26,
+   "v": 29
+  },
+  {
+   "s": 12,
+   "t": 2,
+   "v": 12
+  },
+  {
+   "s": 32,
+   "t": 2,
+   "v": 18
+  },
+  {
+   "s": 17,
+   "t": 13,
+   "v": 19
+  },
+  {
+   "s": 20,
+   "t": 13,
+   "v": 19
+  },
+  {
+   "s": 26,
+   "t": 6,
+   "v": 18
+  },
+  {
+   "s": 30,
+   "t": 6,
+   "v": 67
+  },
+  {
+   "s": 8,
+   "t": 6,
+   "v": 39
+  },
+  {
+   "s": 31,
+   "t": 29,
+   "v": 13
+  },
+  {
+   "s": 22,
+   "t": 29,
+   "v": 155
+  },
+  {
+   "s": 13,
+   "t": 29,
+   "v": 59
+  },
+  {
+   "s": 24,
+   "t": 7,
+   "v": 28
+  },
+  {
+   "s": 10,
+   "t": 2,
+   "v": 23
+  },
+  {
+   "s": 8,
+   "t": 17,
+   "v": 13
+  },
+  {
+   "s": 10,
+   "t": 20,
+   "v": 89
+  },
+  {
+   "s": 11,
+   "t": 15,
+   "v": 9
+  },
+  {
+   "s": 10,
+   "t": 34,
+   "v": 42
+  },
+  {
+   "s": 4,
+   "t": 1,
+   "v": 18
+  },
+  {
+   "s": 28,
+   "t": 1,
+   "v": 24
+  },
+  {
+   "s": 30,
+   "t": 7,
+   "v": 30
+  },
+  {
+   "s": 20,
+   "t": 25,
+   "v": 19
+  },
+  {
+   "s": 18,
+   "t": 25,
+   "v": 28
+  },
+  {
+   "s": 23,
+   "t": 20,
+   "v": 12
+  },
+  {
+   "s": 37,
+   "t": 25,
+   "v": 13
+  },
+  {
+   "s": 24,
+   "t": 6,
+   "v": 31
+  },
+  {
+   "s": 3,
+   "t": 6,
+   "v": 24
+  },
+  {
+   "s": 12,
+   "t": 6,
+   "v": 26
+  },
+  {
+   "s": 21,
+   "t": 5,
+   "v": 37
+  },
+  {
+   "s": 10,
+   "t": 5,
+   "v": 58
+  },
+  {
+   "s": 35,
+   "t": 5,
+   "v": 14
+  },
+  {
+   "s": 20,
+   "t": 5,
+   "v": 22
+  },
+  {
+   "s": 31,
+   "t": 2,
+   "v": 12
+  },
+  {
+   "s": 8,
+   "t": 37,
+   "v": 11
+  },
+  {
+   "s": 35,
+   "t": 31,
+   "v": 24
+  },
+  {
+   "s": 4,
+   "t": 31,
+   "v": 19
+  },
+  {
+   "s": 30,
+   "t": 21,
+   "v": 32
+  },
+  {
+   "s": 20,
+   "t": 22,
+   "v": 32
+  },
+  {
+   "s": 8,
+   "t": 32,
+   "v": 13
+  },
+  {
+   "s": 13,
+   "t": 32,
+   "v": 13
+  },
+  {
+   "s": 2,
+   "t": 32,
+   "v": 30
+  },
+  {
+   "s": 10,
+   "t": 36,
+   "v": 142
+  },
+  {
+   "s": 7,
+   "t": 36,
+   "v": 49
+  },
+  {
+   "s": 20,
+   "t": 36,
+   "v": 10
+  },
+  {
+   "s": 28,
+   "t": 20,
+   "v": 13
+  },
+  {
+   "s": 2,
+   "t": 6,
+   "v": 41
+  },
+  {
+   "s": 12,
+   "t": 24,
+   "v": 9
+  },
+  {
+   "s": 4,
+   "t": 24,
+   "v": 20
+  },
+  {
+   "s": 30,
+   "t": 14,
+   "v": 110
+  },
+  {
+   "s": 4,
+   "t": 38,
+   "v": 56
+  },
+  {
+   "s": 16,
+   "t": 38,
+   "v": 21
+  },
+  {
+   "s": 34,
+   "t": 38,
+   "v": 32
+  },
+  {
+   "s": 26,
+   "t": 38,
+   "v": 43
+  },
+  {
+   "s": 15,
+   "t": 3,
+   "v": 151
+  },
+  {
+   "s": 10,
+   "t": 16,
+   "v": 11
+  },
+  {
+   "s": 19,
+   "t": 5,
+   "v": 13
+  },
+  {
+   "s": 8,
+   "t": 0,
+   "v": 27
+  },
+  {
+   "s": 32,
+   "t": 0,
+   "v": 13
+  },
+  {
+   "s": 22,
+   "t": 0,
+   "v": 11
+  },
+  {
+   "s": 14,
+   "t": 18,
+   "v": 24
+  },
+  {
+   "s": 31,
+   "t": 26,
+   "v": 11
+  },
+  {
+   "s": 12,
+   "t": 32,
+   "v": 14
+  },
+  {
+   "s": 25,
+   "t": 32,
+   "v": 19
+  },
+  {
+   "s": 18,
+   "t": 32,
+   "v": 70
+  },
+  {
+   "s": 26,
+   "t": 3,
+   "v": 18
+  },
+  {
+   "s": 10,
+   "t": 3,
+   "v": 8
+  },
+  {
+   "s": 33,
+   "t": 3,
+   "v": 16
+  },
+  {
+   "s": 17,
+   "t": 3,
+   "v": 22
+  },
+  {
+   "s": 18,
+   "t": 3,
+   "v": 17
+  },
+  {
+   "s": 17,
+   "t": 6,
+   "v": 47
+  },
+  {
+   "s": 7,
+   "t": 21,
+   "v": 42
+  },
+  {
+   "s": 26,
+   "t": 21,
+   "v": 24
+  },
+  {
+   "s": 16,
+   "t": 21,
+   "v": 39
+  },
+  {
+   "s": 37,
+   "t": 6,
+   "v": 29
+  },
+  {
+   "s": 5,
+   "t": 6,
+   "v": 14
+  },
+  {
+   "s": 37,
+   "t": 22,
+   "v": 14
+  },
+  {
+   "s": 38,
+   "t": 34,
+   "v": 8
+  },
+  {
+   "s": 30,
+   "t": 3,
+   "v": 70
+  },
+  {
+   "s": 22,
+   "t": 36,
+   "v": 199
+  },
+  {
+   "s": 4,
+   "t": 6,
+   "v": 48
+  },
+  {
+   "s": 22,
+   "t": 25,
+   "v": 12
+  },
+  {
+   "s": 22,
+   "t": 31,
+   "v": 31
+  },
+  {
+   "s": 7,
+   "t": 31,
+   "v": 28
+  },
+  {
+   "s": 8,
+   "t": 31,
+   "v": 19
+  },
+  {
+   "s": 16,
+   "t": 31,
+   "v": 8
+  },
+  {
+   "s": 13,
+   "t": 31,
+   "v": 16
+  },
+  {
+   "s": 2,
+   "t": 31,
+   "v": 29
+  },
+  {
+   "s": 25,
+   "t": 37,
+   "v": 8
+  },
+  {
+   "s": 26,
+   "t": 31,
+   "v": 10
+  },
+  {
+   "s": 24,
+   "t": 34,
+   "v": 19
+  },
+  {
+   "s": 8,
+   "t": 38,
+   "v": 34
+  },
+  {
+   "s": 17,
+   "t": 38,
+   "v": 13
+  },
+  {
+   "s": 14,
+   "t": 38,
+   "v": 30
+  },
+  {
+   "s": 20,
+   "t": 38,
+   "v": 12
+  },
+  {
+   "s": 37,
+   "t": 33,
+   "v": 9
+  },
+  {
+   "s": 36,
+   "t": 29,
+   "v": 54
+  },
+  {
+   "s": 36,
+   "t": 25,
+   "v": 10
+  },
+  {
+   "s": 21,
+   "t": 32,
+   "v": 46
+  },
+  {
+   "s": 10,
+   "t": 32,
+   "v": 8
+  },
+  {
+   "s": 33,
+   "t": 11,
+   "v": 27
+  },
+  {
+   "s": 30,
+   "t": 11,
+   "v": 46
+  },
+  {
+   "s": 29,
+   "t": 11,
+   "v": 20
+  },
+  {
+   "s": 34,
+   "t": 11,
+   "v": 26
+  },
+  {
+   "s": 15,
+   "t": 11,
+   "v": 38
+  },
+  {
+   "s": 14,
+   "t": 11,
+   "v": 101
+  },
+  {
+   "s": 5,
+   "t": 21,
+   "v": 27
+  },
+  {
+   "s": 36,
+   "t": 5,
+   "v": 15
+  },
+  {
+   "s": 18,
+   "t": 5,
+   "v": 17
+  },
+  {
+   "s": 20,
+   "t": 23,
+   "v": 30
+  },
+  {
+   "s": 19,
+   "t": 37,
+   "v": 10
+  },
+  {
+   "s": 15,
+   "t": 37,
+   "v": 38
+  },
+  {
+   "s": 2,
+   "t": 20,
+   "v": 11
+  },
+  {
+   "s": 20,
+   "t": 32,
+   "v": 14
+  },
+  {
+   "s": 3,
+   "t": 32,
+   "v": 21
+  },
+  {
+   "s": 3,
+   "t": 26,
+   "v": 16
+  },
+  {
+   "s": 27,
+   "t": 26,
+   "v": 21
+  },
+  {
+   "s": 32,
+   "t": 21,
+   "v": 25
+  },
+  {
+   "s": 5,
+   "t": 18,
+   "v": 10
+  },
+  {
+   "s": 22,
+   "t": 10,
+   "v": 32
+  },
+  {
+   "s": 33,
+   "t": 24,
+   "v": 10
+  },
+  {
+   "s": 16,
+   "t": 6,
+   "v": 35
+  },
+  {
+   "s": 34,
+   "t": 7,
+   "v": 66
+  },
+  {
+   "s": 31,
+   "t": 7,
+   "v": 28
+  },
+  {
+   "s": 28,
+   "t": 0,
+   "v": 52
+  },
+  {
+   "s": 10,
+   "t": 0,
+   "v": 27
+  },
+  {
+   "s": 32,
+   "t": 29,
+   "v": 26
+  },
+  {
+   "s": 31,
+   "t": 13,
+   "v": 9
+  },
+  {
+   "s": 26,
+   "t": 32,
+   "v": 27
+  },
+  {
+   "s": 7,
+   "t": 32,
+   "v": 39
+  },
+  {
+   "s": 25,
+   "t": 3,
+   "v": 50
+  },
+  {
+   "s": 0,
+   "t": 3,
+   "v": 26
+  },
+  {
+   "s": 18,
+   "t": 38,
+   "v": 47
+  },
+  {
+   "s": 12,
+   "t": 26,
+   "v": 28
+  },
+  {
+   "s": 30,
+   "t": 26,
+   "v": 53
+  },
+  {
+   "s": 30,
+   "t": 38,
+   "v": 85
+  },
+  {
+   "s": 15,
+   "t": 38,
+   "v": 58
+  },
+  {
+   "s": 33,
+   "t": 28,
+   "v": 10
+  },
+  {
+   "s": 8,
+   "t": 28,
+   "v": 9
+  },
+  {
+   "s": 18,
+   "t": 11,
+   "v": 34
+  },
+  {
+   "s": 18,
+   "t": 26,
+   "v": 20
+  },
+  {
+   "s": 13,
+   "t": 38,
+   "v": 16
+  },
+  {
+   "s": 6,
+   "t": 38,
+   "v": 20
+  },
+  {
+   "s": 22,
+   "t": 38,
+   "v": 23
+  },
+  {
+   "s": 29,
+   "t": 38,
+   "v": 26
+  },
+  {
+   "s": 28,
+   "t": 10,
+   "v": 36
+  },
+  {
+   "s": 39,
+   "t": 29,
+   "v": 9
+  },
+  {
+   "s": 18,
+   "t": 7,
+   "v": 27
+  },
+  {
+   "s": 8,
+   "t": 7,
+   "v": 37
+  },
+  {
+   "s": 26,
+   "t": 17,
+   "v": 11
+  },
+  {
+   "s": 26,
+   "t": 13,
+   "v": 16
+  },
+  {
+   "s": 12,
+   "t": 11,
+   "v": 24
+  },
+  {
+   "s": 5,
+   "t": 20,
+   "v": 8
+  },
+  {
+   "s": 38,
+   "t": 30,
+   "v": 9
+  },
+  {
+   "s": 11,
+   "t": 38,
+   "v": 34
+  },
+  {
+   "s": 16,
+   "t": 26,
+   "v": 32
+  },
+  {
+   "s": 8,
+   "t": 14,
+   "v": 34
+  },
+  {
+   "s": 38,
+   "t": 14,
+   "v": 33
+  },
+  {
+   "s": 7,
+   "t": 14,
+   "v": 8
+  },
+  {
+   "s": 6,
+   "t": 26,
+   "v": 25
+  },
+  {
+   "s": 30,
+   "t": 36,
+   "v": 28
+  },
+  {
+   "s": 29,
+   "t": 36,
+   "v": 52
+  },
+  {
+   "s": 0,
+   "t": 12,
+   "v": 13
+  },
+  {
+   "s": 12,
+   "t": 38,
+   "v": 45
+  },
+  {
+   "s": 37,
+   "t": 17,
+   "v": 27
+  },
+  {
+   "s": 29,
+   "t": 17,
+   "v": 12
+  },
+  {
+   "s": 35,
+   "t": 17,
+   "v": 18
+  },
+  {
+   "s": 34,
+   "t": 32,
+   "v": 20
+  },
+  {
+   "s": 39,
+   "t": 14,
+   "v": 11
+  },
+  {
+   "s": 13,
+   "t": 33,
+   "v": 13
+  },
+  {
+   "s": 3,
+   "t": 21,
+   "v": 33
+  },
+  {
+   "s": 20,
+   "t": 11,
+   "v": 14
+  },
+  {
+   "s": 33,
+   "t": 26,
+   "v": 14
+  },
+  {
+   "s": 10,
+   "t": 26,
+   "v": 8
+  },
+  {
+   "s": 9,
+   "t": 34,
+   "v": 10
+  },
+  {
+   "s": 18,
+   "t": 31,
+   "v": 67
+  },
+  {
+   "s": 30,
+   "t": 31,
+   "v": 20
+  },
+  {
+   "s": 2,
+   "t": 36,
+   "v": 37
+  },
+  {
+   "s": 36,
+   "t": 3,
+   "v": 17
+  },
+  {
+   "s": 26,
+   "t": 36,
+   "v": 14
+  },
+  {
+   "s": 35,
+   "t": 14,
+   "v": 16
+  },
+  {
+   "s": 21,
+   "t": 14,
+   "v": 14
+  },
+  {
+   "s": 32,
+   "t": 17,
+   "v": 9
+  },
+  {
+   "s": 31,
+   "t": 36,
+   "v": 27
+  },
+  {
+   "s": 33,
+   "t": 7,
+   "v": 8
+  },
+  {
+   "s": 16,
+   "t": 10,
+   "v": 8
+  },
+  {
+   "s": 8,
+   "t": 11,
+   "v": 19
+  },
+  {
+   "s": 33,
+   "t": 0,
+   "v": 29
+  },
+  {
+   "s": 25,
+   "t": 0,
+   "v": 34
+  },
+  {
+   "s": 21,
+   "t": 39,
+   "v": 10
+  },
+  {
+   "s": 28,
+   "t": 6,
+   "v": 94
+  },
+  {
+   "s": 1,
+   "t": 6,
+   "v": 22
+  },
+  {
+   "s": 13,
+   "t": 6,
+   "v": 16
+  },
+  {
+   "s": 7,
+   "t": 6,
+   "v": 17
+  },
+  {
+   "s": 38,
+   "t": 20,
+   "v": 11
+  },
+  {
+   "s": 11,
+   "t": 25,
+   "v": 21
+  },
+  {
+   "s": 35,
+   "t": 25,
+   "v": 9
+  },
+  {
+   "s": 14,
+   "t": 25,
+   "v": 11
+  },
+  {
+   "s": 30,
+   "t": 28,
+   "v": 13
+  },
+  {
+   "s": 13,
+   "t": 28,
+   "v": 9
+  },
+  {
+   "s": 35,
+   "t": 11,
+   "v": 9
+  },
+  {
+   "s": 38,
+   "t": 5,
+   "v": 15
+  },
+  {
+   "s": 26,
+   "t": 0,
+   "v": 20
+  },
+  {
+   "s": 35,
+   "t": 0,
+   "v": 13
+  },
+  {
+   "s": 2,
+   "t": 0,
+   "v": 10
+  },
+  {
+   "s": 0,
+   "t": 25,
+   "v": 31
+  },
+  {
+   "s": 4,
+   "t": 11,
+   "v": 27
+  },
+  {
+   "s": 9,
+   "t": 29,
+   "v": 8
+  },
+  {
+   "s": 22,
+   "t": 37,
+   "v": 10
+  },
+  {
+   "s": 34,
+   "t": 31,
+   "v": 25
+  },
+  {
+   "s": 38,
+   "t": 6,
+   "v": 15
+  },
+  {
+   "s": 26,
+   "t": 16,
+   "v": 11
+  },
+  {
+   "s": 27,
+   "t": 16,
+   "v": 9
+  },
+  {
+   "s": 8,
+   "t": 36,
+   "v": 22
+  },
+  {
+   "s": 20,
+   "t": 14,
+   "v": 8
+  },
+  {
+   "s": 0,
+   "t": 22,
+   "v": 8
+  },
+  {
+   "s": 2,
+   "t": 25,
+   "v": 14
+  },
+  {
+   "s": 32,
+   "t": 12,
+   "v": 8
+  },
+  {
+   "s": 16,
+   "t": 14,
+   "v": 29
+  },
+  {
+   "s": 6,
+   "t": 36,
+   "v": 21
+  },
+  {
+   "s": 19,
+   "t": 14,
+   "v": 9
+  },
+  {
+   "s": 0,
+   "t": 38,
+   "v": 14
+  },
+  {
+   "s": 19,
+   "t": 38,
+   "v": 11
+  },
+  {
+   "s": 5,
+   "t": 38,
+   "v": 16
+  },
+  {
+   "s": 33,
+   "t": 38,
+   "v": 12
+  },
+  {
+   "s": 3,
+   "t": 36,
+   "v": 22
+  },
+  {
+   "s": 38,
+   "t": 36,
+   "v": 11
+  },
+  {
+   "s": 25,
+   "t": 11,
+   "v": 25
+  },
+  {
+   "s": 38,
+   "t": 11,
+   "v": 30
+  },
+  {
+   "s": 31,
+   "t": 32,
+   "v": 28
+  },
+  {
+   "s": 19,
+   "t": 18,
+   "v": 8
+  },
+  {
+   "s": 20,
+   "t": 28,
+   "v": 8
+  },
+  {
+   "s": 17,
+   "t": 16,
+   "v": 10
+  },
+  {
+   "s": 0,
+   "t": 16,
+   "v": 13
+  },
+  {
+   "s": 37,
+   "t": 16,
+   "v": 13
+  },
+  {
+   "s": 25,
+   "t": 13,
+   "v": 10
+  },
+  {
+   "s": 29,
+   "t": 37,
+   "v": 20
+  },
+  {
+   "s": 12,
+   "t": 37,
+   "v": 8
+  },
+  {
+   "s": 25,
+   "t": 6,
+   "v": 14
+  },
+  {
+   "s": 20,
+   "t": 16,
+   "v": 13
+  },
+  {
+   "s": 32,
+   "t": 16,
+   "v": 11
+  },
+  {
+   "s": 28,
+   "t": 21,
+   "v": 26
+  },
+  {
+   "s": 28,
+   "t": 15,
+   "v": 8
+  },
+  {
+   "s": 5,
+   "t": 26,
+   "v": 8
+  },
+  {
+   "s": 26,
+   "t": 14,
+   "v": 12
+  },
+  {
+   "s": 39,
+   "t": 23,
+   "v": 12
+  },
+  {
+   "s": 28,
+   "t": 37,
+   "v": 20
+  },
+  {
+   "s": 5,
+   "t": 7,
+   "v": 8
+  },
+  {
+   "s": 2,
+   "t": 30,
+   "v": 10
+  },
+  {
+   "s": 36,
+   "t": 12,
+   "v": 11
+  },
+  {
+   "s": 13,
+   "t": 14,
+   "v": 25
+  },
+  {
+   "s": 25,
+   "t": 2,
+   "v": 12
+  },
+  {
+   "s": 28,
+   "t": 8,
+   "v": 12
+  },
+  {
+   "s": 37,
+   "t": 3,
+   "v": 11
+  },
+  {
+   "s": 23,
+   "t": 14,
+   "v": 22
+  },
+  {
+   "s": 1,
+   "t": 23,
+   "v": 22
+  },
+  {
+   "s": 1,
+   "t": 19,
+   "v": 9
+  },
+  {
+   "s": 2,
+   "t": 14,
+   "v": 11
+  },
+  {
+   "s": 38,
+   "t": 29,
+   "v": 9
+  },
+  {
+   "s": 16,
+   "t": 11,
+   "v": 11
+  },
+  {
+   "s": 6,
+   "t": 5,
+   "v": 11
+  },
+  {
+   "s": 26,
+   "t": 10,
+   "v": 8
+  },
+  {
+   "s": 25,
+   "t": 14,
+   "v": 15
+  },
+  {
+   "s": 25,
+   "t": 16,
+   "v": 20
+  },
+  {
+   "s": 25,
+   "t": 31,
+   "v": 9
+  },
+  {
+   "s": 28,
+   "t": 27,
+   "v": 13
+  },
+  {
+   "s": 2,
+   "t": 9,
+   "v": 12
+  },
+  {
+   "s": 34,
+   "t": 9,
+   "v": 12
+  },
+  {
+   "s": 17,
+   "t": 12,
+   "v": 13
+  },
+  {
+   "s": 26,
+   "t": 29,
+   "v": 14
+  },
+  {
+   "s": 3,
+   "t": 24,
+   "v": 14
+  },
+  {
+   "s": 38,
+   "t": 32,
+   "v": 8
+  },
+  {
+   "s": 30,
+   "t": 32,
+   "v": 21
+  },
+  {
+   "s": 14,
+   "t": 16,
+   "v": 13
+  },
+  {
+   "s": 28,
+   "t": 13,
+   "v": 22
+  },
+  {
+   "s": 38,
+   "t": 16,
+   "v": 9
+  },
+  {
+   "s": 2,
+   "t": 23,
+   "v": 18
+  },
+  {
+   "s": 30,
+   "t": 1,
+   "v": 15
+  },
+  {
+   "s": 7,
+   "t": 17,
+   "v": 10
+  },
+  {
+   "s": 28,
+   "t": 16,
+   "v": 38
+  },
+  {
+   "s": 1,
+   "t": 3,
+   "v": 8
+  },
+  {
+   "s": 36,
+   "t": 17,
+   "v": 10
+  },
+  {
+   "s": 1,
+   "t": 26,
+   "v": 9
+  },
+  {
+   "s": 36,
+   "t": 38,
+   "v": 14
+  },
+  {
+   "s": 28,
+   "t": 14,
+   "v": 11
+  },
+  {
+   "s": 6,
+   "t": 14,
+   "v": 9
+  },
+  {
+   "s": 31,
+   "t": 6,
+   "v": 15
+  },
+  {
+   "s": 23,
+   "t": 1,
+   "v": 11
+  }
+ ]
+}

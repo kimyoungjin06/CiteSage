@@ -1,0 +1,1067 @@
+{
+ "query": "team size disruption novelty scientific impact citation dynamics",
+ "nodes": [
+  {
+   "id": "W2094749002",
+   "title": "Performance-based university research funding systems",
+   "year": 2011,
+   "cited": 1018,
+   "authors": [
+    "Diana Hicks"
+   ],
+   "venue": "Research Policy",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W2158550208",
+   "title": "Incentives and creativity: evidence from the academic life sciences",
+   "year": 2011,
+   "cited": 661,
+   "authors": [
+    "Pierre Azoulay",
+    "Joshua Graff Zivin",
+    "Gustavo Manso"
+   ],
+   "venue": "The RAND Journal of Economics",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W4396534991",
+   "title": "Unveiling the dynamics of team age structure and its impact on scientific innovation",
+   "year": 2024,
+   "cited": 19,
+   "authors": [
+    "Alex J. Yang",
+    "Huimin Xu",
+    "Ying Ding"
+   ],
+   "venue": "Scientometrics",
+   "topic": "Team Dynamics and Performance",
+   "seed": true,
+   "main": true
+  },
+  {
+   "id": "W2005706022",
+   "title": "Theory and practise of the g-index",
+   "year": 2006,
+   "cited": 2309,
+   "authors": [
+    "Leo Egghe"
+   ],
+   "venue": "Scientometrics",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": true
+  },
+  {
+   "id": "W1964920419",
+   "title": "Network structure, self-organization, and the growth of international collaboration in science",
+   "year": 2005,
+   "cited": 1102,
+   "authors": [
+    "Caroline S. Wagner",
+    "Loet Leydesdorff"
+   ],
+   "venue": "Research Policy",
+   "topic": "Complex Network Analysis Techniques",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W2793071066",
+   "title": "Science of science",
+   "year": 2018,
+   "cited": 1397,
+   "authors": [
+    "Santo Fortunato",
+    "Carl T. Bergstrom",
+    "Katy Börner"
+   ],
+   "venue": "Science",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W2151866568",
+   "title": "Universality of citation distributions: Toward an objective measure of scientific impact",
+   "year": 2008,
+   "cited": 835,
+   "authors": [
+    "Filippo Radicchi",
+    "Santo Fortunato",
+    "Claudio Castellano"
+   ],
+   "venue": "Proceedings of the National Academy of Sciences",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": true
+  },
+  {
+   "id": "W1998116478",
+   "title": "Creativity in scientific teams: Unpacking novelty and impact",
+   "year": 2014,
+   "cited": 355,
+   "authors": [
+    "You-Na Lee",
+    "John P. Walsh",
+    "Jian Wang"
+   ],
+   "venue": "Research Policy",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": true,
+   "main": false
+  },
+  {
+   "id": "W2913773162",
+   "title": "Large teams develop and small teams disrupt science and technology",
+   "year": 2019,
+   "cited": 1029,
+   "authors": [
+    "Lingfei Wu",
+    "Dashun Wang",
+    "James A. Evans"
+   ],
+   "venue": "Nature",
+   "topic": "Scientific Computing and Data Management",
+   "seed": false,
+   "main": true
+  },
+  {
+   "id": "W2130456849",
+   "title": "Team size matters: Collaboration and scientific impact since 1900",
+   "year": 2014,
+   "cited": 482,
+   "authors": [
+    "Vincent Larivière",
+    "Yves Gingras",
+    "Cassidy R. Sugimoto"
+   ],
+   "venue": "Journal of the Association for Information Science and Technology",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": true,
+   "main": false
+  },
+  {
+   "id": "W2277805675",
+   "title": "Factors affecting number of citations: a comprehensive review of the literature",
+   "year": 2016,
+   "cited": 906,
+   "authors": [
+    "Iman Tahamtan",
+    "Askar Safipour Afshar",
+    "Khadijeh Ahamdzadeh"
+   ],
+   "venue": "Scientometrics",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W1799889357",
+   "title": "National characteristics in international scientific co-authorship relations",
+   "year": 2001,
+   "cited": 727,
+   "authors": [
+    "Wolfgang Glänzel"
+   ],
+   "venue": "Scientometrics",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W767067438",
+   "title": "A review of the literature on citation impact indicators",
+   "year": 2016,
+   "cited": 1286,
+   "authors": [
+    "Ludo Waltman"
+   ],
+   "venue": "Journal of Informetrics",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W2117269329",
+   "title": "Diversity and network coherence as indicators of interdisciplinarity: case studies in bionanoscience",
+   "year": 2009,
+   "cited": 663,
+   "authors": [
+    "Ismael Ràfols",
+    "Martin Meyer"
+   ],
+   "venue": "Scientometrics",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W4405616180",
+   "title": "Breaking down the relationship between disruption scores and citation counts",
+   "year": 2024,
+   "cited": 5,
+   "authors": [
+    "Mingtang Li",
+    "Giacomo Livan",
+    "Simone Righi"
+   ],
+   "venue": "PLoS ONE",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": true,
+   "main": false
+  },
+  {
+   "id": "W1965631677",
+   "title": "The Increasing Dominance of Teams in Production of Knowledge",
+   "year": 2007,
+   "cited": 3639,
+   "authors": [
+    "Stefan Wuchty",
+    "Benjamin F. Jones",
+    "Brian Uzzi"
+   ],
+   "venue": "Science",
+   "topic": "Innovation and Knowledge Management",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W2074975096",
+   "title": "Collaborative Research Across Disciplinary and Organizational Boundaries",
+   "year": 2005,
+   "cited": 752,
+   "authors": [
+    "Jonathon N. Cummings",
+    "Sara Kiesler"
+   ],
+   "venue": "Social Studies of Science",
+   "topic": "Innovation and Knowledge Management",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W3134861680",
+   "title": "Novelty, Disruption, and the Evolution of Scientific Impact.",
+   "year": 2021,
+   "cited": 1,
+   "authors": [
+    "Yiling Lin",
+    "James A. Evans",
+    "Lingfei Wu"
+   ],
+   "venue": "arXiv (Cornell University)",
+   "topic": "Scientific Computing and Data Management",
+   "seed": true,
+   "main": false
+  },
+  {
+   "id": "W1021000864",
+   "title": "The bibliometric analysis of scholarly production: How great is the impact?",
+   "year": 2015,
+   "cited": 3033,
+   "authors": [
+    "Ole Ellegaard",
+    "Johan Albert Wallin"
+   ],
+   "venue": "Scientometrics",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W4313545395",
+   "title": "Papers and patents are becoming less disruptive over time",
+   "year": 2023,
+   "cited": 845,
+   "authors": [
+    "Michael Park",
+    "Erin Leahey",
+    "Russell J. Funk"
+   ],
+   "venue": "Nature",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": true
+  },
+  {
+   "id": "W2128438887",
+   "title": "An index to quantify an individual's scientific research output",
+   "year": 2005,
+   "cited": 11571,
+   "authors": [
+    "J. E. Hirsch"
+   ],
+   "venue": "Proceedings of the National Academy of Sciences",
+   "topic": "Cognitive Science and Mapping",
+   "seed": false,
+   "main": true
+  },
+  {
+   "id": "W2124689612",
+   "title": "Quantifying Long-Term Scientific Impact",
+   "year": 2013,
+   "cited": 877,
+   "authors": [
+    "Dashun Wang",
+    "Chaoming Song",
+    "Albert-Ĺaszló Barabási"
+   ],
+   "venue": "Science",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": true
+  },
+  {
+   "id": "W2050990045",
+   "title": "Bibliometrics: Global gender disparities in science",
+   "year": 2013,
+   "cited": 1497,
+   "authors": [
+    "Vincent Larivière",
+    "Chaoqun Ni",
+    "Yves Gingras"
+   ],
+   "venue": "Nature",
+   "topic": "Diversity and Career in Medicine",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W4250810012",
+   "title": "Bibliometrics and Citation Analysis: From the Science Citation Index to Cybermetrics",
+   "year": 2009,
+   "cited": 659,
+   "authors": [
+    "Jeppe Nicolaisen"
+   ],
+   "venue": "Journal of the American Society for Information Science and Technology",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W2913788248",
+   "title": "Citations, Citation Indicators, and Research Quality: An Overview of Basic Concepts and Theories",
+   "year": 2019,
+   "cited": 1212,
+   "authors": [
+    "Dag W. Aksnes",
+    "Liv Langfeldt",
+    "Paul Wouters"
+   ],
+   "venue": "SAGE Open",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W4327614966",
+   "title": "Effect of the topic-combination novelty on the disruption and impact of scientific articles: Evidence from PubMed",
+   "year": 2023,
+   "cited": 18,
+   "authors": [
+    "Xuanmin Ruan",
+    "Weiyi Ao",
+    "Dongqing Lyu"
+   ],
+   "venue": "Journal of Information Science",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": true,
+   "main": false
+  },
+  {
+   "id": "W2096523843",
+   "title": "Multi-University Research Teams: Shifting Impact, Geography, and Stratification in Science",
+   "year": 2008,
+   "cited": 798,
+   "authors": [
+    "Benjamin F. Jones",
+    "Stefan Wuchty",
+    "Brian Uzzi"
+   ],
+   "venue": "Science",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W4390502838",
+   "title": "Inverted U-Shaped relationship between team size and citation impact: Mediating role of responsibility diffusion",
+   "year": 2024,
+   "cited": 9,
+   "authors": [
+    "Yetong Gan",
+    "Jialin Liu",
+    "Yixuan Zhao"
+   ],
+   "venue": "Accountability in Research",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": true,
+   "main": false
+  },
+  {
+   "id": "W2066752129",
+   "title": "Atypical Combinations and Scientific Impact",
+   "year": 2013,
+   "cited": 1432,
+   "authors": [
+    "Brian Uzzi",
+    "Satyam Mukherjee",
+    "Michael J. Stringer"
+   ],
+   "venue": "Science",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W4401373509",
+   "title": "The interaction of inter-organizational diversity and team size, and the scientific impact of papers",
+   "year": 2024,
+   "cited": 13,
+   "authors": [
+    "Hyoung Sun Yoo",
+    "Ye Lim Jung",
+    "June Young Lee"
+   ],
+   "venue": "Information Processing & Management",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": true,
+   "main": false
+  },
+  {
+   "id": "W1877361684",
+   "title": "The double‐edged sword of recombination in breakthrough innovation",
+   "year": 2014,
+   "cited": 750,
+   "authors": [
+    "Sarah Kaplan",
+    "Keyvan Vakili"
+   ],
+   "venue": "Strategic Management Journal",
+   "topic": "Machine Learning in Materials Science",
+   "seed": false,
+   "main": false
+  },
+  {
+   "id": "W2068452509",
+   "title": "Bibliometrics: The Leiden Manifesto for research metrics",
+   "year": 2015,
+   "cited": 2686,
+   "authors": [
+    "Diana Hicks",
+    "Paul Wouters",
+    "Ludo Waltman"
+   ],
+   "venue": "Nature",
+   "topic": "scientometrics and bibliometrics research",
+   "seed": false,
+   "main": false
+  }
+ ],
+ "edges": [
+  {
+   "source": "W2128438887",
+   "target": "W2158550208",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2793071066",
+   "target": "W4396534991",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2913773162",
+   "target": "W4396534991",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2130456849",
+   "target": "W4396534991",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1965631677",
+   "target": "W4396534991",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W4313545395",
+   "target": "W4396534991",
+   "rel": "cites",
+   "main": true
+  },
+  {
+   "source": "W2096523843",
+   "target": "W4396534991",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2128438887",
+   "target": "W2005706022",
+   "rel": "cites",
+   "main": true
+  },
+  {
+   "source": "W1799889357",
+   "target": "W1964920419",
+   "rel": "extends",
+   "main": false
+  },
+  {
+   "source": "W2158550208",
+   "target": "W2793071066",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2151866568",
+   "target": "W2793071066",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2130456849",
+   "target": "W2793071066",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2277805675",
+   "target": "W2793071066",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W767067438",
+   "target": "W2793071066",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1965631677",
+   "target": "W2793071066",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2128438887",
+   "target": "W2793071066",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2124689612",
+   "target": "W2793071066",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2050990045",
+   "target": "W2793071066",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2066752129",
+   "target": "W2793071066",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2128438887",
+   "target": "W2151866568",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2005706022",
+   "target": "W2151866568",
+   "rel": "cites",
+   "main": true
+  },
+  {
+   "source": "W2117269329",
+   "target": "W1998116478",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1965631677",
+   "target": "W1998116478",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2074975096",
+   "target": "W1998116478",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W4250810012",
+   "target": "W1998116478",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2066752129",
+   "target": "W1998116478",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2066752129",
+   "target": "W2913773162",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1965631677",
+   "target": "W2913773162",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2124689612",
+   "target": "W2913773162",
+   "rel": "cites",
+   "main": true
+  },
+  {
+   "source": "W2096523843",
+   "target": "W2913773162",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1964920419",
+   "target": "W2130456849",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1799889357",
+   "target": "W2130456849",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1965631677",
+   "target": "W2130456849",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2050990045",
+   "target": "W2130456849",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2151866568",
+   "target": "W767067438",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2128438887",
+   "target": "W767067438",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W4250810012",
+   "target": "W767067438",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2130456849",
+   "target": "W767067438",
+   "rel": "extends",
+   "main": false
+  },
+  {
+   "source": "W2068452509",
+   "target": "W767067438",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2005706022",
+   "target": "W767067438",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1965631677",
+   "target": "W767067438",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2094749002",
+   "target": "W4405616180",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2005706022",
+   "target": "W4405616180",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2793071066",
+   "target": "W4405616180",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2151866568",
+   "target": "W4405616180",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2913773162",
+   "target": "W4405616180",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W767067438",
+   "target": "W4405616180",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1021000864",
+   "target": "W4405616180",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W4313545395",
+   "target": "W4405616180",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2128438887",
+   "target": "W4405616180",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2913788248",
+   "target": "W4405616180",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W4327614966",
+   "target": "W4405616180",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2096523843",
+   "target": "W4405616180",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2066752129",
+   "target": "W4405616180",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2068452509",
+   "target": "W4405616180",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2128438887",
+   "target": "W1021000864",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2068452509",
+   "target": "W1021000864",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2158550208",
+   "target": "W4313545395",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2913773162",
+   "target": "W4313545395",
+   "rel": "cites",
+   "main": true
+  },
+  {
+   "source": "W767067438",
+   "target": "W4313545395",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1965631677",
+   "target": "W4313545395",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2124689612",
+   "target": "W4313545395",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2096523843",
+   "target": "W4313545395",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2066752129",
+   "target": "W4313545395",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1965631677",
+   "target": "W2124689612",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2151866568",
+   "target": "W2124689612",
+   "rel": "extends",
+   "main": true
+  },
+  {
+   "source": "W2128438887",
+   "target": "W2124689612",
+   "rel": "influential",
+   "main": false
+  },
+  {
+   "source": "W2005706022",
+   "target": "W2124689612",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2096523843",
+   "target": "W2124689612",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W4250810012",
+   "target": "W4250810012",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W767067438",
+   "target": "W2913788248",
+   "rel": "extends",
+   "main": false
+  },
+  {
+   "source": "W2128438887",
+   "target": "W2913788248",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2068452509",
+   "target": "W2913788248",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2158550208",
+   "target": "W4327614966",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1998116478",
+   "target": "W4327614966",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2913773162",
+   "target": "W4327614966",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2277805675",
+   "target": "W4327614966",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2124689612",
+   "target": "W4327614966",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2066752129",
+   "target": "W4327614966",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1877361684",
+   "target": "W4327614966",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1965631677",
+   "target": "W2096523843",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2128438887",
+   "target": "W2096523843",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2913773162",
+   "target": "W4390502838",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2130456849",
+   "target": "W4390502838",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2277805675",
+   "target": "W4390502838",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1965631677",
+   "target": "W4390502838",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2158550208",
+   "target": "W2066752129",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1965631677",
+   "target": "W2066752129",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2096523843",
+   "target": "W2066752129",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2793071066",
+   "target": "W4401373509",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2913773162",
+   "target": "W4401373509",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2130456849",
+   "target": "W4401373509",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2277805675",
+   "target": "W4401373509",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1799889357",
+   "target": "W4401373509",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W1965631677",
+   "target": "W4401373509",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W4313545395",
+   "target": "W4401373509",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2096523843",
+   "target": "W4401373509",
+   "rel": "cites",
+   "main": false
+  },
+  {
+   "source": "W2128438887",
+   "target": "W2068452509",
+   "rel": "cites",
+   "main": false
+  }
+ ],
+ "main_path": [
+  "W4313545395",
+  "W2151866568",
+  "W2128438887",
+  "W2124689612",
+  "W4396534991",
+  "W2913773162",
+  "W2005706022"
+ ]
+}

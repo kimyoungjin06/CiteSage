@@ -1,0 +1,5155 @@
+{
+ "period_labels": [
+  "~2011",
+  "2012–15",
+  "2016–19",
+  "2020–22",
+  "2023–"
+ ],
+ "nodes": [
+  {
+   "key": "0:0",
+   "period": 0,
+   "size": 335,
+   "terms": [
+    "review",
+    "open",
+    "academic",
+    "access",
+    "peer"
+   ],
+   "top": [
+    {
+     "id": "W1966297423",
+     "t": "Do Pressures to Publish Increase Scientists' Bias? An Empirical Support from US States Data",
+     "y": 2010,
+     "cc": 812
+    },
+    {
+     "id": "W2137504946",
+     "t": "Reconfiguring Knowledge Production: Changing Authority Relationships in the Sciences and their Consequences for Intellectual Innovation",
+     "y": 2010,
+     "cc": 145
+    },
+    {
+     "id": "W1980179844",
+     "t": "The future of research evaluation rests with an intelligent combination of advanced metrics and transparent peer review",
+     "y": 2007,
+     "cc": 115
+    },
+    {
+     "id": "W3121785410",
+     "t": "New Approaches to Ranking Economics Journals",
+     "y": 2006,
+     "cc": 113
+    },
+    {
+     "id": "W2092188940",
+     "t": "The controversial policies of journal ratings: evaluating social sciences and humanities",
+     "y": 2010,
+     "cc": 102
+    },
+    {
+     "id": "W1965987773",
+     "t": "Assessing the relative influence of journals in a citation network",
+     "y": 2005,
+     "cc": 81
+    }
+   ],
+   "label": "연구 평가와 저널 등급"
+  },
+  {
+   "key": "0:1",
+   "period": 0,
+   "size": 201,
+   "terms": [
+    "impact",
+    "journal",
+    "factor",
+    "citation",
+    "journals"
+   ],
+   "top": [
+    {
+     "id": "W1575605140",
+     "t": "Impact factor: a valid measure of journal quality?",
+     "y": 2003,
+     "cc": 589
+    },
+    {
+     "id": "W1837245417",
+     "t": "UNDERSTANDING THE LIMITATIONS OF THE JOURNAL IMPACT FACTOR",
+     "y": 2003,
+     "cc": 304
+    },
+    {
+     "id": "W1987191136",
+     "t": "The use and misuse of journal metrics and other citation indicators",
+     "y": 2009,
+     "cc": 227
+    },
+    {
+     "id": "W1993001003",
+     "t": "The Eigenfactor MetricsTM: A Network Approach to Assessing Scholarly Journals",
+     "y": 2010,
+     "cc": 180
+    },
+    {
+     "id": "W2135336774",
+     "t": "The level of non-citation of articles within a journal as a measure of quality: a comparison to the impact factor",
+     "y": 2004,
+     "cc": 156
+    },
+    {
+     "id": "W1503816197",
+     "t": "Journal impact factor in the era of expanding literature.",
+     "y": 2006,
+     "cc": 134
+    }
+   ],
+   "label": "학술지 영향력 평가"
+  },
+  {
+   "key": "0:2",
+   "period": 0,
+   "size": 176,
+   "terms": [
+    "collaboration",
+    "international",
+    "networks",
+    "network",
+    "impact"
+   ],
+   "top": [
+    {
+     "id": "W189804332",
+     "t": "Analysing Scientific Networks Through Co-Authorship",
+     "y": 2006,
+     "cc": 810
+    },
+    {
+     "id": "W2167872491",
+     "t": "Co‐Authorship in Management and Organizational Studies: An Empirical and Network Analysis*",
+     "y": 2006,
+     "cc": 768
+    },
+    {
+     "id": "W2074975096",
+     "t": "Collaborative Research Across Disciplinary and Organizational Boundaries",
+     "y": 2005,
+     "cc": 752
+    },
+    {
+     "id": "W4211050138",
+     "t": "Scientific collaboration",
+     "y": 2007,
+     "cc": 561
+    },
+    {
+     "id": "W2056179849",
+     "t": "Mapping world scientific collaboration: Authors, institutions, and countries",
+     "y": 2011,
+     "cc": 453
+    },
+    {
+     "id": "W1967516159",
+     "t": "Scientific collaboration and endorsement: Network analysis of coauthorship and citation networks",
+     "y": 2010,
+     "cc": 430
+    }
+   ],
+   "label": "국제 과학 협업 네트워크"
+  },
+  {
+   "key": "0:3",
+   "period": 0,
+   "size": 170,
+   "terms": [
+    "citation",
+    "mapping",
+    "journal",
+    "information",
+    "journals"
+   ],
+   "top": [
+    {
+     "id": "W2147854962",
+     "t": "Betweenness centrality as an indicator of the interdisciplinarity of scientific journals",
+     "y": 2007,
+     "cc": 618
+    },
+    {
+     "id": "W2951923752",
+     "t": "A global map of science based on the ISI subject categories",
+     "y": 2008,
+     "cc": 504
+    },
+    {
+     "id": "W2115825262",
+     "t": "Interdisciplinarity in science: A tentative typology of disciplines and research areas",
+     "y": 2003,
+     "cc": 309
+    },
+    {
+     "id": "W4243208282",
+     "t": "Evolution of research activities and intellectual influences in information science 1996–2005: Introducing author bibliographic‐coupling analysis",
+     "y": 2008,
+     "cc": 251
+    },
+    {
+     "id": "W2950850257",
+     "t": "<i>Caveats</i> for the use of citation indicators in research and journal evaluations",
+     "y": 2007,
+     "cc": 194
+    },
+    {
+     "id": "W2952391320",
+     "t": "Content‐based and algorithmic classifications of journals: Perspectives on the dynamics of scientific communication and indexer effects",
+     "y": 2009,
+     "cc": 150
+    }
+   ],
+   "label": "학술지 인용 네트워크 분석"
+  },
+  {
+   "key": "0:4",
+   "period": 0,
+   "size": 162,
+   "terms": [
+    "index",
+    "h-index",
+    "impact",
+    "hirsch",
+    "citation"
+   ],
+   "top": [
+    {
+     "id": "W2130247873",
+     "t": "The inconsistency of the h‐index",
+     "y": 2011,
+     "cc": 336
+    },
+    {
+     "id": "W2030364323",
+     "t": "On the h-index - A mathematical approach to a new measure of publication activity and citation impact",
+     "y": 2006,
+     "cc": 308
+    },
+    {
+     "id": "W2053928690",
+     "t": "Using the <i>h</i>‐index to rank influential information scientistss",
+     "y": 2006,
+     "cc": 303
+    },
+    {
+     "id": "W1534953242",
+     "t": "Use of the h index in neurosurgery",
+     "y": 2009,
+     "cc": 231
+    },
+    {
+     "id": "W2100721575",
+     "t": "hg-index: a new index to characterize the scientific output of researchers based on the h- and g-indices",
+     "y": 2009,
+     "cc": 229
+    },
+    {
+     "id": "W1666134154",
+     "t": "The w‐index: A measure to assess scientific impact by focusing on widely cited papers",
+     "y": 2009,
+     "cc": 116
+    }
+   ],
+   "label": "학술 영향력 지표"
+  },
+  {
+   "key": "0:5",
+   "period": 0,
+   "size": 130,
+   "terms": [
+    "access",
+    "open",
+    "journal",
+    "repositories",
+    "citation"
+   ],
+   "top": [
+    {
+     "id": "W2089604928",
+     "t": "Citation Advantage of Open Access Articles",
+     "y": 2006,
+     "cc": 832
+    },
+    {
+     "id": "W2048185449",
+     "t": "Self-Selected or Mandated, Open Access Increases Citation Impact for Higher Quality Research",
+     "y": 2010,
+     "cc": 604
+    },
+    {
+     "id": "W2140880926",
+     "t": "Open Access to the Scientific Journal Literature: Situation 2009",
+     "y": 2010,
+     "cc": 530
+    },
+    {
+     "id": "W1970217003",
+     "t": "Open access publishing, article downloads, and citations: randomised controlled trial",
+     "y": 2008,
+     "cc": 425
+    },
+    {
+     "id": "W2160597895",
+     "t": "Open access, readership, citations: a randomized controlled trial of scientific journal publishing",
+     "y": 2011,
+     "cc": 303
+    },
+    {
+     "id": "W2088909840",
+     "t": "Open Access and Global Participation in Science",
+     "y": 2009,
+     "cc": 264
+    }
+   ],
+   "label": "오픈 액세스 인용 효과"
+  },
+  {
+   "key": "0:6",
+   "period": 0,
+   "size": 127,
+   "terms": [
+    "funding",
+    "impact",
+    "journals",
+    "knowledge",
+    "output"
+   ],
+   "top": [
+    {
+     "id": "W2149604183",
+     "t": "Towards a Methodology for Developing Evidence‐Informed Management Knowledge by Means of Systematic Review",
+     "y": 2003,
+     "cc": 1272
+    },
+    {
+     "id": "W2088591118",
+     "t": "University research funding and publication performance—An international comparison",
+     "y": 2010,
+     "cc": 494
+    },
+    {
+     "id": "W1986750556",
+     "t": "Data sharing, small science and institutional repositories",
+     "y": 2010,
+     "cc": 288
+    },
+    {
+     "id": "W2029304379",
+     "t": "Impact factors: uses and abuses",
+     "y": 2002,
+     "cc": 125
+    },
+    {
+     "id": "W2154697467",
+     "t": "Changing Research Practices in the Digital Information and Communication Environment",
+     "y": 2003,
+     "cc": 86
+    },
+    {
+     "id": "W2157852795",
+     "t": "What Are We Measuring When We Evaluate Journals?",
+     "y": 2005,
+     "cc": 73
+    }
+   ],
+   "label": "연구 성과 평가"
+  },
+  {
+   "key": "0:7",
+   "period": 0,
+   "size": 112,
+   "terms": [
+    "publication",
+    "systematic",
+    "medical",
+    "reviews",
+    "abstracts"
+   ],
+   "top": [
+    {
+     "id": "W2098881266",
+     "t": "AN OBSERVATIONAL STUDY OF ORTHOPAEDIC ABSTRACTS AND SUBSEQUENT FULL-TEXT PUBLICATIONS",
+     "y": 2002,
+     "cc": 260
+    },
+    {
+     "id": "W1746983276",
+     "t": "The relationship between quality of research and citation frequency",
+     "y": 2006,
+     "cc": 184
+    },
+    {
+     "id": "W2082562729",
+     "t": "Characteristics Associated with Citation Rate of the Medical Literature",
+     "y": 2007,
+     "cc": 166
+    },
+    {
+     "id": "W2091905553",
+     "t": "Industry Support and Correlation to Study Outcome for Papers Published in Spine",
+     "y": 2005,
+     "cc": 156
+    },
+    {
+     "id": "W188797628",
+     "t": "Predictors of publication: characteristics of submitted manuscripts associated with acceptance at major biomedical journals",
+     "y": 2006,
+     "cc": 134
+    },
+    {
+     "id": "W2122612712",
+     "t": "Is Qualitative Research Second Class Science? A Quantitative Longitudinal Examination of Qualitative Research in Medical Journals",
+     "y": 2011,
+     "cc": 112
+    }
+   ],
+   "label": "논문 출판 및 인용"
+  },
+  {
+   "key": "0:8",
+   "period": 0,
+   "size": 110,
+   "terms": [
+    "citation",
+    "impact",
+    "citations",
+    "bibliometric",
+    "self-citations"
+   ],
+   "top": [
+    {
+     "id": "W2019753053",
+     "t": "What do citation counts measure? A review of studies on citing behavior",
+     "y": 2008,
+     "cc": 1562
+    },
+    {
+     "id": "W2167304379",
+     "t": "Self‐citation and self‐reference: Credibility and promotion in academic publication",
+     "y": 2003,
+     "cc": 307
+    },
+    {
+     "id": "W4244276741",
+     "t": "Authors as citers over time",
+     "y": 2001,
+     "cc": 192
+    },
+    {
+     "id": "W2150499457",
+     "t": "Authors as citers over time",
+     "y": 2001,
+     "cc": 177
+    },
+    {
+     "id": "W2077062538",
+     "t": "Researchers’ perceptions of citations",
+     "y": 2009,
+     "cc": 135
+    },
+    {
+     "id": "W2148355043",
+     "t": "Methods for measuring the citations and productivity of scientists across time and discipline",
+     "y": 2010,
+     "cc": 109
+    }
+   ],
+   "label": "인용 행태와 영향"
+  },
+  {
+   "key": "0:9",
+   "period": 0,
+   "size": 102,
+   "terms": [
+    "citation",
+    "google",
+    "scholar",
+    "scopus",
+    "social"
+   ],
+   "top": [
+    {
+     "id": "W4255356361",
+     "t": "Impact of data sources on citation counts and rankings of LIS faculty: Web of science versus scopus and google scholar",
+     "y": 2007,
+     "cc": 970
+    },
+    {
+     "id": "W1986759740",
+     "t": "Comparisons of Citations in Web of Science, Scopus, and Google Scholar for Articles Published in General Medical Journals",
+     "y": 2009,
+     "cc": 828
+    },
+    {
+     "id": "W2952984634",
+     "t": "Comparing bibliometric statistics obtained from the Web of Science and Scopus",
+     "y": 2009,
+     "cc": 799
+    },
+    {
+     "id": "W4243763775",
+     "t": "Citation counting, citation ranking, and <i>h</i>‐index of human‐computer interaction researchers: A comparison of Scopus and Web of Science",
+     "y": 2008,
+     "cc": 351
+    },
+    {
+     "id": "W2002117998",
+     "t": "Citation Analysis: A Comparison of Google Scholar, Scopus, and Web of Science",
+     "y": 2006,
+     "cc": 258
+    },
+    {
+     "id": "W4233744313",
+     "t": "Google Scholar citations and Google Web/URL citations: A multi‐discipline exploratory analysis",
+     "y": 2007,
+     "cc": 208
+    }
+   ],
+   "label": "인용 데이터베이스 비교"
+  },
+  {
+   "key": "0:10",
+   "period": 0,
+   "size": 100,
+   "terms": [
+    "productivity",
+    "gender",
+    "university",
+    "publication",
+    "scientists"
+   ],
+   "top": [
+    {
+     "id": "W1979943489",
+     "t": "Gender Differences in Publication Output: Towards an Unbiased Metric of Research Performance",
+     "y": 2006,
+     "cc": 364
+    },
+    {
+     "id": "W2072233627",
+     "t": "Gender Differences in Productivity",
+     "y": 2006,
+     "cc": 314
+    },
+    {
+     "id": "W2062168689",
+     "t": "Social-Organizational Characteristics of Work and Publication Productivity among Academic Scientists in Doctoral-Granting Departments",
+     "y": 2007,
+     "cc": 171
+    },
+    {
+     "id": "W2103629310",
+     "t": "Faculty Research Productivity: Why Do Some of Our Colleagues Publish More than Others?",
+     "y": 2011,
+     "cc": 147
+    },
+    {
+     "id": "W2084804125",
+     "t": "The Gender Gap in Citations: Does It Persist?",
+     "y": 2011,
+     "cc": 112
+    },
+    {
+     "id": "W2125355724",
+     "t": "Determinants of Scholarly Productivity among Male and Female Economists",
+     "y": 2003,
+     "cc": 110
+    }
+   ],
+   "label": "성별 연구 생산성 격차"
+  },
+  {
+   "key": "0:11",
+   "period": 0,
+   "size": 96,
+   "terms": [
+    "citation",
+    "bibliometric",
+    "performance",
+    "indicators",
+    "impact"
+   ],
+   "top": [
+    {
+     "id": "W2012470677",
+     "t": "New developments in the use of citation analysis in research evaluation",
+     "y": 2009,
+     "cc": 502
+    },
+    {
+     "id": "W3014920224",
+     "t": "The use of bibliometric analysis in research performance assessment and monitoring of interdisciplinary scientific developments",
+     "y": 2003,
+     "cc": 335
+    },
+    {
+     "id": "W1930403392",
+     "t": "Evaluating research: from informed peer review to bibliometrics",
+     "y": 2011,
+     "cc": 218
+    },
+    {
+     "id": "W2118839838",
+     "t": "Turning the tables on citation analysis one more time: Principles for comparing sets of documents",
+     "y": 2011,
+     "cc": 205
+    },
+    {
+     "id": "W2172025811",
+     "t": "Integrated impact indicators compared with impact factors: An alternative research design with policy implications",
+     "y": 2011,
+     "cc": 175
+    },
+    {
+     "id": "W2169058265",
+     "t": "Bibliometrics as a Performance Measurement Tool for Research Evaluation: The Case of Research Funded by the National Cancer Institute of Canada",
+     "y": 2010,
+     "cc": 158
+    }
+   ],
+   "label": "계량적 연구 평가"
+  },
+  {
+   "key": "0:12",
+   "period": 0,
+   "size": 95,
+   "terms": [
+    "review",
+    "peer",
+    "reviewers",
+    "grant",
+    "journal"
+   ],
+   "top": [
+    {
+     "id": "W2095455968",
+     "t": "Effects of Editorial Peer Review",
+     "y": 2002,
+     "cc": 349
+    },
+    {
+     "id": "W1578561495",
+     "t": "Editorial peer review for improving the quality of reports of biomedical studies",
+     "y": 2007,
+     "cc": 316
+    },
+    {
+     "id": "W2051213584",
+     "t": "Improving the peer-review process for grant applications: Reliability, validity, bias, and generalizability.",
+     "y": 2008,
+     "cc": 300
+    },
+    {
+     "id": "W2034165193",
+     "t": "Measuring the Quality of Editorial Peer Review",
+     "y": 2002,
+     "cc": 234
+    },
+    {
+     "id": "W2036017407",
+     "t": "The Relationship of Previous Training and Experience of Journal Peer Reviewers to Subsequent Review Quality",
+     "y": 2007,
+     "cc": 140
+    },
+    {
+     "id": "W2152502221",
+     "t": "Editorial Judgments",
+     "y": 2009,
+     "cc": 117
+    }
+   ],
+   "label": "동료 검토 품질 향상"
+  },
+  {
+   "key": "0:13",
+   "period": 0,
+   "size": 87,
+   "terms": [
+    "academic",
+    "university",
+    "public",
+    "industry",
+    "scientists"
+   ],
+   "top": [
+    {
+     "id": "W2108629300",
+     "t": "Academics or entrepreneurs? Investigating role identity modification of university scientists involved in commercialization activity",
+     "y": 2009,
+     "cc": 655
+    },
+    {
+     "id": "W1985462471",
+     "t": "THE IMPACT OF ACADEMIC PATENTING ON THE RATE, QUALITY AND DIRECTION OF (PUBLIC) RESEARCH OUTPUT<sup>*</sup>",
+     "y": 2009,
+     "cc": 422
+    },
+    {
+     "id": "W2096424005",
+     "t": "Does research organization influence academic production?",
+     "y": 2004,
+     "cc": 260
+    },
+    {
+     "id": "W2075490050",
+     "t": "The effect of government contracting on academic research: Does the source of funding affect scientific output?",
+     "y": 2008,
+     "cc": 186
+    },
+    {
+     "id": "W1972085821",
+     "t": "The implications of academic enterprise for public science: An overview of the empirical evidence",
+     "y": 2010,
+     "cc": 137
+    },
+    {
+     "id": "W2097426514",
+     "t": "ACADEMIC INCENTIVES, RESEARCH ORGANIZATION AND PATENTING AT A LARGE FRENCH UNIVERSITY",
+     "y": 2007,
+     "cc": 131
+    }
+   ],
+   "label": "대학 연구 상업화"
+  },
+  {
+   "key": "0:14",
+   "period": 0,
+   "size": 81,
+   "terms": [
+    "bibliometric",
+    "trends",
+    "africa",
+    "global",
+    "countries"
+   ],
+   "top": [
+    {
+     "id": "W2156259817",
+     "t": "Geography of Africa biomedical publications: An analysis of 1996–2005 PubMed papers",
+     "y": 2007,
+     "cc": 116
+    },
+    {
+     "id": "W1556932601",
+     "t": "Increasing International Gaps in Health-Related Publications",
+     "y": 2005,
+     "cc": 106
+    },
+    {
+     "id": "W1859296017",
+     "t": "A bibliometric analysis in the fields of preventive medicine, occupational and environmental medicine, epidemiology, and public health",
+     "y": 2006,
+     "cc": 94
+    },
+    {
+     "id": "W1560588388",
+     "t": "A bibliometric analysis of research productivity in Parasitology by different world regions during a 9-year period (1995–2003)",
+     "y": 2006,
+     "cc": 92
+    },
+    {
+     "id": "W2011797025",
+     "t": "Research productivity in neurosurgery: trends in globalization, scientific focus, and funding",
+     "y": 2011,
+     "cc": 85
+    },
+    {
+     "id": "W2093929163",
+     "t": "Mapping the health research landscape in Sub-Saharan Africa: a study of trends in biomedical publications",
+     "y": 2009,
+     "cc": 84
+    }
+   ],
+   "label": "아프리카 보건 출판 동향"
+  },
+  {
+   "key": "0:15",
+   "period": 0,
+   "size": 45,
+   "terms": [
+    "authorship",
+    "medical",
+    "credit",
+    "author",
+    "journals"
+   ],
+   "top": [
+    {
+     "id": "W2084091192",
+     "t": "Hyperauthorship: A postmodern perversion or evidence of a structural shift in scholarly communication practices?",
+     "y": 2001,
+     "cc": 481
+    },
+    {
+     "id": "W1964036498",
+     "t": "A Systematic Review of Research on the Meaning, Ethics and Practices of Authorship across Scholarly Disciplines",
+     "y": 2011,
+     "cc": 412
+    },
+    {
+     "id": "W2145677467",
+     "t": "Authorship Criteria and Disclosure of Contributions",
+     "y": 2004,
+     "cc": 194
+    },
+    {
+     "id": "W1980507789",
+     "t": "The Meaning of Author Order in Medical Research",
+     "y": 2007,
+     "cc": 165
+    },
+    {
+     "id": "W167523810",
+     "t": "A Descriptive Analysis of Authorship Within Medical Journals, 1995–2005",
+     "y": 2007,
+     "cc": 103
+    },
+    {
+     "id": "W1503212592",
+     "t": "Do medical journals provide clear and consistent guidelines on authorship?",
+     "y": 2007,
+     "cc": 101
+    }
+   ],
+   "label": "의학 저자 규정"
+  },
+  {
+   "key": "0:16",
+   "period": 0,
+   "size": 37,
+   "terms": [
+    "literature",
+    "bibliometric",
+    "growth",
+    "productivity",
+    "information"
+   ],
+   "top": [
+    {
+     "id": "W2171965616",
+     "t": "Publish or perish: a systematic review of interventions to increase academic publication rates",
+     "y": 2006,
+     "cc": 524
+    },
+    {
+     "id": "W1979864871",
+     "t": "Literature Reviews and the Hermeneutic Circle",
+     "y": 2010,
+     "cc": 166
+    },
+    {
+     "id": "W4244881406",
+     "t": "Long‐term variations in the aging of scientific literature: From exponential growth to steady‐state science (1900–2004)",
+     "y": 2007,
+     "cc": 137
+    },
+    {
+     "id": "W2068371094",
+     "t": "The Nature of Social and Personality Psychology as Reflected in JPSP, 1965-2000.",
+     "y": 2004,
+     "cc": 91
+    },
+    {
+     "id": "W2037221033",
+     "t": "Publication trends in the medical informatics literature: 20 years of \"Medical Informatics\" in MeSH",
+     "y": 2009,
+     "cc": 82
+    },
+    {
+     "id": "W2031772628",
+     "t": "Bipolar disorder as an emerging pathology in the scientific literature: A bibliometric approach",
+     "y": 2006,
+     "cc": 75
+    }
+   ],
+   "label": "학술 출판 추세"
+  },
+  {
+   "key": "0:17",
+   "period": 0,
+   "size": 36,
+   "terms": [
+    "impact",
+    "information",
+    "links",
+    "academic",
+    "scholarly"
+   ],
+   "top": [
+    {
+     "id": "W2080524170",
+     "t": "Extracting macroscopic information from Web links",
+     "y": 2001,
+     "cc": 178
+    },
+    {
+     "id": "W1991000878",
+     "t": "Motivations for academic web site interlinking: evidence for the Web as a novel source of information on informal scholarly communication",
+     "y": 2003,
+     "cc": 167
+    },
+    {
+     "id": "W2048538744",
+     "t": "Scientific research activity and communication measured with cybermetrics indicators",
+     "y": 2006,
+     "cc": 156
+    },
+    {
+     "id": "W2035169621",
+     "t": "Scholarly use of the Web: What are the key inducers of links to journal Web sites?",
+     "y": 2002,
+     "cc": 152
+    },
+    {
+     "id": "W2000866189",
+     "t": "Web citation data for impact assessment: A comparison of four science disciplines",
+     "y": 2005,
+     "cc": 111
+    },
+    {
+     "id": "W2115748934",
+     "t": "Do the Web sites of higher rated scholars have significantly more online impact?",
+     "y": 2003,
+     "cc": 84
+    }
+   ],
+   "label": "학술 웹 영향력 분석"
+  },
+  {
+   "key": "1:0",
+   "period": 1,
+   "size": 260,
+   "terms": [
+    "impact",
+    "academic",
+    "scientists",
+    "scholarly",
+    "journal"
+   ],
+   "top": [
+    {
+     "id": "W3099350049",
+     "t": "Measuring Scholarly Impact",
+     "y": 2014,
+     "cc": 670
+    },
+    {
+     "id": "W4302805728",
+     "t": "Scientific Utopia: II. Restructuring incentives and practices to promote truth over publishability",
+     "y": 2012,
+     "cc": 221
+    },
+    {
+     "id": "W596883077",
+     "t": "Beyond bibliometrics: harnessing multidimensional indicators of scholarly impact",
+     "y": 2014,
+     "cc": 216
+    },
+    {
+     "id": "W2160260447",
+     "t": "Accelerating scientific publication in biology",
+     "y": 2015,
+     "cc": 213
+    },
+    {
+     "id": "W4211240286",
+     "t": "Ranking Games",
+     "y": 2014,
+     "cc": 123
+    },
+    {
+     "id": "W2341351272",
+     "t": "Survey about citation context analysis: Tasks, techniques, and resources",
+     "y": 2015,
+     "cc": 88
+    }
+   ],
+   "label": "학술 성과와 인센티브"
+  },
+  {
+   "key": "1:1",
+   "period": 1,
+   "size": 106,
+   "terms": [
+    "collaboration",
+    "impact",
+    "network",
+    "networks",
+    "international"
+   ],
+   "top": [
+    {
+     "id": "W2130456849",
+     "t": "Team size matters: Collaboration and scientific impact since 1900",
+     "y": 2014,
+     "cc": 482
+    },
+    {
+     "id": "W2150607630",
+     "t": "World citation and collaboration networks: uncovering the role of geography in science",
+     "y": 2012,
+     "cc": 305
+    },
+    {
+     "id": "W2095909306",
+     "t": "Network Effects on Scientific Collaborations",
+     "y": 2013,
+     "cc": 155
+    },
+    {
+     "id": "W2041312511",
+     "t": "The Scientific Impact of Nations: Journal Placement and Citation Performance",
+     "y": 2014,
+     "cc": 148
+    },
+    {
+     "id": "W1968686188",
+     "t": "A Small World of Citations? The Influence of Collaboration Networks on Citation Practices",
+     "y": 2012,
+     "cc": 138
+    },
+    {
+     "id": "W1828262756",
+     "t": "Anatomy of funded research in science",
+     "y": 2015,
+     "cc": 102
+    }
+   ],
+   "label": "협업·네트워크와 과학 영향"
+  },
+  {
+   "key": "1:2",
+   "period": 1,
+   "size": 99,
+   "terms": [
+    "citation",
+    "impact",
+    "evaluation",
+    "indicators",
+    "bibliometric"
+   ],
+   "top": [
+    {
+     "id": "W2152361179",
+     "t": "Citation Analysis May Severely Underestimate the Impact of Clinical Research as Compared to Basic Research",
+     "y": 2013,
+     "cc": 250
+    },
+    {
+     "id": "W2740850297",
+     "t": "Advances in bibliometric analysis: research performance assessment and science mapping",
+     "y": 2014,
+     "cc": 155
+    },
+    {
+     "id": "W2050524575",
+     "t": "A systematic empirical comparison of different approaches for normalizing citation impact indicators",
+     "y": 2013,
+     "cc": 154
+    },
+    {
+     "id": "W2112854903",
+     "t": "How to analyze percentile citation impact data meaningfully in bibliometrics: The statistical analysis of distributions, percentile rank classes, and top‐cited papers",
+     "y": 2013,
+     "cc": 88
+    },
+    {
+     "id": "W1979927655",
+     "t": "Can we rank scholarly book publishers? A bibliometric experiment with the field of history",
+     "y": 2014,
+     "cc": 88
+    },
+    {
+     "id": "W2147090504",
+     "t": "Alternatives to the journal impact factor: I3 and the top-10% (or top-25%?) of the most-highly cited papers",
+     "y": 2012,
+     "cc": 81
+    }
+   ],
+   "label": "계량서지학 성과평가"
+  },
+  {
+   "key": "1:3",
+   "period": 1,
+   "size": 83,
+   "terms": [
+    "systematic",
+    "review",
+    "reviews",
+    "peer",
+    "meta-analyses"
+   ],
+   "top": [
+    {
+     "id": "W2566768989",
+     "t": "Peer Review in Scientific Publications: Benefits, Critiques, & A Survival Guide.",
+     "y": 2014,
+     "cc": 400
+    },
+    {
+     "id": "W2111060111",
+     "t": "Ten Simple Rules for Writing a Literature Review",
+     "y": 2013,
+     "cc": 370
+    },
+    {
+     "id": "W2130019206",
+     "t": "Use of Recommended Search Strategies in Systematic Reviews and the Impact of Librarian Involvement: A Cross-Sectional Survey of Recent Authors",
+     "y": 2015,
+     "cc": 160
+    },
+    {
+     "id": "W2162247560",
+     "t": "Bibliometrics of systematic reviews: analysis of citation rates and journal impact factors",
+     "y": 2013,
+     "cc": 125
+    },
+    {
+     "id": "W2056125428",
+     "t": "Reporting and Methodological Quality of Systematic Reviews in the Orthopaedic Literature",
+     "y": 2013,
+     "cc": 113
+    },
+    {
+     "id": "W2121904649",
+     "t": "Views on the peer review system of biomedical journals: an online survey of academics from high-ranking universities",
+     "y": 2013,
+     "cc": 102
+    }
+   ],
+   "label": "동료 검토 및 체계적 리뷰"
+  },
+  {
+   "key": "1:4",
+   "period": 1,
+   "size": 78,
+   "terms": [
+    "citation",
+    "networks",
+    "interdisciplinarity",
+    "mapping",
+    "journal"
+   ],
+   "top": [
+    {
+     "id": "W1690291114",
+     "t": "Does Interdisciplinary Research Lead to Higher Citation Impact? The Different Effect of Proximal and Distal Interdisciplinarity",
+     "y": 2015,
+     "cc": 337
+    },
+    {
+     "id": "W2036137014",
+     "t": "Design and Update of a Classification System: The UCSD Map of Science",
+     "y": 2012,
+     "cc": 253
+    },
+    {
+     "id": "W1970372549",
+     "t": "Long-Distance Interdisciplinarity Leads to Higher Scientific Impact",
+     "y": 2015,
+     "cc": 208
+    },
+    {
+     "id": "W363554780",
+     "t": "Interdisciplinarity and Impact: Distinct Effects of Variety, Balance, and Disparity",
+     "y": 2015,
+     "cc": 208
+    },
+    {
+     "id": "W1523479877",
+     "t": "Full‐text citation analysis: A new method to enhance scholarly networks",
+     "y": 2013,
+     "cc": 202
+    },
+    {
+     "id": "W1504939813",
+     "t": "Creation of a highly detailed, dynamic, global model and map of science",
+     "y": 2013,
+     "cc": 168
+    }
+   ],
+   "label": "학제간 인용 영향 지도"
+  },
+  {
+   "key": "1:5",
+   "period": 1,
+   "size": 76,
+   "terms": [
+    "impact",
+    "quantifying",
+    "academic",
+    "predicting",
+    "index"
+   ],
+   "top": [
+    {
+     "id": "W2124689612",
+     "t": "Quantifying Long-Term Scientific Impact",
+     "y": 2013,
+     "cc": 877
+    },
+    {
+     "id": "W2152513188",
+     "t": "Reputation and impact in academic careers",
+     "y": 2014,
+     "cc": 314
+    },
+    {
+     "id": "W1799284535",
+     "t": "Measuring academic influence: Not all citations are equal",
+     "y": 2014,
+     "cc": 212
+    },
+    {
+     "id": "W2111836958",
+     "t": "Predicting scientific success based on coauthorship networks",
+     "y": 2014,
+     "cc": 182
+    },
+    {
+     "id": "W2148434025",
+     "t": "Quantifying the impact of weak, strong, and super ties in scientific careers",
+     "y": 2015,
+     "cc": 165
+    },
+    {
+     "id": "W2074962004",
+     "t": "Scholarly Impact Revisited",
+     "y": 2012,
+     "cc": 156
+    }
+   ],
+   "label": "학술 영향력 정량화"
+  },
+  {
+   "key": "1:6",
+   "period": 1,
+   "size": 71,
+   "terms": [
+    "altmetrics",
+    "social",
+    "impact",
+    "citations",
+    "metrics"
+   ],
+   "top": [
+    {
+     "id": "W2073023209",
+     "t": "Do Altmetrics Work? Twitter and Ten Other Social Web Services",
+     "y": 2013,
+     "cc": 917
+    },
+    {
+     "id": "W2164277894",
+     "t": "Do “altmetrics” correlate with citations? Extensive comparison of altmetric indicators with citations from a multidisciplinary perspective",
+     "y": 2014,
+     "cc": 728
+    },
+    {
+     "id": "W2081305716",
+     "t": "Characterizing Social Media Metrics of Scholarly Papers: The Effect of Document Properties and Collaboration Patterns",
+     "y": 2015,
+     "cc": 370
+    },
+    {
+     "id": "W1753114090",
+     "t": "Altmetrics – a complement to conventional metrics",
+     "y": 2015,
+     "cc": 134
+    },
+    {
+     "id": "W2951488006",
+     "t": "Altmetrics: New indicators for scientific communication in Web 2.0",
+     "y": 2013,
+     "cc": 130
+    },
+    {
+     "id": "W2166317738",
+     "t": "An Introduction to Altmetrics",
+     "y": 2014,
+     "cc": 116
+    }
+   ],
+   "label": "소셜 미디어 대안지표"
+  },
+  {
+   "key": "1:7",
+   "period": 1,
+   "size": 68,
+   "terms": [
+    "articles",
+    "cited",
+    "citation",
+    "bibliometric",
+    "most"
+   ],
+   "top": [
+    {
+     "id": "W2059156680",
+     "t": "The Impact of Article Length on the Number of Future Citations: A Bibliometric Analysis of General Medicine Journals",
+     "y": 2013,
+     "cc": 169
+    },
+    {
+     "id": "W2087427836",
+     "t": "The Hundred Most-Cited Publications in Orthopaedic Knee Research",
+     "y": 2014,
+     "cc": 108
+    },
+    {
+     "id": "W2126723758",
+     "t": "Citation Classics in Radiology Journals: The 100 Top-Cited Articles, 1945–2012",
+     "y": 2013,
+     "cc": 105
+    },
+    {
+     "id": "W1468262487",
+     "t": "Highly Cited Articles in Health Care Sciences and Services Field in Science Citation Index Expanded",
+     "y": 2014,
+     "cc": 101
+    },
+    {
+     "id": "W2111582355",
+     "t": "Citation Classics in Systematic Reviews and Meta-Analyses: Who Wrote the Top 100 Most Cited Articles?",
+     "y": 2013,
+     "cc": 93
+    },
+    {
+     "id": "W1998549090",
+     "t": "Fifty top-cited classic papers in orthopedic elbow surgery: A bibliometric analysis",
+     "y": 2015,
+     "cc": 76
+    }
+   ],
+   "label": "인용 고전 논문 분석"
+  },
+  {
+   "key": "1:8",
+   "period": 1,
+   "size": 67,
+   "terms": [
+    "replication",
+    "psychological",
+    "publication",
+    "statistical",
+    "publishing"
+   ],
+   "top": [
+    {
+     "id": "W1897139626",
+     "t": "Estimating the reproducibility of psychological science",
+     "y": 2015,
+     "cc": 8726
+    },
+    {
+     "id": "W3124333825",
+     "t": "Scientific Utopia",
+     "y": 2012,
+     "cc": 1336
+    },
+    {
+     "id": "W2126539575",
+     "t": "Recommendations for Increasing Replicability in Psychology",
+     "y": 2013,
+     "cc": 853
+    },
+    {
+     "id": "W1575893985",
+     "t": "An Open, Large-Scale, Collaborative Effort to Estimate the Reproducibility of Psychological Science",
+     "y": 2012,
+     "cc": 632
+    },
+    {
+     "id": "W2145409614",
+     "t": "Using prediction markets to estimate the reproducibility of scientific research",
+     "y": 2015,
+     "cc": 344
+    },
+    {
+     "id": "W2174990206",
+     "t": "Replication in Psychological Science",
+     "y": 2015,
+     "cc": 291
+    }
+   ],
+   "label": "심리학 재현성 연구"
+  },
+  {
+   "key": "1:9",
+   "period": 1,
+   "size": 60,
+   "terms": [
+    "open",
+    "access",
+    "journals",
+    "publishing",
+    "predatory"
+   ],
+   "top": [
+    {
+     "id": "W2156487032",
+     "t": "‘Predatory’ open access: a longitudinal study of article volumes and market characteristics",
+     "y": 2015,
+     "cc": 820
+    },
+    {
+     "id": "W2023783748",
+     "t": "Open access versus subscription journals: a comparison of scientific impact",
+     "y": 2012,
+     "cc": 480
+    },
+    {
+     "id": "W2115339903",
+     "t": "Anatomy of open access publishing: a study of longitudinal development and internal structure",
+     "y": 2012,
+     "cc": 366
+    },
+    {
+     "id": "W2163525143",
+     "t": "The Inevitability of Open Access",
+     "y": 2012,
+     "cc": 193
+    },
+    {
+     "id": "W2058954808",
+     "t": "The hybrid model for open access publication of scholarly articles: A failed experiment?",
+     "y": 2012,
+     "cc": 179
+    },
+    {
+     "id": "W3121567788",
+     "t": "IDENTIFYING THE EFFECT OF OPEN ACCESS ON CITATIONS USING A PANEL OF SCIENCE JOURNALS",
+     "y": 2014,
+     "cc": 170
+    }
+   ],
+   "label": "오픈 액세스와 학술지 평가"
+  },
+  {
+   "key": "1:10",
+   "period": 1,
+   "size": 60,
+   "terms": [
+    "gender",
+    "differences",
+    "academic",
+    "productivity",
+    "review"
+   ],
+   "top": [
+    {
+     "id": "W2066520537",
+     "t": "The Role of Gender in Scholarly Authorship",
+     "y": 2013,
+     "cc": 906
+    },
+    {
+     "id": "W2081386529",
+     "t": "Gender-Heterogeneous Working Groups Produce Higher Quality Science",
+     "y": 2013,
+     "cc": 394
+    },
+    {
+     "id": "W2075054625",
+     "t": "The Possible Role of Resource Requirements and Academic Career-Choice Risk on Gender Differences in Publication Rate and Impact",
+     "y": 2012,
+     "cc": 258
+    },
+    {
+     "id": "W2047000140",
+     "t": "Publication rate expressed by age, gender and academic position – A large-scale analysis of Norwegian academic staff",
+     "y": 2015,
+     "cc": 220
+    },
+    {
+     "id": "W2057809322",
+     "t": "Gender differences in scientific productivity: a persisting phenomenon?",
+     "y": 2012,
+     "cc": 216
+    },
+    {
+     "id": "W1522308784",
+     "t": "A macro analysis of productivity differences across fields: Challenges in the measurement of scientific publishing",
+     "y": 2013,
+     "cc": 134
+    }
+   ],
+   "label": "학술 생산성의 성별 차이"
+  },
+  {
+   "key": "1:11",
+   "period": 1,
+   "size": 50,
+   "terms": [
+    "impact",
+    "open",
+    "review",
+    "publishing",
+    "world"
+   ],
+   "top": [
+    {
+     "id": "W2102017123",
+     "t": "Systematic inequality and hierarchy in faculty hiring networks",
+     "y": 2015,
+     "cc": 621
+    },
+    {
+     "id": "W2140526998",
+     "t": "Excellence or quality? Impact of the current competition regime on science and scientific publishing in Latin America and its implications for development",
+     "y": 2013,
+     "cc": 274
+    },
+    {
+     "id": "W1622429627",
+     "t": "Software in the scientific literature: Problems with seeing, finding, and using software mentioned in the biology literature",
+     "y": 2015,
+     "cc": 161
+    },
+    {
+     "id": "W2175818461",
+     "t": "The ethics of multiple authorship: power, performativity and the gift economy",
+     "y": 2015,
+     "cc": 112
+    },
+    {
+     "id": "W2002414224",
+     "t": "Multi-Stage Open Peer Review: Scientific Evaluation Integrating the Strengths of Traditional Peer Review with the Virtues of Transparency and Self-Regulation",
+     "y": 2012,
+     "cc": 111
+    },
+    {
+     "id": "W2290916519",
+     "t": "Scientists’ response to societal impact policies: A policy paradox",
+     "y": 2015,
+     "cc": 105
+    }
+   ],
+   "label": "과학 출판과 사회적 영향"
+  },
+  {
+   "key": "1:12",
+   "period": 1,
+   "size": 33,
+   "terms": [
+    "academic",
+    "productivity",
+    "impact",
+    "scholarly",
+    "funding"
+   ],
+   "top": [
+    {
+     "id": "W2162884054",
+     "t": "Gender Disparities in Scholarly Productivity within Academic Otolaryngology Departments",
+     "y": 2012,
+     "cc": 188
+    },
+    {
+     "id": "W2112976467",
+     "t": "The use of the <i>h</i>‐<i>index</i> in academic otolaryngology",
+     "y": 2012,
+     "cc": 165
+    },
+    {
+     "id": "W1572894270",
+     "t": "An analysis of publication productivity for 1225 academic neurosurgeons and 99 departments in the United States",
+     "y": 2013,
+     "cc": 147
+    },
+    {
+     "id": "W2005436236",
+     "t": "Comparison of scholarly impact among surgical specialties: An examination of 2429 academic surgeons",
+     "y": 2013,
+     "cc": 121
+    },
+    {
+     "id": "W1592313202",
+     "t": "Is NIH funding predictive of greater research productivity and impact among academic otolaryngologists?",
+     "y": 2012,
+     "cc": 119
+    },
+    {
+     "id": "W2314701167",
+     "t": "Bibliometric Indices and Academic Promotion within Plastic Surgery",
+     "y": 2014,
+     "cc": 111
+    }
+   ],
+   "label": "학술 생산성 및 영향력"
+  },
+  {
+   "key": "1:13",
+   "period": 1,
+   "size": 31,
+   "terms": [
+    "impact",
+    "factor",
+    "journal",
+    "metrics",
+    "between"
+   ],
+   "top": [
+    {
+     "id": "W2263556835",
+     "t": "Bibliometrics: tracking research impact by selecting the appropriate metrics",
+     "y": 2015,
+     "cc": 631
+    },
+    {
+     "id": "W2088433402",
+     "t": "Using Publication Metrics to Highlight Academic Productivity and Research Impact",
+     "y": 2014,
+     "cc": 366
+    },
+    {
+     "id": "W2081438176",
+     "t": "The Assessment of Science: The Relative Merits of Post-Publication Review, the Impact Factor, and the Number of Citations",
+     "y": 2013,
+     "cc": 304
+    },
+    {
+     "id": "W2113037525",
+     "t": "Bibliometric indicators: opportunities and limits",
+     "y": 2015,
+     "cc": 303
+    },
+    {
+     "id": "W2071195592",
+     "t": "The weakening relationship between the impact factor and papers' citations in the digital age",
+     "y": 2012,
+     "cc": 292
+    },
+    {
+     "id": "W2068355084",
+     "t": "Journal Impact Factor: Its Use, Significance and Limitations",
+     "y": 2014,
+     "cc": 146
+    }
+   ],
+   "label": "학술지 영향력 지표"
+  },
+  {
+   "key": "1:14",
+   "period": 1,
+   "size": 31,
+   "terms": [
+    "scholar",
+    "google",
+    "scopus",
+    "comparison",
+    "citation"
+   ],
+   "top": [
+    {
+     "id": "W1767272795",
+     "t": "The journal coverage of Web of Science and Scopus: a comparative analysis",
+     "y": 2015,
+     "cc": 4747
+    },
+    {
+     "id": "W2145535121",
+     "t": "A Comparison between Two Main Academic Literature Collections: Web of Science and Scopus Databases",
+     "y": 2013,
+     "cc": 1887
+    },
+    {
+     "id": "W2178471959",
+     "t": "Google Scholar, Scopus and the Web of Science: a longitudinal and cross-disciplinary comparison",
+     "y": 2015,
+     "cc": 1750
+    },
+    {
+     "id": "W1520879087",
+     "t": "Web of Science, Scopus and Google Scholar",
+     "y": 2013,
+     "cc": 285
+    },
+    {
+     "id": "W1968470708",
+     "t": "The expansion of Google Scholar versus Web of Science: a longitudinal study",
+     "y": 2013,
+     "cc": 270
+    },
+    {
+     "id": "W2127540269",
+     "t": "Counting citations in the field of business and management: why use Google Scholar rather than the Web of Science",
+     "y": 2012,
+     "cc": 104
+    }
+   ],
+   "label": "학술 데이터베이스 비교"
+  },
+  {
+   "key": "1:15",
+   "period": 1,
+   "size": 25,
+   "terms": [
+    "authorship",
+    "credit",
+    "honorary",
+    "contributions",
+    "articles"
+   ],
+   "top": [
+    {
+     "id": "W1997871319",
+     "t": "Beyond authorship: attribution, contribution, collaboration, and credit",
+     "y": 2015,
+     "cc": 666
+    },
+    {
+     "id": "W2028754905",
+     "t": "Authorship ethics in global health research partnerships between researchers from low or middle income countries and high income countries",
+     "y": 2014,
+     "cc": 170
+    },
+    {
+     "id": "W2152648251",
+     "t": "Authorship Matrix: A Rational Approach to Quantify Individual Contributions and Responsibilities in Multi-Author Scientific Articles",
+     "y": 2013,
+     "cc": 137
+    },
+    {
+     "id": "W2151233795",
+     "t": "Authorship Inflation in Medical Publications",
+     "y": 2015,
+     "cc": 99
+    },
+    {
+     "id": "W3124926855",
+     "t": "Credit where credit is due? The impact of project contributions and social factors on authorship and inventorship",
+     "y": 2012,
+     "cc": 95
+    },
+    {
+     "id": "W2208933709",
+     "t": "Authorship policies of scientific journals: Table 1",
+     "y": 2015,
+     "cc": 89
+    }
+   ],
+   "label": "저자 기여와 신용"
+  },
+  {
+   "key": "2:0",
+   "period": 2,
+   "size": 140,
+   "terms": [
+    "academic",
+    "impact",
+    "social",
+    "review",
+    "publishing"
+   ],
+   "top": [
+    {
+     "id": "W1887814245",
+     "t": "Prominent but Less Productive",
+     "y": 2016,
+     "cc": 440
+    },
+    {
+     "id": "W2890107153",
+     "t": "Over-optimization of academic publishing metrics: observing Goodhart's Law in action",
+     "y": 2019,
+     "cc": 336
+    },
+    {
+     "id": "W2617867351",
+     "t": "Untangling Academic Publishing: A history of the relationship between commercial interests, academic prestige and the circulation of research",
+     "y": 2017,
+     "cc": 223
+    },
+    {
+     "id": "W4248196296",
+     "t": "Measuring Research",
+     "y": 2018,
+     "cc": 171
+    },
+    {
+     "id": "W2764329006",
+     "t": "Journal rankings in management and business studies: What rules do we play by?",
+     "y": 2017,
+     "cc": 102
+    },
+    {
+     "id": "W2904255874",
+     "t": "Too Much Academic Research Is Being Published",
+     "y": 2018,
+     "cc": 90
+    }
+   ],
+   "label": "학술 출판 메트릭 비판"
+  },
+  {
+   "key": "2:1",
+   "period": 2,
+   "size": 130,
+   "terms": [
+    "citation",
+    "impact",
+    "academic",
+    "journal",
+    "network"
+   ],
+   "top": [
+    {
+     "id": "W2547045893",
+     "t": "Quantifying the evolution of individual scientific impact",
+     "y": 2016,
+     "cc": 642
+    },
+    {
+     "id": "W2905469878",
+     "t": "Increasing trend of scientists to switch between topics",
+     "y": 2019,
+     "cc": 141
+    },
+    {
+     "id": "W2612430136",
+     "t": "Citation analysis of scientific categories",
+     "y": 2017,
+     "cc": 117
+    },
+    {
+     "id": "W2802794772",
+     "t": "Researcher and Author Impact Metrics: Variety, Value, and Context",
+     "y": 2018,
+     "cc": 96
+    },
+    {
+     "id": "W2521984931",
+     "t": "Patterns of authors contribution in scientific manuscripts",
+     "y": 2017,
+     "cc": 90
+    },
+    {
+     "id": "W2750098299",
+     "t": "Bibliometric indices: defining academic productivity and citation rates of researchers, departments and journals",
+     "y": 2017,
+     "cc": 88
+    }
+   ],
+   "label": "학술 인용 및 영향력"
+  },
+  {
+   "key": "2:2",
+   "period": 2,
+   "size": 114,
+   "terms": [
+    "bibliometric",
+    "citation",
+    "evolution",
+    "mapping",
+    "review"
+   ],
+   "top": [
+    {
+     "id": "W2599784308",
+     "t": "Science Mapping: A Systematic Review of the Literature",
+     "y": 2017,
+     "cc": 1900
+    },
+    {
+     "id": "W2989530049",
+     "t": "Visualizing a field of research: A methodology of systematic scientometric reviews",
+     "y": 2019,
+     "cc": 1311
+    },
+    {
+     "id": "W2772451958",
+     "t": "Some bibliometric procedures for analyzing and evaluating research fields",
+     "y": 2017,
+     "cc": 430
+    },
+    {
+     "id": "W2791050802",
+     "t": "Emerging trends and new developments in information science: a document co-citation analysis (2009–2016)",
+     "y": 2018,
+     "cc": 361
+    },
+    {
+     "id": "W2782524134",
+     "t": "Document co-citation analysis to enhance transdisciplinary research",
+     "y": 2018,
+     "cc": 350
+    },
+    {
+     "id": "W2808556605",
+     "t": "Measuring the Evolution of a Scientific Field through Citation Frames",
+     "y": 2018,
+     "cc": 205
+    }
+   ],
+   "label": "학문 분야 서지지도"
+  },
+  {
+   "key": "2:3",
+   "period": 2,
+   "size": 111,
+   "terms": [
+    "impact",
+    "citation",
+    "journal",
+    "funding",
+    "indicators"
+   ],
+   "top": [
+    {
+     "id": "W2913788248",
+     "t": "Citations, Citation Indicators, and Research Quality: An Overview of Basic Concepts and Theories",
+     "y": 2019,
+     "cc": 1212
+    },
+    {
+     "id": "W2765514182",
+     "t": "Thinking with indicators. Exploring the epistemic impacts of academic performance indicators in the life sciences",
+     "y": 2017,
+     "cc": 137
+    },
+    {
+     "id": "W2994083704",
+     "t": "Games academics play and their consequences: how authorship, <i>h</i> -index and journal impact factors are shaping the future of academia",
+     "y": 2019,
+     "cc": 136
+    },
+    {
+     "id": "W2616425602",
+     "t": "Indicators as judgment devices: An empirical study of citizen bibliometrics in research evaluation",
+     "y": 2017,
+     "cc": 123
+    },
+    {
+     "id": "W2792297323",
+     "t": "Evaluating ‘impact’ in the UK’s Research Excellence Framework (REF): liminality, looseness and new modalities of scholarly distinction",
+     "y": 2018,
+     "cc": 97
+    },
+    {
+     "id": "W2516374594",
+     "t": "A Large-Scale Analysis of Impact Factor Biased Journal Self-Citations",
+     "y": 2016,
+     "cc": 90
+    }
+   ],
+   "label": "학술 성과 지표"
+  },
+  {
+   "key": "2:4",
+   "period": 2,
+   "size": 111,
+   "terms": [
+    "open",
+    "reproducibility",
+    "practices",
+    "transparency",
+    "psychology"
+   ],
+   "top": [
+    {
+     "id": "W2570760970",
+     "t": "A manifesto for reproducible science",
+     "y": 2017,
+     "cc": 3531
+    },
+    {
+     "id": "W2290831829",
+     "t": "Comment on “Estimating the reproducibility of psychological science”",
+     "y": 2016,
+     "cc": 502
+    },
+    {
+     "id": "W2235693693",
+     "t": "The Peer Reviewers' Openness Initiative: incentivizing open research practices through peer review",
+     "y": 2016,
+     "cc": 309
+    },
+    {
+     "id": "W2949716378",
+     "t": "Modelling science trustworthiness under publish or perish pressure",
+     "y": 2018,
+     "cc": 236
+    },
+    {
+     "id": "W2794258166",
+     "t": "Prestigious Science Journals Struggle to Reach Even Average Reliability",
+     "y": 2018,
+     "cc": 218
+    },
+    {
+     "id": "W2291698658",
+     "t": "Response to Comment on “Estimating the reproducibility of psychological science”",
+     "y": 2016,
+     "cc": 199
+    }
+   ],
+   "label": "오픈·재현성·투명성"
+  },
+  {
+   "key": "2:5",
+   "period": 2,
+   "size": 82,
+   "terms": [
+    "review",
+    "peer",
+    "systematic",
+    "journals",
+    "reviews"
+   ],
+   "top": [
+    {
+     "id": "W2609499779",
+     "t": "What is open peer review? A systematic review",
+     "y": 2017,
+     "cc": 447
+    },
+    {
+     "id": "W2592989848",
+     "t": "Duration and quality of the peer review process: the author’s perspective",
+     "y": 2017,
+     "cc": 297
+    },
+    {
+     "id": "W2737988770",
+     "t": "A multi-disciplinary perspective on emergent and future innovations in peer review",
+     "y": 2017,
+     "cc": 259
+    },
+    {
+     "id": "W2551122076",
+     "t": "The Global Burden of Journal Peer Review in the Biomedical Literature: Strong Imbalance in the Collective Enterprise",
+     "y": 2016,
+     "cc": 239
+    },
+    {
+     "id": "W2413426462",
+     "t": "Impact of interventions to improve the quality of peer review of biomedical journals: a systematic review and meta-analysis",
+     "y": 2016,
+     "cc": 230
+    },
+    {
+     "id": "W2521010688",
+     "t": "Improving the peer review of narrative literature reviews",
+     "y": 2016,
+     "cc": 186
+    }
+   ],
+   "label": "동료 검토 혁신"
+  },
+  {
+   "key": "2:6",
+   "period": 2,
+   "size": 78,
+   "terms": [
+    "gender",
+    "differences",
+    "women",
+    "review",
+    "collaboration"
+   ],
+   "top": [
+    {
+     "id": "W2781889220",
+     "t": "Gender disparities in high-quality research revealed by Nature Index journals",
+     "y": 2018,
+     "cc": 436
+    },
+    {
+     "id": "W2995486208",
+     "t": "Gender differences in how scientists present the importance of their research: observational study",
+     "y": 2019,
+     "cc": 218
+    },
+    {
+     "id": "W2919135198",
+     "t": "Gender differences in peer review outcomes and manuscript impact at six journals of ecology and evolution",
+     "y": 2019,
+     "cc": 191
+    },
+    {
+     "id": "W2745605347",
+     "t": "Vicious circles of gender bias, lower positions, and lower performance: Gender differences in scholarly productivity and impact",
+     "y": 2017,
+     "cc": 191
+    },
+    {
+     "id": "W2548781101",
+     "t": "Differences in Collaboration Patterns across Discipline, Career Stage, and Gender",
+     "y": 2016,
+     "cc": 161
+    },
+    {
+     "id": "W2949934363",
+     "t": "Unravelling the gender productivity gap in science: a meta-analytical review",
+     "y": 2019,
+     "cc": 136
+    }
+   ],
+   "label": "과학 분야 성별 격차"
+  },
+  {
+   "key": "2:7",
+   "period": 2,
+   "size": 78,
+   "terms": [
+    "impact",
+    "altmetrics",
+    "citations",
+    "social",
+    "articles"
+   ],
+   "top": [
+    {
+     "id": "W2488987723",
+     "t": "Altmetrics: an analysis of the state-of-the-art in measuring research impact on social media",
+     "y": 2016,
+     "cc": 193
+    },
+    {
+     "id": "W2556015443",
+     "t": "Twitter Predicts Citation Rates of Ecological Research",
+     "y": 2016,
+     "cc": 170
+    },
+    {
+     "id": "W2736564473",
+     "t": "Comparing alternative and traditional dissemination metrics in medical education",
+     "y": 2017,
+     "cc": 82
+    },
+    {
+     "id": "W2736076983",
+     "t": "Altmetrics – A Collated Adjunct Beyond Citations for Scholarly Impact: A Systematic Review",
+     "y": 2017,
+     "cc": 77
+    },
+    {
+     "id": "W2797866561",
+     "t": "Tweet success? Scientific communication correlates with increased citations in Ecology and Conservation",
+     "y": 2018,
+     "cc": 74
+    },
+    {
+     "id": "W2964681226",
+     "t": "Top-cited articles in medical professionalism: a bibliometric analysis versus altmetric scores",
+     "y": 2019,
+     "cc": 62
+    }
+   ],
+   "label": "소셜미디어와 인용지표"
+  },
+  {
+   "key": "2:8",
+   "period": 2,
+   "size": 65,
+   "terms": [
+    "scopus",
+    "google",
+    "systematic",
+    "scholar",
+    "academic"
+   ],
+   "top": [
+    {
+     "id": "W2981077025",
+     "t": "Which academic search systems are suitable for systematic reviews or meta‐analyses? Evaluating retrieval qualities of Google Scholar, PubMed, and 26 other resources",
+     "y": 2019,
+     "cc": 2153
+    },
+    {
+     "id": "W2886599162",
+     "t": "Google Scholar, Web of Science, and Scopus: A systematic comparison of citations in 252 subject categories",
+     "y": 2018,
+     "cc": 1867
+    },
+    {
+     "id": "W2903094709",
+     "t": "A Criteria-based Assessment of the Coverage of Scopus and Web of Science",
+     "y": 2019,
+     "cc": 340
+    },
+    {
+     "id": "W3102325394",
+     "t": "Coverage of highly-cited documents in Google Scholar, Web of Science, and Scopus: a multidisciplinary comparison",
+     "y": 2018,
+     "cc": 188
+    },
+    {
+     "id": "W2950619306",
+     "t": "Coverage of highly-cited documents in Google Scholar, Web of Science, and Scopus: a multidisciplinary comparison",
+     "y": 2018,
+     "cc": 181
+    },
+    {
+     "id": "W2345690680",
+     "t": "A new methodology for comparing Google Scholar and Scopus",
+     "y": 2016,
+     "cc": 143
+    }
+   ],
+   "label": "학술 데이터베이스 비교"
+  },
+  {
+   "key": "2:9",
+   "period": 2,
+   "size": 60,
+   "terms": [
+    "collaboration",
+    "international",
+    "impact",
+    "network",
+    "countries"
+   ],
+   "top": [
+    {
+     "id": "W2271428389",
+     "t": "Evolution and convergence of the patterns of international scientific collaboration",
+     "y": 2016,
+     "cc": 263
+    },
+    {
+     "id": "W2395804017",
+     "t": "From Sole Investigator to Team Scientist: Trends in the Practice and Study of Research Collaboration",
+     "y": 2016,
+     "cc": 245
+    },
+    {
+     "id": "W2754287308",
+     "t": "Understanding scientific collaboration: Homophily, transitivity, and preferential attachment",
+     "y": 2017,
+     "cc": 168
+    },
+    {
+     "id": "W2949884440",
+     "t": "Follow the leader: On the relationship between leadership and scholarly impact in international collaborations",
+     "y": 2019,
+     "cc": 125
+    },
+    {
+     "id": "W2769064688",
+     "t": "Growth patterns of the network of international collaboration in science",
+     "y": 2017,
+     "cc": 103
+    },
+    {
+     "id": "W2743941636",
+     "t": "Dominance and leadership in research activities: Collaboration between countries of differing human development is reflected through authorship order and designation as corresponding authors in scientific publications",
+     "y": 2017,
+     "cc": 100
+    }
+   ],
+   "label": "국제 과학 협업 네트워크"
+  },
+  {
+   "key": "2:10",
+   "period": 2,
+   "size": 63,
+   "terms": [
+    "predatory",
+    "journals",
+    "publishing",
+    "what",
+    "journal"
+   ],
+   "top": [
+    {
+     "id": "W2585591443",
+     "t": "Potential predatory and legitimate biomedical journals: can you tell the difference? A cross-sectional comparison",
+     "y": 2017,
+     "cc": 387
+    },
+    {
+     "id": "W2800975350",
+     "t": "Problems and challenges of predatory journals",
+     "y": 2018,
+     "cc": 222
+    },
+    {
+     "id": "W2926567176",
+     "t": "Knowledge and motivations of researchers publishing in presumed predatory journals: a survey",
+     "y": 2019,
+     "cc": 160
+    },
+    {
+     "id": "W2528469677",
+     "t": "The false academy: predatory publishing in science and bioethics",
+     "y": 2016,
+     "cc": 157
+    },
+    {
+     "id": "W2913304944",
+     "t": "Blacklists and Whitelists To Tackle Predatory Publishing: a Cross-Sectional Comparison and Thematic Analysis",
+     "y": 2019,
+     "cc": 139
+    },
+    {
+     "id": "W2529714221",
+     "t": "Study of Predatory Open Access Nursing Journals",
+     "y": 2016,
+     "cc": 106
+    }
+   ],
+   "label": "포식성 학술지 연구"
+  },
+  {
+   "key": "2:11",
+   "period": 2,
+   "size": 50,
+   "terms": [
+    "review",
+    "funding",
+    "productivity",
+    "grant",
+    "peer"
+   ],
+   "top": [
+    {
+     "id": "W2942862229",
+     "t": "Productivity, prominence, and the effects of academic environment",
+     "y": 2019,
+     "cc": 220
+    },
+    {
+     "id": "W2800174757",
+     "t": "Assessment of potential bias in research grant peer review in Canada",
+     "y": 2018,
+     "cc": 157
+    },
+    {
+     "id": "W2808695277",
+     "t": "Contest models highlight inherent inefficiencies of scientific funding competitions",
+     "y": 2019,
+     "cc": 122
+    },
+    {
+     "id": "W2785984217",
+     "t": "High research productivity in vertically undifferentiated higher education systems: Who are the top performers?",
+     "y": 2018,
+     "cc": 120
+    },
+    {
+     "id": "W2970662515",
+     "t": "Concentration or dispersal of research funding?",
+     "y": 2019,
+     "cc": 113
+    },
+    {
+     "id": "W2744367301",
+     "t": "What do we know about grant peer review in the health sciences?",
+     "y": 2018,
+     "cc": 102
+    }
+   ],
+   "label": "연구비 배분과 생산성"
+  },
+  {
+   "key": "2:12",
+   "period": 2,
+   "size": 54,
+   "terms": [
+    "access",
+    "open",
+    "articles",
+    "impact",
+    "publishing"
+   ],
+   "top": [
+    {
+     "id": "W2741809807",
+     "t": "The state of OA: a large-scale analysis of the prevalence and impact of Open Access articles",
+     "y": 2018,
+     "cc": 1231
+    },
+    {
+     "id": "W2322381034",
+     "t": "The academic, economic and societal impacts of Open Access: an evidence-based review",
+     "y": 2016,
+     "cc": 562
+    },
+    {
+     "id": "W2997143876",
+     "t": "The academic, economic and societal impacts of Open Access: an evidence-based review",
+     "y": 2016,
+     "cc": 185
+    },
+    {
+     "id": "W2602615075",
+     "t": "Academics' behaviors and attitudes towards open access publishing in scholarly journals",
+     "y": 2017,
+     "cc": 110
+    },
+    {
+     "id": "W2511661767",
+     "t": "The Post-Embargo Open Access Citation Advantage: It Exists (Probably), It’s Modest (Usually), and the Rich Get Richer (of Course)",
+     "y": 2016,
+     "cc": 103
+    },
+    {
+     "id": "W4245410681",
+     "t": "The State of OA: A large-scale analysis of the prevalence and impact of Open Access articles",
+     "y": 2017,
+     "cc": 88
+    }
+   ],
+   "label": "오픈 액세스 영향"
+  },
+  {
+   "key": "2:13",
+   "period": 2,
+   "size": 48,
+   "terms": [
+    "authorship",
+    "funding",
+    "publication",
+    "sciences",
+    "authors"
+   ],
+   "top": [
+    {
+     "id": "W2600954565",
+     "t": "Meta-assessment of bias in science",
+     "y": 2017,
+     "cc": 391
+    },
+    {
+     "id": "W2468587249",
+     "t": "Contributorship and division of labor in knowledge production",
+     "y": 2016,
+     "cc": 264
+    },
+    {
+     "id": "W2273395868",
+     "t": "The rise in co-authorship in the social sciences (1980–2013)",
+     "y": 2016,
+     "cc": 259
+    },
+    {
+     "id": "W2774860949",
+     "t": "Authorship and citation manipulation in academic research",
+     "y": 2017,
+     "cc": 212
+    },
+    {
+     "id": "W2768062439",
+     "t": "Authorship and contribution disclosures",
+     "y": 2017,
+     "cc": 193
+    },
+    {
+     "id": "W2418684042",
+     "t": "Is Science Built on the Shoulders of Women? A Study of Gender Differences in Contributorship",
+     "y": 2016,
+     "cc": 174
+    }
+   ],
+   "label": "학술 저자와 기여도"
+  },
+  {
+   "key": "2:14",
+   "period": 2,
+   "size": 40,
+   "terms": [
+    "bibliometric",
+    "articles",
+    "cited",
+    "most",
+    "journals"
+   ],
+   "top": [
+    {
+     "id": "W2556861239",
+     "t": "Top 100 cited articles in cardiovascular magnetic resonance: a bibliometric analysis",
+     "y": 2016,
+     "cc": 88
+    },
+    {
+     "id": "W2941668353",
+     "t": "A bibliometric study of the top 100 most‐cited randomized controlled trials, systematic reviews and meta‐analyses published in endodontic journals",
+     "y": 2019,
+     "cc": 87
+    },
+    {
+     "id": "W2886707663",
+     "t": "The 100 most-cited articles in orthodontics: A bibliometric study",
+     "y": 2018,
+     "cc": 83
+    },
+    {
+     "id": "W2511751023",
+     "t": "Bibliometric profile of the global scientific research on autism spectrum disorders",
+     "y": 2016,
+     "cc": 83
+    },
+    {
+     "id": "W2964186886",
+     "t": "The top 100 most‐cited papers in Paediatric Dentistry journals: A bibliometric analysis",
+     "y": 2019,
+     "cc": 82
+    },
+    {
+     "id": "W2414827608",
+     "t": "Bibliometric analysis of the scientific production in implantology (2009–2013)",
+     "y": 2016,
+     "cc": 78
+    }
+   ],
+   "label": "의학 분야 인용분석"
+  },
+  {
+   "key": "3:0",
+   "period": 3,
+   "size": 249,
+   "terms": [
+    "open",
+    "impact",
+    "review",
+    "bibliometric",
+    "knowledge"
+   ],
+   "top": [
+    {
+     "id": "W4205302485",
+     "t": "The Science of Science",
+     "y": 2021,
+     "cc": 214
+    },
+    {
+     "id": "W3088361205",
+     "t": "Factors influencing academics’ research engagement and productivity: a developing countries perspective",
+     "y": 2020,
+     "cc": 81
+    },
+    {
+     "id": "W3112822689",
+     "t": "Science as collaborative knowledge generation",
+     "y": 2020,
+     "cc": 57
+    },
+    {
+     "id": "W4207022132",
+     "t": "Innovating peer review, reconfiguring scholarly communication: An analytical overview of ongoing peer review innovation activities",
+     "y": 2022,
+     "cc": 15
+    },
+    {
+     "id": "W4306175753",
+     "t": "Sharing Research Design, Methods and Process Information in and out of Academia",
+     "y": 2022,
+     "cc": 13
+    },
+    {
+     "id": "W4307434221",
+     "t": "New Directions in Science Emerge from Disconnection and Discord",
+     "y": 2021,
+     "cc": 8
+    }
+   ],
+   "label": "학술 개방과 협업"
+  },
+  {
+   "key": "3:1",
+   "period": 3,
+   "size": 146,
+   "terms": [
+    "funding",
+    "impact",
+    "knowledge",
+    "interdisciplinarity",
+    "academic"
+   ],
+   "top": [
+    {
+     "id": "W3128893582",
+     "t": "Global citation inequality is on the rise",
+     "y": 2021,
+     "cc": 224
+    },
+    {
+     "id": "W4282007505",
+     "t": "Leading countries in global science increasingly receive more citations than other countries doing similar research",
+     "y": 2022,
+     "cc": 189
+    },
+    {
+     "id": "W3016737084",
+     "t": "Scientific elite revisited: patterns of productivity, collaboration, authorship and impact",
+     "y": 2020,
+     "cc": 122
+    },
+    {
+     "id": "W4310337193",
+     "t": "Interdisciplinary collaboration from diverse science teams can produce significant outcomes",
+     "y": 2022,
+     "cc": 120
+    },
+    {
+     "id": "W4200543330",
+     "t": "Interdisciplinary researchers attain better long-term funding performance",
+     "y": 2021,
+     "cc": 77
+    },
+    {
+     "id": "W4292475382",
+     "t": "Untangling the network effects of productivity and prominence among scientists",
+     "y": 2022,
+     "cc": 70
+    }
+   ],
+   "label": "학술 불평등과 융합"
+  },
+  {
+   "key": "3:2",
+   "period": 3,
+   "size": 138,
+   "terms": [
+    "bibliometric",
+    "literature",
+    "review",
+    "covid-",
+    "mapping"
+   ],
+   "top": [
+    {
+     "id": "W3204279168",
+     "t": "Exploring Topics in Bibliometric Research Through Citation Networks and Semantic Analysis",
+     "y": 2021,
+     "cc": 299
+    },
+    {
+     "id": "W4207005646",
+     "t": "Bibliometric Analysis of Visualizations in Computer Graphics: A Study",
+     "y": 2022,
+     "cc": 67
+    },
+    {
+     "id": "W4207069151",
+     "t": "A bibliometric study on library and information science and information systems literature during 2010–2019",
+     "y": 2022,
+     "cc": 46
+    },
+    {
+     "id": "W4313134000",
+     "t": "Educational Research Review From Diverse Perspectives: A Bibliometric Analysis of Web of Science (2011–2020)",
+     "y": 2022,
+     "cc": 41
+    },
+    {
+     "id": "W4220723226",
+     "t": "Scientific mapping in Scopus with Biblioshiny: A bibliometric analysis of organizational tensions",
+     "y": 2022,
+     "cc": 41
+    },
+    {
+     "id": "W4293242249",
+     "t": "Publishing Industry: A Bibliometric Analysis of the Scientific Production Indexed in Scopus",
+     "y": 2022,
+     "cc": 40
+    }
+   ],
+   "label": "계량 서지 주제 매핑"
+  },
+  {
+   "key": "3:3",
+   "period": 3,
+   "size": 101,
+   "terms": [
+    "gender",
+    "authorship",
+    "women",
+    "journals",
+    "covid-"
+   ],
+   "top": [
+    {
+     "id": "W3006753318",
+     "t": "Historical comparison of gender inequality in scientific careers across countries and disciplines",
+     "y": 2020,
+     "cc": 943
+    },
+    {
+     "id": "W3093473682",
+     "t": "Gender (Im)balance in Citation Practices in Cognitive Neuroscience",
+     "y": 2020,
+     "cc": 153
+    },
+    {
+     "id": "W3136496744",
+     "t": "Gender Disparity in the Authorship of Biomedical Research Publications During the COVID-19 Pandemic: Retrospective Observational Study",
+     "y": 2021,
+     "cc": 100
+    },
+    {
+     "id": "W3150090870",
+     "t": "Longitudinal analyses of gender differences in first authorship publications related to COVID-19",
+     "y": 2021,
+     "cc": 75
+    },
+    {
+     "id": "W4297093774",
+     "t": "Gendered citation patterns among the scientific elite",
+     "y": 2022,
+     "cc": 63
+    },
+    {
+     "id": "W3106956327",
+     "t": "Gender in authorship and editorship in medical education journals: A bibliometric review",
+     "y": 2020,
+     "cc": 59
+    }
+   ],
+   "label": "학술 출판 성별 불평등"
+  },
+  {
+   "key": "3:4",
+   "period": 3,
+   "size": 101,
+   "terms": [
+    "citation",
+    "citations",
+    "learning",
+    "topic",
+    "machine"
+   ],
+   "top": [
+    {
+     "id": "W3110617326",
+     "t": "Citation bias and other determinants of citation in biomedical research: findings from six citation networks",
+     "y": 2020,
+     "cc": 102
+    },
+    {
+     "id": "W3184342818",
+     "t": "Scientific papers citation analysis using textual features and SMOTE resampling techniques",
+     "y": 2021,
+     "cc": 60
+    },
+    {
+     "id": "W3168344805",
+     "t": "The association between topic growth and citation impact of research publications",
+     "y": 2022,
+     "cc": 46
+    },
+    {
+     "id": "W4281696663",
+     "t": "Measuring the influence of non-scientific features on citations",
+     "y": 2022,
+     "cc": 40
+    },
+    {
+     "id": "W4293180267",
+     "t": "An explainable artificial-intelligence-based approach to investigating factors that influence the citation of papers",
+     "y": 2022,
+     "cc": 21
+    },
+    {
+     "id": "W4304187768",
+     "t": "Research topic flows in co-authorship networks",
+     "y": 2022,
+     "cc": 18
+    }
+   ],
+   "label": "논문 인용 요인"
+  },
+  {
+   "key": "3:5",
+   "period": 3,
+   "size": 101,
+   "terms": [
+    "open",
+    "practices",
+    "transparency",
+    "researchers",
+    "publication"
+   ],
+   "top": [
+    {
+     "id": "W3010039611",
+     "t": "An Agenda for Open Science in Communication",
+     "y": 2020,
+     "cc": 225
+    },
+    {
+     "id": "W2962850237",
+     "t": "An empirical assessment of transparency and reproducibility-related research practices in the social sciences (2014–2017)",
+     "y": 2020,
+     "cc": 190
+    },
+    {
+     "id": "W3134007699",
+     "t": "Estimating the Prevalence of Transparency and Reproducibility-Related Research Practices in Psychology (2014–2017)",
+     "y": 2021,
+     "cc": 185
+    },
+    {
+     "id": "W3097500482",
+     "t": "Assessment of transparency indicators across the biomedical literature: How open is open?",
+     "y": 2021,
+     "cc": 152
+    },
+    {
+     "id": "W3086288671",
+     "t": "Putting the Self in Self-Correction: Findings From the Loss-of-Confidence Project",
+     "y": 2021,
+     "cc": 88
+    },
+    {
+     "id": "W3012546418",
+     "t": "Opening Pandora’s Box: Peeking inside Psychology’s data sharing practices, and seven recommendations for change",
+     "y": 2020,
+     "cc": 64
+    }
+   ],
+   "label": "연구 투명성 및 개방성"
+  },
+  {
+   "key": "3:6",
+   "period": 3,
+   "size": 89,
+   "terms": [
+    "review",
+    "peer",
+    "preprints",
+    "covid-",
+    "preprint"
+   ],
+   "top": [
+    {
+     "id": "W3110179196",
+     "t": "Comparing quality of reporting between preprints and peer-reviewed articles in the biomedical literature",
+     "y": 2020,
+     "cc": 161
+    },
+    {
+     "id": "W3006841776",
+     "t": "Rise of the Rxivs: How Preprint Servers are Changing the Publishing Process",
+     "y": 2020,
+     "cc": 91
+    },
+    {
+     "id": "W3097880317",
+     "t": "Credibility of preprints: an interdisciplinary survey of researchers",
+     "y": 2020,
+     "cc": 84
+    },
+    {
+     "id": "W3094482919",
+     "t": "Peer review and preprint policies are unclear at most major journals",
+     "y": 2020,
+     "cc": 66
+    },
+    {
+     "id": "W4213072946",
+     "t": "The evolution, benefits, and challenges of preprints and their interaction with journals",
+     "y": 2022,
+     "cc": 50
+    },
+    {
+     "id": "W4308067624",
+     "t": "Motivations, concerns and selection biases when posting preprints: A survey of bioRxiv authors",
+     "y": 2022,
+     "cc": 41
+    }
+   ],
+   "label": "프리프린트와 학술 출판"
+  },
+  {
+   "key": "3:7",
+   "period": 3,
+   "size": 76,
+   "terms": [
+    "bibliometric",
+    "citation",
+    "academic",
+    "impact",
+    "authors"
+   ],
+   "top": [
+    {
+     "id": "W3172167978",
+     "t": "A review on h-index and its alternative indices",
+     "y": 2021,
+     "cc": 108
+    },
+    {
+     "id": "W3005175798",
+     "t": "Publication Productivity and Academic Rank in Medicine: A Systematic Review and Meta-Analysis",
+     "y": 2020,
+     "cc": 80
+    },
+    {
+     "id": "W3003274550",
+     "t": "Assessment of the NIH-supported relative citation ratio as a measure of research productivity among 1687 academic neurological surgeons",
+     "y": 2020,
+     "cc": 50
+    },
+    {
+     "id": "W4303478035",
+     "t": "The Use of Fi-Index Tool to Assess Per-manuscript Self-citations",
+     "y": 2022,
+     "cc": 46
+    },
+    {
+     "id": "W4224227048",
+     "t": "Using the H-index as a factor in the promotion of surgical faculty",
+     "y": 2022,
+     "cc": 40
+    },
+    {
+     "id": "W4284879930",
+     "t": "Gender Inequalities in Citations of Articles Published in High-Impact General Medical Journals: a Cross-Sectional Study",
+     "y": 2022,
+     "cc": 34
+    }
+   ],
+   "label": "학술 인용 지표"
+  },
+  {
+   "key": "3:8",
+   "period": 3,
+   "size": 75,
+   "terms": [
+    "scopus",
+    "academic",
+    "funding",
+    "bibliometric",
+    "dimensions"
+   ],
+   "top": [
+    {
+     "id": "W3137875885",
+     "t": "Web of Science (WoS) and Scopus: The Titans of Bibliographic Information in Today’s Academic World",
+     "y": 2021,
+     "cc": 2403
+    },
+    {
+     "id": "W3001554335",
+     "t": "Scopus as a curated, high-quality bibliometric data source for academic research in quantitative science studies",
+     "y": 2020,
+     "cc": 1912
+    },
+    {
+     "id": "W3008231817",
+     "t": "A tale of two databases: the use of Web of Science and Scopus in academic papers",
+     "y": 2020,
+     "cc": 1445
+    },
+    {
+     "id": "W3123554164",
+     "t": "Large-scale comparison of bibliographic data sources: Scopus, Web of Science, Dimensions, Crossref, and Microsoft Academic",
+     "y": 2021,
+     "cc": 776
+    },
+    {
+     "id": "W4293242947",
+     "t": "Combining Web of Science and Scopus datasets in citation-based literature study",
+     "y": 2022,
+     "cc": 229
+    },
+    {
+     "id": "W4229045617",
+     "t": "Search where you will find most: Comparing the disciplinary coverage of 56 bibliographic databases",
+     "y": 2022,
+     "cc": 178
+    }
+   ],
+   "label": "학술 데이터베이스 비교 연구"
+  },
+  {
+   "key": "3:9",
+   "period": 3,
+   "size": 70,
+   "terms": [
+    "impact",
+    "bibliometric",
+    "journal",
+    "academic",
+    "promotion"
+   ],
+   "top": [
+    {
+     "id": "W4292079670",
+     "t": "Citation counts and journal impact factors do not capture some indicators of research quality in the behavioural and brain sciences",
+     "y": 2022,
+     "cc": 121
+    },
+    {
+     "id": "W3005128054",
+     "t": "Playing the fields: Theorizing research impact and its assessment",
+     "y": 2020,
+     "cc": 76
+    },
+    {
+     "id": "W3016533114",
+     "t": "Professional standards in bibliometric research evaluation? A meta-evaluation of European assessment practice 2005–2019",
+     "y": 2020,
+     "cc": 64
+    },
+    {
+     "id": "W3085192703",
+     "t": "Bibliometrics in Academic Recruitment: A Screening Tool Rather than a Game Changer",
+     "y": 2020,
+     "cc": 63
+    },
+    {
+     "id": "W4309223803",
+     "t": "Indicators of research quality, quantity, openness, and responsibility in institutional review, promotion, and tenure policies across seven countries",
+     "y": 2022,
+     "cc": 60
+    },
+    {
+     "id": "W4206955091",
+     "t": "What Is Wrong With the Current Evaluative Bibliometrics?",
+     "y": 2022,
+     "cc": 34
+    }
+   ],
+   "label": "연구 성과와 계량지표"
+  },
+  {
+   "key": "3:10",
+   "period": 3,
+   "size": 64,
+   "terms": [
+    "collaboration",
+    "international",
+    "impact",
+    "global",
+    "countries"
+   ],
+   "top": [
+    {
+     "id": "W3130449896",
+     "t": "Benefits, Motivations, and Challenges of International Collaborative Research: A Sociology of Science Case Study",
+     "y": 2021,
+     "cc": 235
+    },
+    {
+     "id": "W3015488948",
+     "t": "What large-scale publication and citation data tell us about international research collaboration in Europe: changing national patterns in global contexts",
+     "y": 2020,
+     "cc": 217
+    },
+    {
+     "id": "W3033436744",
+     "t": "International scientific collaborative activities and barriers to them in eight societies",
+     "y": 2020,
+     "cc": 106
+    },
+    {
+     "id": "W3187825902",
+     "t": "A big picture: bibliometric study of academic publications from post-Soviet countries",
+     "y": 2021,
+     "cc": 88
+    },
+    {
+     "id": "W4292560495",
+     "t": "Why do papers from international collaborations get more citations? A bibliometric analysis of Library and Information Science papers",
+     "y": 2022,
+     "cc": 71
+    },
+    {
+     "id": "W3196499916",
+     "t": "Global scientific collaboration: A social network analysis and data mining of the co-authorship networks",
+     "y": 2021,
+     "cc": 67
+    }
+   ],
+   "label": "글로벌 학술 협업 분석"
+  },
+  {
+   "key": "3:11",
+   "period": 3,
+   "size": 59,
+   "terms": [
+    "open",
+    "access",
+    "publishing",
+    "journals",
+    "article"
+   ],
+   "top": [
+    {
+     "id": "W4281630983",
+     "t": "Should open access lead to closed research? The trends towards paying to perform research",
+     "y": 2022,
+     "cc": 108
+    },
+    {
+     "id": "W3086317401",
+     "t": "Evaluating the impact of open access policies on research institutions",
+     "y": 2020,
+     "cc": 95
+    },
+    {
+     "id": "W3000186871",
+     "t": "Drivers of article processing charges in open access",
+     "y": 2020,
+     "cc": 86
+    },
+    {
+     "id": "W4310711299",
+     "t": "Open access publishing – noble intention, flawed reality",
+     "y": 2022,
+     "cc": 85
+    },
+    {
+     "id": "W3092602406",
+     "t": "Who’s writing open access (OA) articles? Characteristics of OA authors at Ph.D.-granting institutions in the United States",
+     "y": 2020,
+     "cc": 74
+    },
+    {
+     "id": "W3100155880",
+     "t": "Scrutinising what Open Access Journals Mean for Global Inequalities",
+     "y": 2020,
+     "cc": 54
+    }
+   ],
+   "label": "오픈 액세스와 불평등"
+  },
+  {
+   "key": "3:12",
+   "period": 3,
+   "size": 54,
+   "terms": [
+    "systematic",
+    "reviews",
+    "review",
+    "reporting",
+    "search"
+   ],
+   "top": [
+    {
+     "id": "W3143985904",
+     "t": "Research Screener: a machine learning tool to semi-automate abstract screening for systematic reviews",
+     "y": 2021,
+     "cc": 184
+    },
+    {
+     "id": "W4281788268",
+     "t": "Search strategy formulation for systematic reviews: Issues, challenges and opportunities",
+     "y": 2022,
+     "cc": 90
+    },
+    {
+     "id": "W4309676801",
+     "t": "Changing patterns in reporting and sharing of review data in systematic reviews with meta-analysis of the effects of interventions: cross sectional meta-research study",
+     "y": 2022,
+     "cc": 66
+    },
+    {
+     "id": "W3106597088",
+     "t": "Using citation tracking for systematic literature searching - study protocol for a scoping review of methodological studies and a Delphi study",
+     "y": 2021,
+     "cc": 61
+    },
+    {
+     "id": "W4284973126",
+     "t": "Adherence to the PRISMA-P 2015 reporting guideline was inadequate in systematic review protocols",
+     "y": 2022,
+     "cc": 33
+    },
+    {
+     "id": "W4205341401",
+     "t": "Methodological systematic review recommends improvements to conduct and reporting when meta-analyzing interrupted time series studies",
+     "y": 2022,
+     "cc": 24
+    }
+   ],
+   "label": "체계적 리뷰 방법론"
+  },
+  {
+   "key": "3:13",
+   "period": 3,
+   "size": 41,
+   "terms": [
+    "altmetric",
+    "altmetrics",
+    "impact",
+    "journals",
+    "attention"
+   ],
+   "top": [
+    {
+     "id": "W3040470474",
+     "t": "The Use of Social Media to Increase the Impact of Health Research: Systematic Review",
+     "y": 2020,
+     "cc": 122
+    },
+    {
+     "id": "W3007946056",
+     "t": "What Is the Predictive Ability and Academic Impact of the Altmetrics Score and Social Media Attention?",
+     "y": 2020,
+     "cc": 98
+    },
+    {
+     "id": "W3175072106",
+     "t": "A critical review on altmetrics: can we measure the social impact factor?",
+     "y": 2021,
+     "cc": 88
+    },
+    {
+     "id": "W3024965148",
+     "t": "The Pros and Cons of the Use of Altmetrics in Research Assessment",
+     "y": 2020,
+     "cc": 69
+    },
+    {
+     "id": "W3174609821",
+     "t": "What are the variables associated with Altmetric scores?",
+     "y": 2021,
+     "cc": 61
+    },
+    {
+     "id": "W3149254289",
+     "t": "Meta‐Analysis of Correlations between Altmetric Attention Score and Citations in Health Sciences",
+     "y": 2021,
+     "cc": 53
+    }
+   ],
+   "label": "대안지표와 연구 영향"
+  },
+  {
+   "key": "3:14",
+   "period": 3,
+   "size": 40,
+   "terms": [
+    "authorship",
+    "academic",
+    "credit",
+    "survey",
+    "institutional"
+   ],
+   "top": [
+    {
+     "id": "W3196835254",
+     "t": "The gendered nature of authorship",
+     "y": 2021,
+     "cc": 129
+    },
+    {
+     "id": "W3113126806",
+     "t": "Investigating the division of scientific labor using the Contributor Roles Taxonomy (CRediT)",
+     "y": 2020,
+     "cc": 95
+    },
+    {
+     "id": "W3040347592",
+     "t": "Is authorship sufficient for today’s collaborative research? A call for contributor roles",
+     "y": 2020,
+     "cc": 91
+    },
+    {
+     "id": "W4229057482",
+     "t": "And the credit goes to … - Ghost and honorary authorship among social scientists",
+     "y": 2022,
+     "cc": 76
+    },
+    {
+     "id": "W3159549078",
+     "t": "Contemporary authorship guidelines fail to recognize diverse contributions in conservation science research",
+     "y": 2021,
+     "cc": 57
+    },
+    {
+     "id": "W4319602732",
+     "t": "The gaming of citation and authorship in academic journals: a warning from medicine",
+     "y": 2022,
+     "cc": 33
+    }
+   ],
+   "label": "저자권과 기여도"
+  },
+  {
+   "key": "3:15",
+   "period": 3,
+   "size": 39,
+   "terms": [
+    "predatory",
+    "journals",
+    "publishing",
+    "scopus",
+    "journal"
+   ],
+   "top": [
+    {
+     "id": "W3017351806",
+     "t": "Predatory Journals: What They Are and How to Avoid Them",
+     "y": 2020,
+     "cc": 177
+    },
+    {
+     "id": "W3081132860",
+     "t": "Problematizing ‘predatory publishing’: A systematic review of factors shaping publishing motives, decisions, and experiences",
+     "y": 2020,
+     "cc": 123
+    },
+    {
+     "id": "W3102480278",
+     "t": "How is open access accused of being predatory? The impact of Beall's lists of predatory journals on academic publishing",
+     "y": 2020,
+     "cc": 122
+    },
+    {
+     "id": "W2981298155",
+     "t": "RETRACTED ARTICLE: Predatory publishing in Scopus: evidence on cross-country differences",
+     "y": 2021,
+     "cc": 82
+    },
+    {
+     "id": "W3013453949",
+     "t": "How Frequently Are Articles in Predatory Open Access Journals Cited",
+     "y": 2020,
+     "cc": 79
+    },
+    {
+     "id": "W3166045557",
+     "t": "Dealing with predatory journal articles captured in systematic reviews",
+     "y": 2021,
+     "cc": 73
+    }
+   ],
+   "label": "학술 사기 저널 분석"
+  },
+  {
+   "key": "4:0",
+   "period": 4,
+   "size": 483,
+   "terms": [
+    "bibliometric",
+    "impact",
+    "review",
+    "journals",
+    "academic"
+   ],
+   "top": [
+    {
+     "id": "W4400742633",
+     "t": "A Bibliometric Study of Publication- Citations in a Range of Journal Articles",
+     "y": 2024,
+     "cc": 50
+    },
+    {
+     "id": "W4366472751",
+     "t": "The Evaluation Game",
+     "y": 2023,
+     "cc": 45
+    },
+    {
+     "id": "W4401442677",
+     "t": "Quantity over quality of publications: Are we using the right metrics to judge author’s productivity and impact in biomedical research?",
+     "y": 2024,
+     "cc": 8
+    },
+    {
+     "id": "W4402499667",
+     "t": "Bibliometric Analyses: Do They Contribute to Knowledge?",
+     "y": 2024,
+     "cc": 7
+    },
+    {
+     "id": "W4408464518",
+     "t": "Mapping nine decades of research integrity studies (1935–2024): A scientometric analysis",
+     "y": 2025,
+     "cc": 6
+    },
+    {
+     "id": "W4412425857",
+     "t": "University journals: a semi-systematic literature review of trends, challenges and future research directions",
+     "y": 2025,
+     "cc": 6
+    }
+   ],
+   "label": "학술지 계량분석"
+  },
+  {
+   "key": "4:1",
+   "period": 4,
+   "size": 248,
+   "terms": [
+    "bibliometric",
+    "trends",
+    "mapping",
+    "literature",
+    "global"
+   ],
+   "top": [
+    {
+     "id": "W4323251020",
+     "t": "Mapping the Literature on Academic Publishing: A Bibliometric Analysis on WOS",
+     "y": 2023,
+     "cc": 155
+    },
+    {
+     "id": "W4406074929",
+     "t": "Bibliometric Analysis: Comprehensive Insights into Tools, Techniques, Applications, and Solutions for Research Excellence",
+     "y": 2025,
+     "cc": 130
+    },
+    {
+     "id": "W4394763570",
+     "t": "The rapid growth of bibliometric studies: a call for international guidelines",
+     "y": 2024,
+     "cc": 34
+    },
+    {
+     "id": "W4401158224",
+     "t": "Bibliometric Analysis Bibliometric Analysis of Research (1980-2023)",
+     "y": 2024,
+     "cc": 32
+    },
+    {
+     "id": "W4396747232",
+     "t": "Analyzing the evolution of machine learning integration in educational research: a bibliometric perspective",
+     "y": 2024,
+     "cc": 19
+    },
+    {
+     "id": "W4396931821",
+     "t": "A scientometric analysis of bibliotherapy: mapping the research landscape",
+     "y": 2024,
+     "cc": 17
+    }
+   ],
+   "label": "계량학술 연구 동향"
+  },
+  {
+   "key": "4:2",
+   "period": 4,
+   "size": 213,
+   "terms": [
+    "impact",
+    "citation",
+    "evidence",
+    "knowledge",
+    "academic"
+   ],
+   "top": [
+    {
+     "id": "W4376505099",
+     "t": "What Types of Novelty Are Most Disruptive?",
+     "y": 2023,
+     "cc": 49
+    },
+    {
+     "id": "W4410818492",
+     "t": "The pivot penalty in research",
+     "y": 2025,
+     "cc": 30
+    },
+    {
+     "id": "W4401241097",
+     "t": "Are disruptive papers more likely to impact technology and society?",
+     "y": 2024,
+     "cc": 20
+    },
+    {
+     "id": "W4397001202",
+     "t": "Productive scientists are associated with lower disruption in scientific publishing",
+     "y": 2024,
+     "cc": 20
+    },
+    {
+     "id": "W4388819481",
+     "t": "A network-based normalized impact measure reveals successful periods of scientific discovery across disciplines",
+     "y": 2023,
+     "cc": 19
+    },
+    {
+     "id": "W4401373509",
+     "t": "The interaction of inter-organizational diversity and team size, and the scientific impact of papers",
+     "y": 2024,
+     "cc": 13
+    }
+   ],
+   "label": "연구 파괴성 및 영향"
+  },
+  {
+   "key": "4:3",
+   "period": 4,
+   "size": 173,
+   "terms": [
+    "citation",
+    "impact",
+    "quality",
+    "academic",
+    "citations"
+   ],
+   "top": [
+    {
+     "id": "W4379364503",
+     "t": "In which fields are citations indicators of research quality?",
+     "y": 2023,
+     "cc": 53
+    },
+    {
+     "id": "W4382462089",
+     "t": "Factors associating with or predicting more cited or higher quality journal articles: An Annual Review of Information Science and Technology (ARIST) paper",
+     "y": 2023,
+     "cc": 49
+    },
+    {
+     "id": "W4380355202",
+     "t": "Do bibliometrics introduce gender, institutional or interdisciplinary biases into research evaluations?",
+     "y": 2023,
+     "cc": 29
+    },
+    {
+     "id": "W4313814034",
+     "t": "Correlating article citedness and journal impact: an empirical investigation by field on a large-scale dataset",
+     "y": 2023,
+     "cc": 21
+    },
+    {
+     "id": "W4317857308",
+     "t": "Citation metrics covary with researchers’ assessments of the quality of their works",
+     "y": 2023,
+     "cc": 20
+    },
+    {
+     "id": "W4366086766",
+     "t": "Citation culture: Citing authors behaviour vs trust in research results",
+     "y": 2023,
+     "cc": 10
+    }
+   ],
+   "label": "인용과 연구품질 평가"
+  },
+  {
+   "key": "4:4",
+   "period": 4,
+   "size": 156,
+   "terms": [
+    "open",
+    "reproducibility",
+    "review",
+    "practices",
+    "sciences"
+   ],
+   "top": [
+    {
+     "id": "W4376875053",
+     "t": "Teaching open and reproducible scholarship: a critical review of the evidence base for current pedagogical methods and their outcomes",
+     "y": 2023,
+     "cc": 52
+    },
+    {
+     "id": "W4387141562",
+     "t": "Open access journal publication in health and medical research and open science: benefits, challenges and limitations",
+     "y": 2023,
+     "cc": 44
+    },
+    {
+     "id": "W4403920670",
+     "t": "An analysis of the effects of sharing research data, code, and preprints on citations",
+     "y": 2024,
+     "cc": 24
+    },
+    {
+     "id": "W4409280816",
+     "t": "Open science interventions to improve reproducibility and replicability of research: a scoping review",
+     "y": 2025,
+     "cc": 20
+    },
+    {
+     "id": "W4392359760",
+     "t": "Open Science and the impact of Open Access, Open Data, and FAIR publishing principles on data-driven academic research: Towards ever more transparent, accessible, and reproducible academic output?",
+     "y": 2024,
+     "cc": 18
+    },
+    {
+     "id": "W4385680790",
+     "t": "Care to share? Experimental evidence on code sharing behavior in the social sciences",
+     "y": 2023,
+     "cc": 15
+    }
+   ],
+   "label": "오픈 과학 및 재현성"
+  },
+  {
+   "key": "4:5",
+   "period": 4,
+   "size": 154,
+   "terms": [
+    "collaboration",
+    "international",
+    "authorship",
+    "impact",
+    "global"
+   ],
+   "top": [
+    {
+     "id": "W4379800536",
+     "t": "Global trends in international research collaboration, 1980-2021 <sup>①</sup>",
+     "y": 2023,
+     "cc": 52
+    },
+    {
+     "id": "W4392472283",
+     "t": "Which international co‐authorships produce higher quality journal articles?",
+     "y": 2024,
+     "cc": 34
+    },
+    {
+     "id": "W4381461412",
+     "t": "The influence of research collaboration on citation impact: the countries in the European Innovation Scoreboard",
+     "y": 2023,
+     "cc": 31
+    },
+    {
+     "id": "W4316928147",
+     "t": "Quantifying the impact of strong ties in international scientific research collaboration",
+     "y": 2023,
+     "cc": 27
+    },
+    {
+     "id": "W4376608604",
+     "t": "Exploring high scientific productivity in international co-authorship of a small developing country based on collaboration patterns",
+     "y": 2023,
+     "cc": 22
+    },
+    {
+     "id": "W4387331989",
+     "t": "Understanding co‐corresponding authorship: A bibliometric analysis and detailed overview",
+     "y": 2023,
+     "cc": 16
+    }
+   ],
+   "label": "국제 협업 인용 영향"
+  },
+  {
+   "key": "4:6",
+   "period": 4,
+   "size": 143,
+   "terms": [
+    "review",
+    "peer",
+    "reviewers",
+    "publishing",
+    "journals"
+   ],
+   "top": [
+    {
+     "id": "W4399757216",
+     "t": "The Peer Review Process: Past, Present, and Future",
+     "y": 2024,
+     "cc": 95
+    },
+    {
+     "id": "W4387803307",
+     "t": "Determinants of peer review engagement and quality in scientific journals: insights for academic research and the sustainability of the peer-review system",
+     "y": 2023,
+     "cc": 12
+    },
+    {
+     "id": "W4391647426",
+     "t": "An overview of the peer review process in biomedical sciences",
+     "y": 2024,
+     "cc": 9
+    },
+    {
+     "id": "W4401906567",
+     "t": "Paying reviewers and regulating the number of papers may help fix the peer-review process",
+     "y": 2024,
+     "cc": 6
+    },
+    {
+     "id": "W4396577818",
+     "t": "There is no easy fix to peer review but paying referees and regulating the number of submissions might help",
+     "y": 2024,
+     "cc": 5
+    },
+    {
+     "id": "W4411609150",
+     "t": "Paying reviewers and regulating the number of papers may help fix the peer-review process",
+     "y": 2025,
+     "cc": 5
+    }
+   ],
+   "label": "동료 심사 제도 혁신"
+  },
+  {
+   "key": "4:7",
+   "period": 4,
+   "size": 131,
+   "terms": [
+    "open",
+    "access",
+    "publishing",
+    "journals",
+    "journal"
+   ],
+   "top": [
+    {
+     "id": "W4390674594",
+     "t": "Open access research outputs receive more diverse citations",
+     "y": 2024,
+     "cc": 89
+    },
+    {
+     "id": "W4319074062",
+     "t": "The APC-barrier and its effect on stratification in open access publishing",
+     "y": 2023,
+     "cc": 59
+    },
+    {
+     "id": "W4360611303",
+     "t": "Which factors are associated with Open Access publishing? A Springer Nature case study",
+     "y": 2023,
+     "cc": 14
+    },
+    {
+     "id": "W4387975047",
+     "t": "Open access movement in the scholarly world: Pathways for libraries in developing countries",
+     "y": 2023,
+     "cc": 13
+    },
+    {
+     "id": "W4413363572",
+     "t": "Hurdles to open access publishing faced by authors: a scoping literature review from 2004 to 2023",
+     "y": 2025,
+     "cc": 11
+    },
+    {
+     "id": "W4380263869",
+     "t": "Open access initiatives in European countries: analysis of trends and policies",
+     "y": 2023,
+     "cc": 10
+    }
+   ],
+   "label": "오픈 액세스 출판 동향"
+  },
+  {
+   "key": "4:8",
+   "period": 4,
+   "size": 116,
+   "terms": [
+    "scopus",
+    "journals",
+    "open",
+    "bibliometric",
+    "journal"
+   ],
+   "top": [
+    {
+     "id": "W4409343438",
+     "t": "Reference coverage analysis of OpenAlex compared to Web of Science and Scopus",
+     "y": 2025,
+     "cc": 103
+    },
+    {
+     "id": "W4376602130",
+     "t": "New trends in bibliometric APIs: A comparative analysis",
+     "y": 2023,
+     "cc": 65
+    },
+    {
+     "id": "W4328127881",
+     "t": "Academic information retrieval using citation clusters: in-depth evaluation based on systematic reviews",
+     "y": 2023,
+     "cc": 49
+    },
+    {
+     "id": "W4386027683",
+     "t": "Scholarly article retrieval from Web of Science, Scopus and Dimensions: A comparative analysis of retrieval quality",
+     "y": 2023,
+     "cc": 33
+    },
+    {
+     "id": "W4313534955",
+     "t": "Mapping the use of Google Scholar in evaluative bibliometric or scientometric studies: A bibliometric review",
+     "y": 2023,
+     "cc": 24
+    },
+    {
+     "id": "W4377247651",
+     "t": "Document Types Indexed in WoS and Scopus: Similarities, Differences, and Their Significance in the Analysis of Publication Activity",
+     "y": 2023,
+     "cc": 18
+    }
+   ],
+   "label": "학술 데이터베이스 비교"
+  },
+  {
+   "key": "4:9",
+   "period": 4,
+   "size": 93,
+   "terms": [
+    "bibliometric",
+    "academic",
+    "citation",
+    "impact",
+    "h-index"
+   ],
+   "top": [
+    {
+     "id": "W4382467991",
+     "t": "Comprehensive Evaluation of Publication and Citation Metrics for Quantifying Scholarly Influence",
+     "y": 2023,
+     "cc": 31
+    },
+    {
+     "id": "W4386609125",
+     "t": "Evaluating the Effectiveness of Author-Count Based Metrics in Measuring Scientific Contributions",
+     "y": 2023,
+     "cc": 28
+    },
+    {
+     "id": "W4385732558",
+     "t": "Exploring the Significance of Publication-Age-Based Parameters for Evaluating Researcher Impact",
+     "y": 2023,
+     "cc": 21
+    },
+    {
+     "id": "W4386424175",
+     "t": "Authorship and citation patterns of highly cited biomedical researchers: a cross-sectional study",
+     "y": 2023,
+     "cc": 11
+    },
+    {
+     "id": "W4390793190",
+     "t": "Is the h-Index Enough? A Comprehensive Bibliometric Analysis of 871 Academic Plastic Surgeons and Their Departments/Divisions",
+     "y": 2024,
+     "cc": 9
+    },
+    {
+     "id": "W4394579646",
+     "t": "Detecting the Impact of Academics Self-Citations: Fi-Score",
+     "y": 2024,
+     "cc": 5
+    }
+   ],
+   "label": "학술 영향력 계량분석"
+  },
+  {
+   "key": "4:10",
+   "period": 4,
+   "size": 93,
+   "terms": [
+    "gender",
+    "authorship",
+    "women",
+    "journals",
+    "academic"
+   ],
+   "top": [
+    {
+     "id": "W4316506829",
+     "t": "Gender inequality and self-publication are common among academic editors",
+     "y": 2023,
+     "cc": 84
+    },
+    {
+     "id": "W4389546261",
+     "t": "A bibliometric analysis of the gender gap in the authorship of leading medical journals",
+     "y": 2023,
+     "cc": 32
+    },
+    {
+     "id": "W4388858741",
+     "t": "Gender imbalances among top-cited scientists across scientific disciplines over time through the analysis of nearly 5.8 million authors",
+     "y": 2023,
+     "cc": 25
+    },
+    {
+     "id": "W4391722944",
+     "t": "The gender citation gap: Approaches, explanations, and implications",
+     "y": 2024,
+     "cc": 22
+    },
+    {
+     "id": "W4318262962",
+     "t": "Gender differences and cooperation in medical authorships - an analysis of the recent ten years in five key medical disciplines",
+     "y": 2023,
+     "cc": 16
+    },
+    {
+     "id": "W4390263053",
+     "t": "Structure, status, and span: gender differences in co-authorship networks across 16 region-subject pairs (2009–2013)",
+     "y": 2023,
+     "cc": 15
+    }
+   ],
+   "label": "학술 저자 성별 격차"
+  },
+  {
+   "key": "4:11",
+   "period": 4,
+   "size": 82,
+   "terms": [
+    "predatory",
+    "journals",
+    "publishing",
+    "what",
+    "their"
+   ],
+   "top": [
+    {
+     "id": "W4396976282",
+     "t": "Lists of predatory journals and publishers: a review for future&amp;nbsp;refinement",
+     "y": 2024,
+     "cc": 39
+    },
+    {
+     "id": "W4322726691",
+     "t": "A measure to quantify predatory publishing is urgently needed",
+     "y": 2023,
+     "cc": 17
+    },
+    {
+     "id": "W4368360813",
+     "t": "Research on Predatory Publishing in Health Care: A Scoping Review",
+     "y": 2023,
+     "cc": 12
+    },
+    {
+     "id": "W4387507898",
+     "t": "Predatory publishing practices: what researchers should know before submitting their manuscript",
+     "y": 2023,
+     "cc": 10
+    },
+    {
+     "id": "W4407934947",
+     "t": "An overview of studies assessing predatory journals within the biomedical sciences",
+     "y": 2025,
+     "cc": 6
+    },
+    {
+     "id": "W4406111385",
+     "t": "Predatory Journals: What Can We Do to Protect Their Prey?",
+     "y": 2025,
+     "cc": 5
+    }
+   ],
+   "label": "학술 사기 저널 연구"
+  },
+  {
+   "key": "4:12",
+   "period": 4,
+   "size": 73,
+   "terms": [
+    "systematic",
+    "reviews",
+    "review",
+    "scoping",
+    "search"
+   ],
+   "top": [
+    {
+     "id": "W4365134837",
+     "t": "Citation tracking for systematic literature searching: A scoping review",
+     "y": 2023,
+     "cc": 99
+    },
+    {
+     "id": "W4389285887",
+     "t": "Systematic review search strategies are poorly reported and not reproducible: a cross-sectional metaresearch study",
+     "y": 2023,
+     "cc": 42
+    },
+    {
+     "id": "W4401551114",
+     "t": "Scoping review search practices in the social sciences: A scoping review",
+     "y": 2024,
+     "cc": 20
+    },
+    {
+     "id": "W4386530488",
+     "t": "Search strategies (filters) to identify systematic reviews in MEDLINE and Embase",
+     "y": 2023,
+     "cc": 11
+    },
+    {
+     "id": "W4396578082",
+     "t": "Benchmarking Librarian Support of Systematic Reviews in the Sciences, Humanities, and Social Sciences",
+     "y": 2024,
+     "cc": 9
+    },
+    {
+     "id": "W4407949291",
+     "t": "Exploring the evolution of evidence synthesis: a bibliometric analysis of umbrella reviews in medicine",
+     "y": 2025,
+     "cc": 9
+    }
+   ],
+   "label": "체계적 문헌 검색"
+  },
+  {
+   "key": "4:13",
+   "period": 4,
+   "size": 59,
+   "terms": [
+    "publishing",
+    "authors",
+    "impact",
+    "across",
+    "questionable"
+   ],
+   "top": [
+    {
+     "id": "W4402683687",
+     "t": "Updated science-wide author databases of standardized citation indicators including retraction data",
+     "y": 2024,
+     "cc": 27
+    },
+    {
+     "id": "W4402878363",
+     "t": "Retracted articles in scientific literature: A bibliometric analysis from 2003 to 2022 using the Web of Science",
+     "y": 2024,
+     "cc": 26
+    },
+    {
+     "id": "W4405523746",
+     "t": "Using bibliometrics to detect questionable authorship and affiliation practices and their impact on global research metrics: A case study of 14 universities",
+     "y": 2024,
+     "cc": 18
+    },
+    {
+     "id": "W4400745822",
+     "t": "Integrity at stake: confronting “publish or perish” in the developing world and emerging economies",
+     "y": 2024,
+     "cc": 17
+    },
+    {
+     "id": "W4416199265",
+     "t": "Gaming the metrics: bibliometric anomalies in global university rankings and the research integrity risk index (RI2)",
+     "y": 2025,
+     "cc": 16
+    },
+    {
+     "id": "W4388969457",
+     "t": "Evolving patterns of extreme publishing behavior across science",
+     "y": 2023,
+     "cc": 14
+    }
+   ],
+   "label": "학술 출판 부정행위"
+  },
+  {
+   "key": "4:14",
+   "period": 4,
+   "size": 59,
+   "terms": [
+    "citations",
+    "funding",
+    "impact",
+    "altmetric",
+    "altmetrics"
+   ],
+   "top": [
+    {
+     "id": "W4392167917",
+     "t": "General laws of funding for scientific citations: how citations change in funded and unfunded research between basic and applied sciences",
+     "y": 2024,
+     "cc": 28
+    },
+    {
+     "id": "W4324148415",
+     "t": "Do altmetric scores reflect article quality? Evidence from the <scp>UK</scp> Research Excellence Framework 2021",
+     "y": 2023,
+     "cc": 22
+    },
+    {
+     "id": "W4362510620",
+     "t": "The funding effect on citation and social attention: the UN Sustainable Development Goals (SDGs) as a case study",
+     "y": 2023,
+     "cc": 19
+    },
+    {
+     "id": "W4393026070",
+     "t": "Controlled experiment finds no detectable citation bump from Twitter promotion",
+     "y": 2024,
+     "cc": 17
+    },
+    {
+     "id": "W4318485091",
+     "t": "Evaluating Research Impact Based on Semantic Scholar Highly Influential Citations, Total Citations, and Altmetric Attention Scores: The Quest for Refined Measures Remains Illusive",
+     "y": 2023,
+     "cc": 17
+    },
+    {
+     "id": "W4385248847",
+     "t": "Evaluative altmetrics: is there evidence for its application to research evaluation?",
+     "y": 2023,
+     "cc": 16
+    }
+   ],
+   "label": "연구 자금·인용·알트메트릭"
+  },
+  {
+   "key": "4:15",
+   "period": 4,
+   "size": 56,
+   "terms": [
+    "interdisciplinary",
+    "interdisciplinarity",
+    "impact",
+    "citation",
+    "knowledge"
+   ],
+   "top": [
+    {
+     "id": "W4396802934",
+     "t": "Identifying interdisciplinary emergence in the science of science: combination of network analysis and BERTopic",
+     "y": 2024,
+     "cc": 52
+    },
+    {
+     "id": "W4378233226",
+     "t": "Interdisciplinary research: Motivations and challenges for researcher careers",
+     "y": 2023,
+     "cc": 25
+    },
+    {
+     "id": "W4375866840",
+     "t": "New concept of the affinity between research fields using academic journal data in Scopus",
+     "y": 2023,
+     "cc": 17
+    },
+    {
+     "id": "W4389674511",
+     "t": "The relationship between interdisciplinarity and citation impact—a novel perspective on citation accumulation",
+     "y": 2023,
+     "cc": 15
+    },
+    {
+     "id": "W4409580770",
+     "t": "Evaluating interdisciplinary research: Disparate outcomes for topic and knowledge base",
+     "y": 2025,
+     "cc": 11
+    },
+    {
+     "id": "W4388732460",
+     "t": "Interdisciplinarity of information science: an evolutionary perspective of theory application",
+     "y": 2023,
+     "cc": 10
+    }
+   ],
+   "label": "학제간 연구 영향 분석"
+  },
+  {
+   "key": "4:16",
+   "period": 4,
+   "size": 50,
+   "terms": [
+    "covid-",
+    "preprints",
+    "preprint",
+    "impact",
+    "pandemic"
+   ],
+   "top": [
+    {
+     "id": "W4392753125",
+     "t": "To preprint or not to preprint: A global researcher survey",
+     "y": 2024,
+     "cc": 36
+    },
+    {
+     "id": "W4317726590",
+     "t": "Framing COVID-19 Preprint Research as Uncertain: A Mixed-Method Study of Public Reactions",
+     "y": 2023,
+     "cc": 20
+    },
+    {
+     "id": "W4410760941",
+     "t": "How COVID-19 affected academic publishing: a 3-year study of 17 million research papers",
+     "y": 2025,
+     "cc": 16
+    },
+    {
+     "id": "W4386048322",
+     "t": "The experiences of COVID-19 preprint authors: a survey of researchers about publishing and receiving feedback on their work during the pandemic",
+     "y": 2023,
+     "cc": 15
+    },
+    {
+     "id": "W4319602372",
+     "t": "Changes in health communication in the age of COVID-19: A study on the dissemination of preprints to the public",
+     "y": 2023,
+     "cc": 11
+    },
+    {
+     "id": "W4376505603",
+     "t": "Citation advantage of COVID-19-related publications",
+     "y": 2023,
+     "cc": 11
+    }
+   ],
+   "label": "코로나19 프리프린트 영향"
+  }
+ ],
+ "links": [
+  {
+   "s": "1:5",
+   "t": "2:1",
+   "v": 210
+  },
+  {
+   "s": "1:2",
+   "t": "2:1",
+   "v": 136
+  },
+  {
+   "s": "1:1",
+   "t": "2:1",
+   "v": 102
+  },
+  {
+   "s": "0:4",
+   "t": "1:5",
+   "v": 280
+  },
+  {
+   "s": "0:8",
+   "t": "1:5",
+   "v": 173
+  },
+  {
+   "s": "0:1",
+   "t": "1:5",
+   "v": 71
+  },
+  {
+   "s": "2:6",
+   "t": "3:3",
+   "v": 296
+  },
+  {
+   "s": "2:1",
+   "t": "3:3",
+   "v": 29
+  },
+  {
+   "s": "2:3",
+   "t": "3:3",
+   "v": 28
+  },
+  {
+   "s": "0:0",
+   "t": "1:0",
+   "v": 160
+  },
+  {
+   "s": "0:13",
+   "t": "1:0",
+   "v": 98
+  },
+  {
+   "s": "0:3",
+   "t": "1:0",
+   "v": 87
+  },
+  {
+   "s": "1:0",
+   "t": "2:0",
+   "v": 86
+  },
+  {
+   "s": "1:2",
+   "t": "2:0",
+   "v": 27
+  },
+  {
+   "s": "1:4",
+   "t": "2:0",
+   "v": 23
+  },
+  {
+   "s": "2:1",
+   "t": "3:1",
+   "v": 218
+  },
+  {
+   "s": "2:11",
+   "t": "3:1",
+   "v": 128
+  },
+  {
+   "s": "2:6",
+   "t": "3:1",
+   "v": 65
+  },
+  {
+   "s": "0:2",
+   "t": "1:1",
+   "v": 566
+  },
+  {
+   "s": "0:8",
+   "t": "1:1",
+   "v": 96
+  },
+  {
+   "s": "0:0",
+   "t": "1:1",
+   "v": 64
+  },
+  {
+   "s": "1:14",
+   "t": "2:8",
+   "v": 102
+  },
+  {
+   "s": "1:3",
+   "t": "2:8",
+   "v": 37
+  },
+  {
+   "s": "1:2",
+   "t": "2:8",
+   "v": 20
+  },
+  {
+   "s": "2:1",
+   "t": "3:0",
+   "v": 92
+  },
+  {
+   "s": "2:3",
+   "t": "3:0",
+   "v": 48
+  },
+  {
+   "s": "2:9",
+   "t": "3:0",
+   "v": 39
+  },
+  {
+   "s": "1:10",
+   "t": "2:11",
+   "v": 35
+  },
+  {
+   "s": "1:0",
+   "t": "2:11",
+   "v": 31
+  },
+  {
+   "s": "1:5",
+   "t": "2:11",
+   "v": 23
+  },
+  {
+   "s": "3:1",
+   "t": "4:2",
+   "v": 399
+  },
+  {
+   "s": "3:0",
+   "t": "4:2",
+   "v": 134
+  },
+  {
+   "s": "3:3",
+   "t": "4:2",
+   "v": 64
+  },
+  {
+   "s": "3:1",
+   "t": "4:15",
+   "v": 95
+  },
+  {
+   "s": "3:4",
+   "t": "4:15",
+   "v": 18
+  },
+  {
+   "s": "3:0",
+   "t": "4:15",
+   "v": 12
+  },
+  {
+   "s": "3:1",
+   "t": "4:0",
+   "v": 53
+  },
+  {
+   "s": "3:0",
+   "t": "4:0",
+   "v": 42
+  },
+  {
+   "s": "3:8",
+   "t": "4:0",
+   "v": 38
+  },
+  {
+   "s": "3:8",
+   "t": "4:8",
+   "v": 196
+  },
+  {
+   "s": "3:2",
+   "t": "4:8",
+   "v": 28
+  },
+  {
+   "s": "3:0",
+   "t": "4:8",
+   "v": 19
+  },
+  {
+   "s": "3:10",
+   "t": "4:5",
+   "v": 85
+  },
+  {
+   "s": "3:1",
+   "t": "4:5",
+   "v": 61
+  },
+  {
+   "s": "3:0",
+   "t": "4:5",
+   "v": 54
+  },
+  {
+   "s": "3:8",
+   "t": "4:14",
+   "v": 58
+  },
+  {
+   "s": "3:13",
+   "t": "4:14",
+   "v": 51
+  },
+  {
+   "s": "3:1",
+   "t": "4:14",
+   "v": 31
+  },
+  {
+   "s": "1:4",
+   "t": "2:2",
+   "v": 190
+  },
+  {
+   "s": "1:0",
+   "t": "2:2",
+   "v": 54
+  },
+  {
+   "s": "1:2",
+   "t": "2:2",
+   "v": 53
+  },
+  {
+   "s": "2:1",
+   "t": "3:4",
+   "v": 110
+  },
+  {
+   "s": "2:2",
+   "t": "3:4",
+   "v": 63
+  },
+  {
+   "s": "2:7",
+   "t": "3:4",
+   "v": 53
+  },
+  {
+   "s": "1:8",
+   "t": "2:4",
+   "v": 296
+  },
+  {
+   "s": "1:0",
+   "t": "2:4",
+   "v": 41
+  },
+  {
+   "s": "1:9",
+   "t": "2:4",
+   "v": 10
+  },
+  {
+   "s": "2:8",
+   "t": "3:8",
+   "v": 137
+  },
+  {
+   "s": "2:13",
+   "t": "3:8",
+   "v": 76
+  },
+  {
+   "s": "2:3",
+   "t": "3:8",
+   "v": 53
+  },
+  {
+   "s": "2:2",
+   "t": "3:2",
+   "v": 98
+  },
+  {
+   "s": "2:14",
+   "t": "3:2",
+   "v": 34
+  },
+  {
+   "s": "2:9",
+   "t": "3:2",
+   "v": 21
+  },
+  {
+   "s": "0:0",
+   "t": "1:8",
+   "v": 73
+  },
+  {
+   "s": "0:7",
+   "t": "1:8",
+   "v": 59
+  },
+  {
+   "s": "0:1",
+   "t": "1:8",
+   "v": 14
+  },
+  {
+   "s": "2:5",
+   "t": "3:12",
+   "v": 24
+  },
+  {
+   "s": "2:8",
+   "t": "3:12",
+   "v": 17
+  },
+  {
+   "s": "2:1",
+   "t": "3:12",
+   "v": 6
+  },
+  {
+   "s": "0:9",
+   "t": "1:14",
+   "v": 226
+  },
+  {
+   "s": "0:4",
+   "t": "1:14",
+   "v": 52
+  },
+  {
+   "s": "0:1",
+   "t": "1:14",
+   "v": 28
+  },
+  {
+   "s": "0:12",
+   "t": "1:3",
+   "v": 130
+  },
+  {
+   "s": "0:7",
+   "t": "1:3",
+   "v": 50
+  },
+  {
+   "s": "0:9",
+   "t": "1:3",
+   "v": 19
+  },
+  {
+   "s": "1:3",
+   "t": "2:5",
+   "v": 97
+  },
+  {
+   "s": "1:8",
+   "t": "2:5",
+   "v": 29
+  },
+  {
+   "s": "1:0",
+   "t": "2:5",
+   "v": 22
+  },
+  {
+   "s": "0:10",
+   "t": "1:10",
+   "v": 120
+  },
+  {
+   "s": "0:12",
+   "t": "1:10",
+   "v": 51
+  },
+  {
+   "s": "0:8",
+   "t": "1:10",
+   "v": 38
+  },
+  {
+   "s": "1:9",
+   "t": "2:12",
+   "v": 175
+  },
+  {
+   "s": "1:0",
+   "t": "2:12",
+   "v": 36
+  },
+  {
+   "s": "1:8",
+   "t": "2:12",
+   "v": 19
+  },
+  {
+   "s": "1:2",
+   "t": "2:3",
+   "v": 196
+  },
+  {
+   "s": "1:0",
+   "t": "2:3",
+   "v": 107
+  },
+  {
+   "s": "1:5",
+   "t": "2:3",
+   "v": 81
+  },
+  {
+   "s": "0:3",
+   "t": "1:4",
+   "v": 379
+  },
+  {
+   "s": "0:8",
+   "t": "1:4",
+   "v": 65
+  },
+  {
+   "s": "0:2",
+   "t": "1:4",
+   "v": 54
+  },
+  {
+   "s": "0:5",
+   "t": "1:6",
+   "v": 110
+  },
+  {
+   "s": "0:1",
+   "t": "1:6",
+   "v": 93
+  },
+  {
+   "s": "0:9",
+   "t": "1:6",
+   "v": 84
+  },
+  {
+   "s": "1:6",
+   "t": "2:7",
+   "v": 510
+  },
+  {
+   "s": "1:2",
+   "t": "2:7",
+   "v": 76
+  },
+  {
+   "s": "1:0",
+   "t": "2:7",
+   "v": 53
+  },
+  {
+   "s": "0:5",
+   "t": "1:9",
+   "v": 196
+  },
+  {
+   "s": "0:0",
+   "t": "1:9",
+   "v": 47
+  },
+  {
+   "s": "0:1",
+   "t": "1:9",
+   "v": 20
+  },
+  {
+   "s": "1:10",
+   "t": "2:6",
+   "v": 200
+  },
+  {
+   "s": "1:1",
+   "t": "2:6",
+   "v": 38
+  },
+  {
+   "s": "1:0",
+   "t": "2:6",
+   "v": 14
+  },
+  {
+   "s": "1:9",
+   "t": "2:10",
+   "v": 156
+  },
+  {
+   "s": "1:0",
+   "t": "2:10",
+   "v": 76
+  },
+  {
+   "s": "1:11",
+   "t": "2:10",
+   "v": 9
+  },
+  {
+   "s": "1:15",
+   "t": "2:13",
+   "v": 39
+  },
+  {
+   "s": "1:0",
+   "t": "2:13",
+   "v": 29
+  },
+  {
+   "s": "1:7",
+   "t": "2:13",
+   "v": 25
+  },
+  {
+   "s": "0:15",
+   "t": "1:15",
+   "v": 83
+  },
+  {
+   "s": "0:4",
+   "t": "1:15",
+   "v": 32
+  },
+  {
+   "s": "0:2",
+   "t": "1:15",
+   "v": 15
+  },
+  {
+   "s": "0:1",
+   "t": "1:7",
+   "v": 171
+  },
+  {
+   "s": "0:8",
+   "t": "1:7",
+   "v": 51
+  },
+  {
+   "s": "0:2",
+   "t": "1:7",
+   "v": 46
+  },
+  {
+   "s": "0:1",
+   "t": "1:13",
+   "v": 115
+  },
+  {
+   "s": "0:8",
+   "t": "1:13",
+   "v": 19
+  },
+  {
+   "s": "0:4",
+   "t": "1:13",
+   "v": 16
+  },
+  {
+   "s": "0:11",
+   "t": "1:11",
+   "v": 16
+  },
+  {
+   "s": "0:6",
+   "t": "1:11",
+   "v": 14
+  },
+  {
+   "s": "0:0",
+   "t": "1:11",
+   "v": 13
+  },
+  {
+   "s": "3:2",
+   "t": "4:1",
+   "v": 218
+  },
+  {
+   "s": "3:8",
+   "t": "4:1",
+   "v": 111
+  },
+  {
+   "s": "3:7",
+   "t": "4:1",
+   "v": 36
+  },
+  {
+   "s": "2:5",
+   "t": "3:6",
+   "v": 149
+  },
+  {
+   "s": "2:10",
+   "t": "3:6",
+   "v": 56
+  },
+  {
+   "s": "2:4",
+   "t": "3:6",
+   "v": 30
+  },
+  {
+   "s": "2:4",
+   "t": "3:5",
+   "v": 250
+  },
+  {
+   "s": "2:12",
+   "t": "3:5",
+   "v": 29
+  },
+  {
+   "s": "2:5",
+   "t": "3:5",
+   "v": 22
+  },
+  {
+   "s": "0:11",
+   "t": "1:2",
+   "v": 290
+  },
+  {
+   "s": "0:1",
+   "t": "1:2",
+   "v": 187
+  },
+  {
+   "s": "0:8",
+   "t": "1:2",
+   "v": 142
+  },
+  {
+   "s": "3:6",
+   "t": "4:6",
+   "v": 171
+  },
+  {
+   "s": "3:3",
+   "t": "4:6",
+   "v": 34
+  },
+  {
+   "s": "3:0",
+   "t": "4:6",
+   "v": 24
+  },
+  {
+   "s": "0:4",
+   "t": "1:12",
+   "v": 277
+  },
+  {
+   "s": "0:8",
+   "t": "1:12",
+   "v": 36
+  },
+  {
+   "s": "0:9",
+   "t": "1:12",
+   "v": 22
+  },
+  {
+   "s": "1:1",
+   "t": "2:9",
+   "v": 121
+  },
+  {
+   "s": "1:2",
+   "t": "2:9",
+   "v": 33
+  },
+  {
+   "s": "1:0",
+   "t": "2:9",
+   "v": 30
+  },
+  {
+   "s": "2:3",
+   "t": "3:9",
+   "v": 162
+  },
+  {
+   "s": "2:1",
+   "t": "3:9",
+   "v": 24
+  },
+  {
+   "s": "2:0",
+   "t": "3:9",
+   "v": 23
+  },
+  {
+   "s": "2:9",
+   "t": "3:10",
+   "v": 113
+  },
+  {
+   "s": "2:1",
+   "t": "3:10",
+   "v": 41
+  },
+  {
+   "s": "2:3",
+   "t": "3:10",
+   "v": 37
+  },
+  {
+   "s": "2:12",
+   "t": "3:11",
+   "v": 169
+  },
+  {
+   "s": "2:3",
+   "t": "3:11",
+   "v": 19
+  },
+  {
+   "s": "2:10",
+   "t": "3:11",
+   "v": 17
+  },
+  {
+   "s": "2:10",
+   "t": "3:15",
+   "v": 235
+  },
+  {
+   "s": "2:3",
+   "t": "3:15",
+   "v": 9
+  },
+  {
+   "s": "2:12",
+   "t": "3:15",
+   "v": 9
+  },
+  {
+   "s": "2:7",
+   "t": "3:13",
+   "v": 185
+  },
+  {
+   "s": "2:3",
+   "t": "3:13",
+   "v": 21
+  },
+  {
+   "s": "2:12",
+   "t": "3:13",
+   "v": 9
+  },
+  {
+   "s": "3:5",
+   "t": "4:4",
+   "v": 215
+  },
+  {
+   "s": "3:0",
+   "t": "4:4",
+   "v": 49
+  },
+  {
+   "s": "3:6",
+   "t": "4:4",
+   "v": 26
+  },
+  {
+   "s": "2:1",
+   "t": "3:7",
+   "v": 60
+  },
+  {
+   "s": "2:3",
+   "t": "3:7",
+   "v": 24
+  },
+  {
+   "s": "2:14",
+   "t": "3:7",
+   "v": 13
+  },
+  {
+   "s": "1:7",
+   "t": "2:14",
+   "v": 73
+  },
+  {
+   "s": "1:12",
+   "t": "2:14",
+   "v": 9
+  },
+  {
+   "s": "1:0",
+   "t": "2:14",
+   "v": 8
+  },
+  {
+   "s": "2:13",
+   "t": "3:14",
+   "v": 75
+  },
+  {
+   "s": "2:3",
+   "t": "3:14",
+   "v": 21
+  },
+  {
+   "s": "2:11",
+   "t": "3:14",
+   "v": 14
+  },
+  {
+   "s": "3:12",
+   "t": "4:12",
+   "v": 46
+  },
+  {
+   "s": "3:5",
+   "t": "4:12",
+   "v": 6
+  },
+  {
+   "s": "3:2",
+   "t": "4:12",
+   "v": 5
+  },
+  {
+   "s": "3:11",
+   "t": "4:7",
+   "v": 244
+  },
+  {
+   "s": "3:0",
+   "t": "4:7",
+   "v": 50
+  },
+  {
+   "s": "3:8",
+   "t": "4:7",
+   "v": 33
+  },
+  {
+   "s": "3:8",
+   "t": "4:13",
+   "v": 17
+  },
+  {
+   "s": "3:0",
+   "t": "4:13",
+   "v": 16
+  },
+  {
+   "s": "3:14",
+   "t": "4:13",
+   "v": 10
+  },
+  {
+   "s": "3:3",
+   "t": "4:10",
+   "v": 218
+  },
+  {
+   "s": "3:1",
+   "t": "4:10",
+   "v": 47
+  },
+  {
+   "s": "3:8",
+   "t": "4:10",
+   "v": 14
+  },
+  {
+   "s": "3:7",
+   "t": "4:9",
+   "v": 112
+  },
+  {
+   "s": "3:8",
+   "t": "4:9",
+   "v": 29
+  },
+  {
+   "s": "3:4",
+   "t": "4:9",
+   "v": 12
+  },
+  {
+   "s": "3:6",
+   "t": "4:16",
+   "v": 140
+  },
+  {
+   "s": "3:3",
+   "t": "4:16",
+   "v": 21
+  },
+  {
+   "s": "3:10",
+   "t": "4:16",
+   "v": 19
+  },
+  {
+   "s": "3:4",
+   "t": "4:3",
+   "v": 84
+  },
+  {
+   "s": "3:1",
+   "t": "4:3",
+   "v": 66
+  },
+  {
+   "s": "3:9",
+   "t": "4:3",
+   "v": 54
+  },
+  {
+   "s": "3:15",
+   "t": "4:11",
+   "v": 145
+  },
+  {
+   "s": "3:11",
+   "t": "4:11",
+   "v": 16
+  },
+  {
+   "s": "3:0",
+   "t": "4:11",
+   "v": 9
+  }
+ ]
+}
