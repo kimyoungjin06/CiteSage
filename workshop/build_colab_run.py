@@ -39,7 +39,7 @@ assert torch.cuda.is_available(), "런타임 유형을 T4 GPU로 변경하세요
 print(torch.cuda.get_device_name(0))""")
 
 code("""# 1) 레포 가져오기 — GitHub URL을 채우거나, 없으면 zip 업로드로 폴백
-REPO_URL = ""   # 예: "https://github.com/<user>/citesage.git"  ← 퍼블리시 후 채우세요
+REPO_URL = "https://github.com/kimyoungjin06/CiteSage.git"
 
 import os
 if REPO_URL:
