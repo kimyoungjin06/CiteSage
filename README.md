@@ -1,31 +1,69 @@
 # CiteSage 🧭
 
-**인용에 근거한(citation-grounded) 개인 연구비서** — SciSci Mini Assistant (RAG-mLLM)
+**인용에 근거한(citation-grounded) 개인 연구비서** — 최소 비용, 최소 크기, 최대 구조.
 
-최소 비용·최소 크기의 개인 연구비서 + 지식 시각화. 도메인: **Science of Science**
-(Dashun Wang, James Evans 그룹 중심). 설계 원칙: **지능은 최소, 구조는 최대** —
-지식·탐색은 외부 인덱스(벡터+BM25+인용그래프+청크)에 두고, 소형 LLM(4B)은 합성만 담당.
+*A citation-grounded personal research assistant for the Science of Science: hybrid RAG
+(bge-m3 + BM25 + reranker + PDF chunks) over 8.4k papers, a 4B LLM, behavior-only LoRA
+fine-tuning, and six knowledge-flow visualizations — every claim anchored to real citation
+records. Docs are in Korean; the pipeline is language-agnostic.*
+
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![LLM: any OpenAI-compatible](https://img.shields.io/badge/LLM-any%20OpenAI--compatible-orange)
+
+도메인: **Science of Science** (Dashun Wang, James Evans 그룹 중심).
+설계 원칙: **지능은 최소, 구조는 최대** — 지식·탐색은 외부 인덱스(벡터+BM25+인용그래프+청크)에
+두고, 소형 LLM(4B)은 합성만 담당. 그래서 논문이 추가되어도 재학습이 필요 없다.
+
+| 테마 계보 (Leiden + 인용 계보) | 시대 간 인용 흐름 |
+|---|---|
+| ![theme alluvial](docs/img/theme_alluvial.png) | ![knowledge sankey](docs/img/knowledge_sankey.png) |
+
+![cluster map](docs/img/cluster_map.png)
 
 ## 빠른 시작
 
+**요구사항**: Python 3.12+ · [uv](https://docs.astral.sh/uv/) · OpenAI 호환 LLM 엔드포인트
+아무거나 (Ollama/vLLM/OpenAI — 기본값은 `localhost:11434`의 Ollama + `qwen3:4b`) ·
+GPU 권장(임베딩·리랭커, CPU도 동작).
+
 ```bash
-cp .env.example .env          # LLM 엔드포인트·모델을 내 환경에 맞게 편집
+cp .env.example .env          # LLM 엔드포인트·모델·이메일을 내 환경에 맞게 편집
 make setup                    # uv sync + 환경 진단(doctor)
-make doctor                   # 엔드포인트/GPU/데이터 상태 점검
-make index                    # (데이터 있으면 생략) 인덱스 빌드
+make update                   # 첫 실행: 코퍼스 수집 + 인덱스 빌드 (~15-20분, 1회)
 make ask Q="why do small teams disrupt science?"   # CLI 단발 질의
-make serve                     # 로컬 웹 UI → http://localhost:8020
+make serve                    # 로컬 웹 UI → http://localhost:8020
 ```
 
-**웹 UI (`scisci/serve.py`, 의존성 0/stdlib)**: 질의창 → 인용 달린 답변 → 인용[W]·출처를
+> 대용량 데이터(코퍼스·인덱스·PDF)는 git에 없습니다 — `make update`가 처음부터 만들어줍니다.
+> PDF 본문 청크까지 원하면 `data/README.md` 참고 (없어도 자동 강등으로 동작).
+
+**로컬 GPU가 없다면**: [`colab_run.ipynb`](colab_run.ipynb)를 Colab(T4)에 올리면
+Ollama-in-Colab + 코퍼스/인덱스 + 웹 UI(포트 프록시)까지 부트스트랩됩니다 (~25분).
+
+**웹 UI** (`scisci/serve.py`, 의존성 0/stdlib): 질의창 → 인용 달린 답변 → 인용[W]·출처를
 클릭하면 그 논문의 **근거 기반 dossier가 온디맨드 생성**(딛고 선 것/기여/이어짐). 루프를 한 화면에.
 
-**Colab에서 전체 실행**: 로컬 GPU가 없어도 [`colab_run.ipynb`](colab_run.ipynb)를 Colab(T4)에
-올리면 Ollama-in-Colab + 코퍼스/인덱스 빌드 + 웹 UI(포트 프록시)까지 부트스트랩됩니다 (~25분).
+## 아키텍처
 
-**이식성**: 모든 설정은 `scisci/scisci_config.py`에 중앙화돼 `SCISCI_*` 환경변수로
-덮어씁니다 — LLM 엔드포인트(OpenAI 호환 아무거나: Ollama/vLLM/OpenAI), 모델, 경로를
-코드 수정 없이 교체. `make doctor`로 새 환경 준비 상태를 먼저 확인하세요.
+```mermaid
+flowchart LR
+    subgraph 지식은 인덱스에["지식 (인덱스가 담당 — 논문 추가 시 make update면 끝)"]
+        OA[OpenAlex<br/>8,449편] --> IDX[dense bge-m3<br/>+ BM25 + 인용그래프]
+        PDF[PDF 2,626편] --> CH[본문 청크 135k<br/>+ IMRaD 섹션 태그]
+    end
+    Q[질문] --> IDX & CH
+    IDX -- RRF 융합 --> RR[리랭커<br/>bge-reranker-v2-m3]
+    CH --> RR
+    RR --> LLM[소형 LLM 4B<br/>+ RAFT LoRA]
+    LLM --> A["인용 달린 답변 [W...]"]
+    subgraph 행동은 FT에["행동 (LoRA가 담당 — 인용 습관·거부 정직성·문체)"]
+        LLM
+    end
+```
+
+모든 설정은 `scisci/scisci_config.py`에 중앙화, `SCISCI_*` 환경변수로 오버라이드
+(`.env.example` 참고) — LLM 엔드포인트·모델·경로를 코드 수정 없이 교체.
 
 ## 코퍼스
 
@@ -37,21 +75,9 @@ make serve                     # 로컬 웹 UI → http://localhost:8020
 
 > ⚠️ 교훈: OpenAlex 저자 프로필은 동명이인이 섞이므로 시드 코퍼스는 논문 단위 소속 검증 필수.
 
-## RAG 파이프라인 (`scisci/ask.py`)
-
-하이브리드 검색(dense bge-m3 + BM25) → RRF 융합 → 리랭커(bge-reranker-v2-m3) →
-PDF 본문 청크 병합 → 소형 LLM 생성(설정된 OpenAI 호환 엔드포인트).
-
-```bash
-uv run python scisci/ask.py "why do small teams disrupt science?"
-```
-
-**기본값 = 검증된 최선**: 리랭커 + 청크 ON (env `SCISCI_RERANK=0`/`SCISCI_CHUNKS=0`로 해제).
-`SCISCI_GRAPH`/`SCISCI_MMR`는 평가에서 기본을 못 넘어 기본 OFF.
-
 ## 평가 결과 (핵심)
 
-**모델 크기 × RAG** (40문항, gpt-oss:120b 심판, `data/eval/results.jsonl`):
+**모델 크기 × RAG** (40문항, gpt-oss:120b 심판, 교차검증 94%, `data/eval/results.jsonl`):
 
 | 모델 | no-RAG | RAG |
 |---|---|---|
@@ -70,14 +96,16 @@ uv run python scisci/ask.py "why do small teams disrupt science?"
 
 **어려운 평가셋 v3** (multi-hop/본문/거부/한국어)에서 통한 개선: **PDF 청킹**(본문 0.1→1.1),
 **리랭커**(한국어 0.8→1.2), **거부 학습**(정직성 0→2.0). 안 통한 것: 에이전트(비용↑ 이득0),
-그래프 커플링(악화), 온톨로지 필터/MMR/질의분해(무효~소폭).
+그래프 커플링(악화), 온톨로지 필터/MMR/질의분해(무효~소폭). 그래서 기본값 = 리랭커+청크 ON,
+나머지 전부 OFF (`SCISCI_RERANK=0` 등으로 개별 해제 가능).
 
 **GraphRAG 판정**: 실수요의 3%만 corpus-global(진짜 GraphRAG 필요), 79%는 topic-synthesis
-(검색+요약으로 충분). → 전면 GraphRAG 구축 no-go. (`memory/graphrag-when-it-wins.md`)
+(검색+요약으로 충분) → 전면 GraphRAG 구축 no-go. 근거와 메커니즘: [`docs/LESSONS.md`](docs/LESSONS.md) A1-A2.
 
 ## 지식 시각화 (6종, `artifacts/`)
 
-같은 인용 데이터를 거시→미시로, 전부 인용 기록에 근거(환각 0 검증):
+같은 인용 데이터를 거시→미시로, 전부 인용 기록에 근거(환각 0 검증). 자체완결 HTML —
+브라우저로 열면 끝, 서버·CDN 불필요:
 
 | 아티팩트 | 내용 |
 |---|---|
@@ -87,8 +115,6 @@ uv run python scisci/ask.py "why do small teams disrupt science?"
 | `research_timeline.html` 🕰️ | SPC 중심경로 기반 시대 서사 |
 | `knowledge_flow.html` 🧬 | 논문 단위 인용 계보 |
 | `flow_dossier.html` 📖 | 논문 클릭 → 근거 기반 dossier |
-
-로컬/오프라인: `data/viz/sankey_plotly.html` (Plotly, plotly.js 인라인).
 
 ### 클러스터링 방법 (검증됨)
 구간 내 클러스터링은 직접 인용이 지연으로 성기므로(1.2엣지/논문), **BC(서지결합)+임베딩 융합특징**에
@@ -107,23 +133,34 @@ build_flow_graph.py "질의" → build_timeline.py / build_dossiers.py    # 시�
 → build_*_artifact.py                                                  # 아티팩트 렌더
 ```
 
-## 워크샵
+## 워크샵 (Colab T4, 한국어)
 
-`workshop/scisci_rag_workshop.ipynb` — Colab T4용 1시간 실습 (한국어, headless 실행 검증됨).
+| 노트북 | 시간 | 내용 |
+|---|---|---|
+| [`workshop/scisci_rag_workshop.ipynb`](workshop/scisci_rag_workshop.ipynb) | 1시간 | RAG 파이프라인을 밑바닥부터: 임베딩→하이브리드→리랭커→평가 + 실패 박물관 |
+| [`workshop/scisci_finetune_workshop.ipynb`](workshop/scisci_finetune_workshop.ipynb) | 30분 | QLoRA 행동 파인튜닝: before/after A/B + 프롬프트 vs FT + 정직성 세금 |
+| [`colab_run.ipynb`](colab_run.ipynb) | ~25분 | 패키지 전체 부트스트랩 (실습이 아니라 실사용) |
+
+둘 다 headless 실행으로 검증됨. 30분 QLoRA가 풀런과 동급인 이유(LoRA 조기 포화)까지
+노트북 안에서 실측합니다.
 
 ## 프로젝트 여정과 배움
 
-- [`docs/JOURNEY.md`](docs/JOURNEY.md) — 만들어진 과정 (질문→검증→기각/채택의 결정 저널)
+이 레포의 절반은 "안 되는 걸 확인한 기록"이고, 그게 최종 설계를 만들었습니다:
+
+- [`docs/JOURNEY.md`](docs/JOURNEY.md) — 만들어진 과정 (질문→검증→기각/채택의 결정 저널, 8 Phase)
 - [`docs/LESSONS.md`](docs/LESSONS.md) — **실패에서 배운 것들**: 기각된 기법 10개(가설→실측→메커니즘),
-  데이터 함정 5개(동명이인·인용지연 등), 엔지니어링 함정 8개. 성공만이 아니라 실패가 참고자료입니다
+  데이터 함정 5개(동명이인·인용지연 등), 엔지니어링 함정 8개
+- `experiments/` — 기각을 뒷받침하는 일회성 probe·음성결과 (결론은 `experiments/README.md`)
 
 ## 저장소 구조
 
 - `scisci/` — 재현 파이프라인 (핵심만 30개 모듈)
-- `experiments/` — 최종 설계를 만든 일회성 probe·음성결과·폐기 버전 (증거 보존, 배포 대상 아님). 각 probe의 결론은 `experiments/README.md`
-- `artifacts/` — 6개 시각화 HTML · `data/eval`·`data/viz` — 재현 결과 (나머지 data는 gitignore, `data/README.md`로 재생성)
+- `experiments/` — 최종 설계를 만든 probe·음성결과·폐기 버전 (증거 보존, 배포 대상 아님)
+- `artifacts/` — 6개 시각화 HTML · `data/eval`·`data/viz` — 재현 결과 (나머지 data는
+  gitignore, `data/README.md`로 재생성) · `docs/` — 여정·교훈 · `workshop/` — 실습
 
-## 벤치마크
+## 라이선스
 
-`jehyunlee/paper-curation` 대비: 그들은 관계를 LLM 추론, 우리는 인용 기록 근거 +
-통제 평가. 상세: `memory/benchmark-paper-curation.md`.
+MIT — [`LICENSE`](LICENSE). 코퍼스 메타데이터는 OpenAlex(CC0), 인용 문맥은
+Semantic Scholar API 약관을 따릅니다.
