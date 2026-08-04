@@ -1,0 +1,22 @@
+KRISS has contributed to greenhouse gas measurement standards and isotope ratio metrology primarily through participation in international comparisons and development of measurement capabilities, particularly for CO₂ and CH₄ isotopic ratios.
+
+1. **CO₂ in Air Isotope Ratio Standards**:  
+   KRISS is involved in the BIPM’s international comparison program **BIPM.QM-K4**, which aims to demonstrate equivalence of CO₂-in-air calibration standards with different isotopic ratios and amount fractions. This supports the use of laser-based instruments for greenhouse gas monitoring and ensures compatibility with traditional mass spectrometric methods [W4392587985].
+
+2. **Atmospheric CH₄ Stable Isotope Ratios**:  
+   KRISS contributes to efforts led by the CCQM Gas Analysis Working Group (GAWG) and Isotope Ratio Working Group (IRWG) to develop robust calibration and measurement capabilities (CMCs) for atmospheric methane stable isotopes (δ¹³C and δ²H). These efforts address global comparability goals set by the World Meteorological Organization (WMO), targeting measurement uncertainties of ≤0.02‰ for δ¹³C and ≤1‰ for δ²H [W4409717877].
+
+3. **Isotope Ratio Measurement Techniques**:  
+   KRISS researchers (e.g., Edgar Flores) have co-developed optimized sampling systems and calibration strategies for high-precision isotope ratio measurements using infrared spectroscopy, achieving reproducibility of 0.02‰ for δ¹³C and δ¹⁸O in pure CO₂ gas [W3028498268]. This supports traceability and standardization in greenhouse gas metrology.
+
+In summary, KRISS contributes to greenhouse gas metrology by participating in key international comparisons (e.g., BIPM.QM-K4), developing measurement standards and techniques for CO₂ and CH₄ isotopic ratios, and ensuring compatibility with global monitoring networks.
+
+--- sources ---
+[W2328490528] Comparison of the standards for air kerma of the KRISS and the BIPM for<sup>137</sup>Cs gamma radiation (2010) https://openalex.org/W2328490528
+[W4297921996] Key comparison BIPM.RI(I)-K1 of the air-kerma standards of the KRISS, Republic of Korea and the BIPM in <sup>60</sup>Co gamma radiation (2022) https://openalex.org/W4297921996
+[W4405992138] Gas dynamic pressure standard using a step pressure generator (2025) https://openalex.org/W4405992138
+[W2295753018] Tutorial: Current Status of Standardization for Practical Surface Analysis Methods and Activities of KRISS (2015) https://openalex.org/W2295753018
+[W1539823226] Progress on the measurement of proton gyromagnetic ratio at KRISS (2002) https://openalex.org/W1539823226
+[W4392587985] A reference facility for the comparison of CO2 in Air isotope ratio standards (2024) https://openalex.org/W4392587985
+[W4409717877] Developing calibration and measurement capabilities for atmospheric CH<sub>4</sub> stable isotope ratios at NMIs/DIs: metrology for global comparability (2025) https://openalex.org/W4409717877
+[W3028498268] An optimized sampling system for highly reproducible isotope ratio measurements ( <i>δ</i> <sup>13</sup> C and <i>δ</i> <sup>18</sup> O) of pure CO <sub>2</sub> gas by infrared spectroscopy (2020) https://openalex.org/W3028498268

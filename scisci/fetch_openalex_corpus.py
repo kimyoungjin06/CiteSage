@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
-"""Fetch the SciSci seed corpus from OpenAlex.
+"""Fetch the KRISS chemical-metrology corpus from OpenAlex (kriss-chem branch).
 
-Part A: all works by seed authors (Dashun Wang, James A. Evans).
-Part B: topic T10102 (scientometrics), year >= 2000, cited_by_count >= 50.
+Seed sets (all with has_abstract:true; deduped by id, first-seen set wins):
+  A. kriss           — all works from KRISS (I2799611809), tagged "seed_authors"
+                       for compatibility with PDF-priority / train / eval scripts
+  B. metrologia      — journal Metrologia (S7291761)
+  C. acqual          — journal Accreditation and Quality Assurance (S177975795)
+  D. anachem_canon   — topic T10908 (Analytical Chemistry & Chromatography),
+                       year >= 2000, cited_by_count > 99
+  E. uncertainty     — topic T11890 (Scientific Measurement & Uncertainty
+                       Evaluation), year >= 2000, cited_by_count > 99
 
 Output: data/corpus/openalex_scisci.jsonl (one work per line, deduped by id).
+Re-running refetches every set but dedup keeps it idempotent/incremental.
 """
 
 import json
@@ -18,14 +26,15 @@ from scisci_config import MAILTO  # noqa: E402
 BASE = "https://api.openalex.org/works"
 OUT = Path(__file__).resolve().parent.parent / "data" / "corpus" / "openalex_scisci.jsonl"
 
-SEED_AUTHORS = ["A5002041772", "A5076633756", "A5043251311"]  # Dashun Wang, James A. Evans x2
-TOPIC_FILTER = "topics.id:T10102,cited_by_count:>49,from_publication_date:2000-01-01"
-
-# Recent papers get relaxed citation thresholds (they had less time to accrue citations).
-RECENT_FILTERS = [
-    ("topic_recent_2022_23", "topics.id:T10102,cited_by_count:>9,from_publication_date:2022-01-01,to_publication_date:2023-12-31"),
-    ("topic_recent_2024", "topics.id:T10102,cited_by_count:>4,from_publication_date:2024-01-01,to_publication_date:2024-12-31"),
-    ("topic_recent_2025_26", "topics.id:T10102,cited_by_count:>1,from_publication_date:2025-01-01"),
+# NOTE: the KRISS set keeps the tag "seed_authors" so downstream scripts that
+# special-case the seed slice (download_oa_pdfs, make_train_data, make_eval_set)
+# treat institute papers as the priority set without modification.
+FILTER_SETS = [
+    ("seed_authors", "authorships.institutions.lineage:i2799611809,has_abstract:true"),
+    ("metrologia", "primary_location.source.id:s7291761,has_abstract:true"),
+    ("acqual", "primary_location.source.id:s177975795,has_abstract:true"),
+    ("anachem_canon", "topics.id:T10908,cited_by_count:>99,from_publication_date:2000-01-01,has_abstract:true"),
+    ("uncertainty", "topics.id:T11890,cited_by_count:>99,from_publication_date:2000-01-01,has_abstract:true"),
 ]
 
 FIELDS = ",".join([
@@ -113,30 +122,13 @@ def main():
         with OUT.open() as f:
             for line in f:
                 r = json.loads(line)
-                seen.add("https://openalex.org/" + r["id"])
+                seen.add(r["id"])
                 rows.append(r)
         print(f"loaded existing corpus: {len(rows)}", file=sys.stderr)
-    else:
-        author_filter = "author.id:" + "|".join(SEED_AUTHORS)
-        for w in fetch_all(author_filter, "seed-authors"):
-            wid = w["id"]
-            if wid not in seen:
-                seen.add(wid)
-                r = slim(w)
-                r["source_set"] = "seed_authors"
-                rows.append(r)
 
-        for w in fetch_all(TOPIC_FILTER, "topic-t10102"):
-            wid = w["id"]
-            if wid not in seen:
-                seen.add(wid)
-                r = slim(w)
-                r["source_set"] = "topic_t10102"
-                rows.append(r)
-
-    for tag, filt in RECENT_FILTERS:
+    for tag, filt in FILTER_SETS:
         for w in fetch_all(filt, tag):
-            wid = w["id"]
+            wid = w["id"].rsplit("/", 1)[-1]
             if wid not in seen:
                 seen.add(wid)
                 r = slim(w)

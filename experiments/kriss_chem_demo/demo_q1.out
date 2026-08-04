@@ -1,0 +1,23 @@
+The main approaches for certifying inorganic reference materials (RMs) by isotope dilution mass spectrometry (IDMS) include:
+
+1. **Double Isotope Dilution (Double ID)**: This approach involves spiking the sample with two isotopically enriched spikes (e.g., two isotopes of the same element or two different elements with known isotopic compositions), enabling correction for instrumental effects such as mass fractionation and matrix-induced biases. For example, in double ID-ICP-MS, the instrumental isotopic fractionation (IIF) effects cancel out and can be excluded from the uncertainty budget [W4301367420]. This method has been successfully applied for certifying elements such as Mg in oyster powder CRM [W4301367420], Ca, Mg, and K in human plasma CRM [W3206043647], and Cd in food materials [W1945536335].
+
+2. **Exact-Matching Isotope Dilution Mass Spectrometry (EM-IDMS)**: This approach uses a calibration solution with an isotopic composition closely matching that of the analyte in the sample, allowing for more accurate and precise quantification. It significantly reduces measurement uncertainty compared to conventional multi-point calibration curves. For instance, in the recertification of a polycyclic aromatic hydrocarbon (PAH) CRM, EM-IDMS reduced expanded uncertainties by ~5× (e.g., from 1.5–4.4% to 0.3–1.0%) [W4393902589].
+
+3. **Element-Based Absolute Quantification via ID-ICP-MS**: This approach leverages the elemental composition of a compound (e.g., sulfur in proteins) to achieve SI-traceable certification. For example, human growth hormone (hGH) was certified by measuring total sulfur content using double ID-ICP-MS after microwave-assisted acid digestion, followed by correction for sulfur-containing impurities [W1666895618].
+
+4. **Matrix Separation Coupled with ID-ICP-MS**: To overcome spectral interferences (e.g., isobaric overlaps), matrix separation techniques such as anion exchange chromatography are employed prior to ID-ICP-MS analysis. This ensures accurate Cd determination in complex food matrices [W1945536335].
+
+5. **Standard Protocol for ID-ICP-MS**: A standardized protocol has been developed by the Comité Consultatif pour la Quantité de Matière (CCQM) to ensure consistency and reliability in ID-ICP-MS measurements, especially for interlaboratory comparisons. This includes guidance on spike preparation, sample digestion, isotope ratio measurement, and uncertainty evaluation [W1992930441].
+
+These approaches collectively enhance metrological traceability, accuracy, and reliability in the certification of inorganic reference materials.
+
+--- sources ---
+[W4301367420] Uncertainty evaluation in reference material characterization by double isotope dilution inductively coupled plasma mass spectrometry (ID-ICP-MS) (2022) https://openalex.org/W4301367420
+[W1666895618] Sulfur-based absolute quantification of proteins using isotope dilution inductively coupled plasma mass spectrometry (2015) https://openalex.org/W1666895618
+[W1945536335] Overcoming Spectral Interferences in the Determination of Cadmium in Various Food Materials Using Isotope Dilution Inductively‐coupled Plasma Mass Spectrometry<sup>#</sup> (2015) https://openalex.org/W1945536335
+[W4393902589] Characterization of calibration solution certified reference material for polycyclic aromatic hydrocarbons by exact matching isotopic dilution mass spectrometry: a case study from the Brazilian Metrology Institute (2024) https://openalex.org/W4393902589
+[W3206043647] Certification of Ca, Mg, and K in human plasma reference material using isotope dilution <scp>inductively coupled</scp> plasma mass spectrometry (2021) https://openalex.org/W3206043647
+[W1992930441] Protocol for isotope dilution using inductively coupled plasma-mass spectrometry (ICP-MS) for the determination of inorganic elements (1997) https://openalex.org/W1992930441
+[W2925011384] Development of Triglyceride Certified Reference Materials in Human Frozen Serum Using Isotope Dilution‐Liquid Chromatography–Tandem Mass Spectrometry (2019) https://openalex.org/W2925011384
+[W2582422533] Development of a Paste‐type Certified Reference Material of Tomato for Elemental Analysis: Certification and Long‐term Stability Study (2017) https://openalex.org/W2582422533
