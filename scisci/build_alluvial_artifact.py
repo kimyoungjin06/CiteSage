@@ -80,14 +80,14 @@ HTML = r"""<title>연구 테마의 계보 — 시기별 클러스터 alluvial</t
   :focus-visible{outline:2px solid var(--spine);outline-offset:2px}
 </style>
 <div class="wrap">
-  <div class="eyebrow">Science of Science · Theme lineage over time</div>
+  <div class="eyebrow">KRISS 화학·측정 코퍼스 · Theme lineage over time</div>
   <h1>연구 테마는 언제 태어나 어디로 이어지는가</h1>
   <p class="lede">각 시기마다 독립적으로 클러스터링한 테마를, <b>인용 계보</b>(후속 시기가 이전 시기를
   인용)로 이은 alluvial. 리본을 따라가면 테마의 <b>탄생·지속·분화·병합·소멸</b>이 보입니다. 테마에
   마우스를 올리면 그 <b>계보 전체</b>가 시기를 가로질러 켜지고, 클릭하면 논문·서사로 내려갑니다.</p>
   <div class="toggle" id="toggle" role="tablist">
-    <button data-view="coarse">굵직하게 (해상도↓)</button>
-    <button data-view="detailed" class="on">세밀하게 (해상도↑)</button>
+    <button data-view="coarse" class="on">굵직하게 (해상도↓)</button>
+    <button data-view="detailed">세밀하게 (해상도↑)</button>
   </div>
   <div class="layout">
     <div class="canvas-wrap"><svg id="viz"></svg></div>
@@ -95,7 +95,7 @@ HTML = r"""<title>연구 테마의 계보 — 시기별 클러스터 alluvial</t
   </div>
   <p class="foot">시기별 클러스터링 = BC(서지결합)+bge-m3 임베딩 융합특징 k-NN 그래프에 <b>Leiden</b>
   커뮤니티 검출 — 클러스터 수를 데이터가 결정. 토글로 해상도(굵직/세밀) 전환. 리본 = 후속 시기 테마가
-  직전 시기 테마를 인용한 계보. 세로 크기 = 논문 수, 리본 폭 = 인용 수. 서사는 인용 스레드 32편 사전생성(★).</p>
+  직전 시기 테마를 인용한 계보. 세로 크기 = 논문 수, 리본 폭 = 인용 수. 논문 클릭 시 OpenAlex 원문 정보로 연결.</p>
 </div>
 <script>
 const D=__DATA__; const NS='http://www.w3.org/2000/svg';
@@ -153,7 +153,7 @@ function render(viewKey){
     r.addEventListener('click',()=>selectNode(n.key));
     r.addEventListener('keydown',e=>{if(e.key==='Enter')selectNode(n.key);});
     g.appendChild(r);nodeEls[n.key]=r;
-    if(n._h>15){const t=document.createElementNS(NS,'text');
+    if(n._h>9){const t=document.createElementNS(NS,'text');
       t.setAttribute('x',n._x+6);t.setAttribute('y',n._y+n._h/2+3);t.setAttribute('class','nlab');
       t.textContent=(n.label||'').slice(0,16);g.appendChild(t);}
     svg.appendChild(g);
