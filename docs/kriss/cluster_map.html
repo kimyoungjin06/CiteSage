@@ -38,7 +38,9 @@
     color:var(--ink2);cursor:pointer;border-right:1px solid var(--panel-br)}
   .toggle button:last-child{border-right:0}
   .toggle button.on{background:var(--spine);color:#fff;font-weight:600}
-  .axnote{font-family:ui-monospace,monospace;font-size:11px;fill:var(--muted)}
+  .axgrid{stroke:var(--line);stroke-width:1;shape-rendering:crispEdges}
+  .axnote{font-family:ui-monospace,monospace;font-size:11px;fill:var(--muted);
+    paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
   .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink2);align-items:center;margin-bottom:12px}
   .ramp{display:flex;align-items:center;gap:5px}
   .ramp i{width:16px;height:10px;border-radius:2px;display:inline-block}
@@ -136,11 +138,15 @@
   <b>화살표 굵기 = 인용 세기</b>(과거→현재). 클러스터를
   클릭하면 소속 논문이, 논문을 클릭하면 그 논문의 <b>근거 기반 서사</b>가 열립니다.</p>
   <div class="ctrls">
-    <span class="ctrl-lab">배치</span>
-    <div class="toggle" id="toggle" role="tablist">
-      <button data-mode="thematic" class="on">주제 유사도</button>
-      <button data-mode="timeline">시간축 (X=연도)</button>
-      <button data-mode="impact">임팩트 (Y=피인용)</button>
+    <span class="ctrl-lab">X축</span>
+    <div class="toggle" id="xtoggle" role="tablist">
+      <button data-x="theme" class="on">주제</button>
+      <button data-x="year">발표 연도</button>
+    </div>
+    <span class="ctrl-lab">Y축</span>
+    <div class="toggle" id="ytoggle" role="tablist">
+      <button data-y="theme" class="on">주제</button>
+      <button data-y="impact">총 피인용</button>
     </div>
     <span class="ctrl-lab">색</span>
     <div class="toggle" id="ctoggle" role="tablist">
@@ -232,11 +238,12 @@ const nMy=norm(CL.map(c=>c.y));
 // to fill the space.
 let CORE_ONLY=/filter=core/.test(location.hash||'');
 function vis(c){return !CORE_ONLY||c.domain!=='기타';}
-function computeLayout(mode){
+const LCC=c=>Math.log(1+(c.tot_cc||0));
+function computeLayout(){
   const P={}, V=CL.filter(vis);
-  if(mode==='thematic'){CL.forEach(c=>P[c.c]=[c.x,c.y]);}
-  else if(mode==='timeline'){CL.forEach(c=>P[c.c]=[nYear(c.median_year),nMy(c.y)]);}
-  else {CL.forEach(c=>P[c.c]=[nYear(c.median_year),1-nCC(Math.log(1+(c.tot_cc||0)))]);}
+  CL.forEach(c=>P[c.c]=[
+    XMODE==='year'?nYear(c.median_year):c.x,
+    YMODE==='impact'?1-nCC(LCC(c)):c.y]);
   // renormalize over the VISIBLE set so it fills the canvas
   for(const i of [0,1]){
     const vals=V.map(c=>P[c.c][i]), lo=Math.min(...vals), hi=Math.max(...vals);
@@ -259,7 +266,9 @@ function computeLayout(mode){
   }
   return P;
 }
-let POS=computeLayout('thematic'), MODE='thematic';
+const _hx=/[#&]x=(theme|year)/.exec(location.hash||''), _hy=/[#&]y=(theme|impact)/.exec(location.hash||'');
+let XMODE=_hx?_hx[1]:'theme', YMODE=_hy?_hy[1]:'theme';
+let POS=computeLayout();
 const px=c=>X(POS[c][0]), py=c=>Y(POS[c][1]);
 
 svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('role','img');
@@ -343,7 +352,7 @@ let Z={k:1,tx:0,ty:0};
 const sx=c=>px(c)*Z.k+Z.tx, sy=c=>py(c)*Z.k+Z.ty;   // screen coords of a cluster
 function applyZoom(){
   scene.setAttribute('transform',`translate(${Z.tx},${Z.ty}) scale(${Z.k})`);
-  placeLabels();
+  placeLabels();drawAxis();
 }
 function clampZoom(){
   Z.k=Math.max(1,Math.min(6,Z.k));
@@ -421,6 +430,9 @@ function positionAll(){
 // A label with no free slot stays hidden — the tooltip and the table still carry it.
 function placeLabels(){
   const placed=[];
+  // reserve the axis bands so a theme label never lands on a tick value
+  if(XMODE==='year')placed.push({x0:0,y0:H-pad+9,x1:W,y1:H});
+  if(YMODE==='impact')placed.push({x0:0,y0:0,x1:pad-3,y1:H});
   // With a selection, only the selected cluster and its neighbours are labelled —
   // that IS the highlight. Otherwise: biggest first.
   let order=CL.filter(vis);
@@ -446,26 +458,62 @@ function placeLabels(){
     }
   });
 }
+// Data->position for the quantitative axes. computeLayout normalizes twice (over
+// all clusters, then over the visible ones); composing both collapses to a single
+// linear map, so ticks land exactly where the nodes do — before overlap nudging,
+// which displaces a node by a median 0.3 yr / max 2.0 yr on the year axis.
+function xOfYear(yr){const V=CL.filter(vis).map(c=>c.median_year);
+  const lo=Math.min(...V),hi=Math.max(...V);return (yr-lo)/(hi-lo+1e-9);}
+function yOfCC(cc){const V=CL.filter(vis).map(LCC);
+  const lo=Math.min(...V),hi=Math.max(...V);return (hi-Math.log(1+cc))/(hi-lo+1e-9);}
+function tick(x1,y1,x2,y2){const l=document.createElementNS(NS,'line');
+  l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);
+  l.setAttribute('class','axgrid');axis.appendChild(l);}
+function tlabel(x,y,txt,anchor){const t=document.createElementNS(NS,'text');
+  t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor',anchor||'middle');
+  t.setAttribute('class','axnote');t.textContent=txt;axis.appendChild(t);}
 function drawAxis(){
   axis.innerHTML='';
-  if(MODE==='thematic')return;
-  // X = year for timeline & impact
-  const xlab=document.createElementNS(NS,'text');
-  xlab.setAttribute('x',W/2);xlab.setAttribute('y',H-14);xlab.setAttribute('text-anchor','middle');
-  xlab.setAttribute('class','axnote');xlab.textContent='← 과거    발표 연도 (중앙)    현재 →';axis.appendChild(xlab);
-  if(MODE==='impact'){
-    const yl=document.createElementNS(NS,'text');
-    yl.setAttribute('transform',`translate(16,${H/2}) rotate(-90)`);yl.setAttribute('text-anchor','middle');
-    yl.setAttribute('class','axnote');yl.textContent='↑ 총 피인용 (임팩트)';axis.appendChild(yl);
+  const S=v=>X(v)*Z.k+Z.tx, T=v=>Y(v)*Z.k+Z.ty;   // data-space -> screen
+  const inX=x=>x>=pad-24&&x<=W-pad+24, inY=y=>y>=pad-24&&y<=H-pad+24;
+  if(XMODE==='year'){
+    const V=CL.filter(vis).map(c=>c.median_year);
+    const lo=Math.min(...V),hi=Math.max(...V);
+    const step=(hi-lo)>24?10:((hi-lo)>9?5:2);
+    for(let yr=Math.ceil(lo/step)*step;yr<=hi;yr+=step){
+      const x=S(xOfYear(yr));if(!inX(x))continue;
+      tick(x,pad-10,x,H-pad+6);tlabel(x,H-pad+21,String(yr));
+    }
+    tlabel(W/2,H-8,'발표 연도 (클러스터 중앙값) →');
   }
+  if(YMODE==='impact'){
+    const V=CL.filter(vis).map(c=>c.tot_cc||0);
+    const lo=Math.min(...V),hi=Math.max(...V);
+    [100,300,1e3,3e3,1e4,3e4,1e5,3e5].filter(v=>v>=lo&&v<=hi).slice(-4).forEach(v=>{
+      const y=T(yOfCC(v));if(!inY(y))return;
+      tick(pad-6,y,W-pad+6,y);
+      tlabel(pad-14,y+3,v>=1e4?(v/1e3)+'k':String(v),'end');
+    });
+    const yl=document.createElementNS(NS,'text');
+    yl.setAttribute('transform',`translate(13,${H/2}) rotate(-90)`);
+    yl.setAttribute('text-anchor','middle');yl.setAttribute('class','axnote');
+    yl.textContent='↑ 총 피인용 (로그)';axis.appendChild(yl);
+  }
+  if(XMODE==='theme'&&YMODE==='theme')return;
+  if(YMODE==='theme')tlabel(13,pad-14,'Y = 주제 유사도 (정량 축 아님)','start');
+  if(XMODE==='theme')tlabel(pad,H-8,'X = 주제 유사도 (정량 축 아님)','start');
 }
 function hi(c,on){FOCUS=on?c:(SEL!=null?SEL:null);applyEdgeStyle();}
-// layout toggle
-document.getElementById('toggle').addEventListener('click',ev=>{
-  const b=ev.target.closest('button');if(!b)return;
-  document.querySelectorAll('#toggle button').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on');MODE=b.dataset.mode;POS=computeLayout(MODE);positionAll();
-});
+// axis toggles (X and Y are independent — picking 피인용 no longer changes X too)
+function axisToggle(id,attr,set){
+  document.getElementById(id).addEventListener('click',ev=>{
+    const b=ev.target.closest('button');if(!b)return;
+    document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');set(b.dataset[attr]);POS=computeLayout();positionAll();
+  });
+}
+axisToggle('xtoggle','x',v=>XMODE=v);
+axisToggle('ytoggle','y',v=>YMODE=v);
 // color toggle — one encoding at a time; legend follows the mode
 document.getElementById('ctoggle').addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
@@ -524,7 +572,7 @@ document.getElementById('ftoggle').addEventListener('click',ev=>{
   b.classList.add('on');CORE_ONLY=b.dataset.core==='1';
   if(SEL!=null&&!vis(cById[SEL])){SEL=null;FOCUS=null;
     panel.innerHTML='<p class="empty">← 클러스터를 클릭하세요. 왼쪽 지도의 각 원이 하나의 연구 테마입니다.</p>';}
-  POS=computeLayout(MODE);positionAll();applyEdgeStyle();renderLegend();
+  POS=computeLayout();positionAll();applyEdgeStyle();renderLegend();
 });
 // connection-density toggle
 document.getElementById('etoggle').addEventListener('click',ev=>{
@@ -556,6 +604,8 @@ function renderMatrix(){
 }
 document.querySelectorAll('#ctoggle button').forEach(b=>
   b.classList.toggle('on',b.dataset.cmode===CMODE));
+document.querySelectorAll('#xtoggle button').forEach(b=>b.classList.toggle('on',b.dataset.x===XMODE));
+document.querySelectorAll('#ytoggle button').forEach(b=>b.classList.toggle('on',b.dataset.y===YMODE));
 document.querySelectorAll('#ftoggle button').forEach(b=>
   b.classList.toggle('on',(b.dataset.core==='1')===CORE_ONLY));
 positionAll();applyEdgeStyle();renderLegend();renderTable();renderMatrix();
