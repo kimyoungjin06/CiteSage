@@ -7,6 +7,10 @@
 fine-tuning, and six knowledge-flow visualizations — every claim anchored to real citation
 records. Docs are in Korean; the pipeline is language-agnostic.*
 
+**▶ 라이브 데모: [kimyoungjin06.github.io/CiteSage](https://kimyoungjin06.github.io/CiteSage/)**
+— 두 코퍼스(Science of Science · KRISS 화학·측정)를 상단 헤더에서 전환할 수 있습니다.
+재생성: `uv run python scripts/build_pages.py` → `docs/` 커밋.
+
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![LLM: any OpenAI-compatible](https://img.shields.io/badge/LLM-any%20OpenAI--compatible-orange)
