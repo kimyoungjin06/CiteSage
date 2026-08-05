@@ -19,7 +19,9 @@ HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까�
   :root{--paper:#FBFAF7;--ink:#1B2530;--ink2:#5A6675;--muted:#8B96A3;--line:#E4E0D8;
     --panel:#F3F0EA;--panel-br:#E0DBD1;--spine:#C8792E;--edge:#B9A88F;--link:#3F7385;
     --chip:#EFEAE1;--chip-br:#DED7CB;--ext:#5E7A86;
-    --c0:#F0DCC2;--c1:#E7B788;--c2:#D4924E;--c3:#B9702B;--c4:#8C4A1E;}
+    --c0:#F0DCC2;--c1:#E7B788;--c2:#D4924E;--c3:#B9702B;--c4:#8C4A1E;
+    --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s0:#B4AEA3;
+    --b0:#cde2fb;--b1:#9ec5f4;--b2:#5598e7;--b3:#2a78d6;--b4:#184f95;}
   @media (prefers-color-scheme:dark){:root{--paper:#0F151A;--ink:#E7EDF3;--ink2:#A9B6C2;
     --muted:#6E7C8A;--line:#232D36;--panel:#141C23;--panel-br:#27323C;--spine:#E0913F;
     --edge:#3A4650;--link:#79AABC;--chip:#18212A;--chip-br:#2A3540;--ext:#6FA0B0;
@@ -27,11 +29,17 @@ HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까�
   :root[data-theme="light"]{--paper:#FBFAF7;--ink:#1B2530;--ink2:#5A6675;--muted:#8B96A3;
     --line:#E4E0D8;--panel:#F3F0EA;--panel-br:#E0DBD1;--spine:#C8792E;--edge:#B9A88F;--link:#3F7385;
     --chip:#EFEAE1;--chip-br:#DED7CB;--ext:#5E7A86;
-    --c0:#F0DCC2;--c1:#E7B788;--c2:#D4924E;--c3:#B9702B;--c4:#8C4A1E;}
+    --c0:#F0DCC2;--c1:#E7B788;--c2:#D4924E;--c3:#B9702B;--c4:#8C4A1E;
+    /* categorical slots 1-3 (validated all-pairs vs this surface) + neutral 기타 */
+    --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s0:#B4AEA3;
+    /* second sequential ramp (blue), for KRISS share */
+    --b0:#cde2fb;--b1:#9ec5f4;--b2:#5598e7;--b3:#2a78d6;--b4:#184f95;}
   :root[data-theme="dark"]{--paper:#0F151A;--ink:#E7EDF3;--ink2:#A9B6C2;--muted:#6E7C8A;
     --line:#232D36;--panel:#141C23;--panel-br:#27323C;--spine:#E0913F;--edge:#3A4650;--link:#79AABC;
     --chip:#18212A;--chip-br:#2A3540;--ext:#6FA0B0;
-    --c0:#5A4526;--c1:#7A5628;--c2:#A56A2C;--c3:#C8843A;--c4:#E0A05A;}
+    --c0:#5A4526;--c1:#7A5628;--c2:#A56A2C;--c3:#C8843A;--c4:#E0A05A;
+    --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s0:#5A6472;
+    --b0:#184f95;--b1:#256abf;--b2:#3987e5;--b3:#86b6ef;--b4:#cde2fb;}
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
@@ -50,11 +58,28 @@ HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까�
   .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink2);align-items:center;margin-bottom:12px}
   .ramp{display:flex;align-items:center;gap:5px}
   .ramp i{width:16px;height:10px;border-radius:2px;display:inline-block}
+  .ctrls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+  .ctrl-lab{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;
+    color:var(--muted);text-transform:uppercase}
+  .ctrls .toggle{margin:0}
+  .key{display:inline-flex;align-items:center;gap:5px}
+  .key i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .tblwrap{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  .tblwrap summary{font-size:13px;color:var(--link);cursor:pointer}
+  .tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+  .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+  .tbl th{color:var(--ink2);font-weight:600;white-space:nowrap}
+  .tbl td.n{font-family:ui-monospace,monospace;text-align:right;font-variant-numeric:tabular-nums}
+  .tbl tr:hover td{background:var(--panel)}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:baseline}
   .layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
   @media (max-width:900px){.layout{grid-template-columns:1fr}}
   .canvas-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden}
   svg{display:block;width:100%;height:auto}
-  .clab{font-size:10.5px;fill:var(--ink);pointer-events:none;font-weight:600}
+  /* halo: labels sit over saturated fills once color encodes a category, so give
+     each one a surface-colored outline instead of tinting the text itself */
+  .clab{font-size:10.5px;fill:var(--ink);pointer-events:none;font-weight:600;
+    paint-order:stroke;stroke:var(--paper);stroke-width:3.2px;stroke-linejoin:round}
   .cedge{stroke:var(--edge);fill:none;opacity:.16}
   .cnode{cursor:pointer;stroke:var(--paper);stroke-width:1.5;transition:cx .6s cubic-bezier(.4,0,.2,1),cy .6s cubic-bezier(.4,0,.2,1)}
   .cnode.sel{stroke:var(--ink);stroke-width:2.5}
@@ -86,21 +111,32 @@ HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까�
   <div class="eyebrow">KRISS 화학·측정 코퍼스 · Theme map (paper → micro-cluster)</div>
   <h1>테마에서 논문 서사까지, 한 화면에서 줌인</h1>
   <p class="lede">__NPAPERS__편을 <b>__NCLUSTERS__개 micro-cluster</b>로 묶은 주제 지도. 위치 = 주제 유사도,
-  크기 = 논문 수, 색 = 중앙 연도. 얇은 화살표 = 클러스터 간 인용 흐름(과거→현재). 클러스터를
+  원 면적 = 논문 수, <b>색은 아래에서 바꿔 끼울 수 있습니다</b>(분야 / 중앙 연도 / KRISS 비중).
+  얇은 화살표 = 클러스터 간 인용 흐름(과거→현재). 클러스터를
   클릭하면 소속 논문이, 논문을 클릭하면 그 논문의 <b>근거 기반 서사</b>가 열립니다.</p>
-  <div class="toggle" id="toggle" role="tablist">
-    <button data-mode="thematic" class="on">주제 유사도</button>
-    <button data-mode="timeline">시간축 (X=연도)</button>
-    <button data-mode="impact">임팩트 (Y=피인용)</button>
+  <div class="ctrls">
+    <span class="ctrl-lab">배치</span>
+    <div class="toggle" id="toggle" role="tablist">
+      <button data-mode="thematic" class="on">주제 유사도</button>
+      <button data-mode="timeline">시간축 (X=연도)</button>
+      <button data-mode="impact">임팩트 (Y=피인용)</button>
+    </div>
+    <span class="ctrl-lab">색</span>
+    <div class="toggle" id="ctoggle" role="tablist">
+      <button data-cmode="domain" class="on">분야</button>
+      <button data-cmode="year">중앙 연도</button>
+      <button data-cmode="kriss">KRISS 비중</button>
+    </div>
   </div>
-  <div class="legend">
-    <span class="ramp">연도 <i style="background:var(--c0)"></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i> __Y0__→__Y1__</span>
-    <span>원 크기 = 논문 수 · 화살표 = 인용 흐름</span>
-  </div>
+  <div class="legend" id="legend"></div>
   <div class="layout">
     <div class="canvas-wrap"><svg id="viz"></svg></div>
     <div class="panel" id="panel"><p class="empty">← 클러스터를 클릭하세요. 왼쪽 지도의 각 원이 하나의 연구 테마입니다.</p></div>
   </div>
+  <details class="tblwrap">
+    <summary>표로 보기 — 40개 테마 전체 (색으로만 읽지 않아도 되는 대체 경로)</summary>
+    <div id="tbl"></div>
+  </details>
   <p class="foot">클러스터 = bge-m3 임베딩 k-means(__NCLUSTERS__), 라벨은 각 클러스터 대표 논문에 근거해 생성.
   화살표 = 클러스터 간 실제 인용(각 클러스터 상위 흐름만). 논문 클릭 시 OpenAlex 원문 정보로 연결
   (근거 기반 서사는 웹 UI에서 온디맨드 생성). 테마→논문→서사의 계층 줌.</p>
@@ -112,11 +148,36 @@ const CL=D.clusters, DOSS=D.dossiers;
 const cById={}; CL.forEach(c=>cById[c.c]=c);
 const W=760,H=560,pad=56;
 const X=v=>pad+v*(W-2*pad), Y=v=>pad+v*(H-2*pad);
-const smax=Math.max(...CL.map(c=>c.size)), rOf=s=>10+Math.sqrt(s/smax)*30;
+// Area is proportional to paper count: r = R*sqrt(s/smax), no constant term —
+// a constant flattens the ratio (8x papers used to read as 2x radius).
+const smax=Math.max(...CL.map(c=>c.size)), rOf=s=>40*Math.sqrt(s/smax);
 const yMin=Math.min(...CL.map(c=>c.median_year)), yMax=Math.max(...CL.map(c=>c.median_year));
 const ccMax=Math.max(...CL.map(c=>c.tot_cc||1));
-const RAMP=['--c0','--c1','--c2','--c3','--c4'];
-const colOf=y=>`var(${RAMP[Math.min(RAMP.length-1,Math.floor((y-yMin)/(yMax-yMin+.001)*RAMP.length))]})`;
+
+// ---- color: three exclusive modes (one encoding on screen at a time) ----
+// domain = categorical (3 validated slots + neutral 기타); year and kriss = one-hue
+// sequential ramps, binned on quantiles so the bins are actually populated.
+const RAMP=['--c0','--c1','--c2','--c3','--c4'];          // amber, for year
+const BRAMP=['--b0','--b1','--b2','--b3','--b4'];         // blue, for KRISS share
+const DOMS=['화학·분석','측정표준·물리','소재·소자','기타'];
+const DOMVAR={'화학·분석':'--s1','측정표준·물리':'--s2','소재·소자':'--s3','기타':'--s0'};
+function quantileBins(vals,n){          // n-1 cut points at equal counts
+  const s=[...vals].sort((a,b)=>a-b), cuts=[];
+  for(let i=1;i<n;i++) cuts.push(s[Math.floor(i*s.length/n)]);
+  return cuts;
+}
+function binOf(v,cuts){let i=0;while(i<cuts.length&&v>=cuts[i])i++;return i;}
+const yearCuts=quantileBins(CL.map(c=>c.median_year),RAMP.length);
+const krissCuts=quantileBins(CL.map(c=>c.kriss_share||0),BRAMP.length);
+// #color=year / #color=kriss preselects an encoding (used for slide captures)
+const _hm=/color=(domain|year|kriss)/.exec(location.hash||'');
+let CMODE=_hm?_hm[1]:'domain';
+function fillOf(c){
+  if(CMODE==='domain') return `var(${DOMVAR[c.domain]||'--s0'})`;
+  if(CMODE==='year')   return `var(${RAMP[binOf(c.median_year,yearCuts)]})`;
+  return `var(${BRAMP[binOf(c.kriss_share||0,krissCuts)]})`;
+}
+const pct=v=>Math.round((v||0)*100)+'%';
 
 // ---- three layouts: normalized (nx,ny) in [0,1] per cluster ----
 function norm(vals){const lo=Math.min(...vals),hi=Math.max(...vals);return v=>(v-lo)/(hi-lo+1e-9);}
@@ -170,7 +231,12 @@ CL.forEach(c=>{
   const g=document.createElementNS(NS,'g');
   const ci=document.createElementNS(NS,'circle');
   ci.setAttribute('r',rOf(c.size));
-  ci.setAttribute('fill',colOf(c.median_year));ci.setAttribute('class','cnode');
+  ci.setAttribute('fill',fillOf(c));ci.setAttribute('class','cnode');
+  // native tooltip: identity without a click, for the small unlabeled clusters
+  const tt=document.createElementNS(NS,'title');
+  tt.textContent=`${c.label} — 논문 ${c.size}편 · 중앙 ${c.median_year}년`
+    +` · ${c.domain||'미분류'} · KRISS ${pct(c.kriss_share)}`;
+  ci.appendChild(tt);
   ci.setAttribute('tabindex','0');
   ci.addEventListener('click',()=>selectCluster(c.c));
   ci.addEventListener('keydown',e=>{if(e.key==='Enter')selectCluster(c.c);});
@@ -180,7 +246,7 @@ CL.forEach(c=>{
   if(c.size>=230){
     const t=document.createElementNS(NS,'text');
     t.setAttribute('text-anchor','middle');t.setAttribute('class','clab');
-    t.textContent=(c.label||'').slice(0,16);g.appendChild(t);labelEls[c.c]=t;
+    t.textContent=(c.label||'').slice(0,20);g.appendChild(t);labelEls[c.c]=t;
   }
   svg.appendChild(g);
 });
@@ -213,7 +279,46 @@ document.getElementById('toggle').addEventListener('click',ev=>{
   document.querySelectorAll('#toggle button').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');MODE=b.dataset.mode;POS=computeLayout(MODE);positionAll();
 });
-positionAll();
+// color toggle — one encoding at a time; legend follows the mode
+document.getElementById('ctoggle').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  document.querySelectorAll('#ctoggle button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');CMODE=b.dataset.cmode;recolor();
+});
+function recolor(){
+  CL.forEach(c=>nodeEls[c.c].setAttribute('fill',fillOf(c)));
+  renderLegend();renderTable();
+}
+function renderLegend(){
+  const L=document.getElementById('legend');
+  const sizeNote='<span>원 면적 = 논문 수</span>';
+  if(CMODE==='domain'){
+    const present=DOMS.filter(d=>CL.some(c=>c.domain===d));
+    L.innerHTML=present.map(d=>{const n=CL.filter(c=>c.domain===d).length;
+      return `<span class="key"><i style="background:var(${DOMVAR[d]})"></i>${d} (${n})</span>`;}).join('')
+      +sizeNote;
+  }else if(CMODE==='year'){
+    L.innerHTML=`<span class="ramp">중앙 연도 ${RAMP.map(v=>`<i style="background:var(${v})"></i>`).join('')}`
+      +` ${yMin} → ${yMax}</span>`+sizeNote;
+  }else{
+    L.innerHTML=`<span class="ramp">KRISS 논문 비중 ${BRAMP.map(v=>`<i style="background:var(${v})"></i>`).join('')}`
+      +` ${pct(Math.min(...CL.map(c=>c.kriss_share||0)))} → ${pct(Math.max(...CL.map(c=>c.kriss_share||0)))}</span>`
+      +sizeNote;
+  }
+}
+function renderTable(){
+  const rows=[...CL].sort((a,b)=>b.size-a.size).map(c=>
+    `<tr><td><span class="dot" style="background:${fillOf(c)}"></span>${esc(c.label)}</td>`
+    +`<td>${esc(c.domain||'—')}</td><td class="n">${c.size}</td>`
+    +`<td class="n">${c.median_year}</td><td class="n">${pct(c.kriss_share)}</td>`
+    +`<td class="n">${(c.tot_cc||0).toLocaleString()}</td></tr>`).join('');
+  document.getElementById('tbl').innerHTML=
+    `<table class="tbl"><thead><tr><th>테마</th><th>분야</th><th>논문</th>`
+    +`<th>중앙연도</th><th>KRISS</th><th>피인용</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+document.querySelectorAll('#ctoggle button').forEach(b=>
+  b.classList.toggle('on',b.dataset.cmode===CMODE));
+positionAll();renderLegend();renderTable();
 
 function selectCluster(c){
   Object.values(nodeEls).forEach(n=>n.classList.remove('sel'));
@@ -221,7 +326,9 @@ function selectCluster(c){
   const cl=cById[c];
   panel.innerHTML=
     `<div class="plabel">${esc(cl.label)}</div>`+
-    `<div class="pmeta">논문 ${cl.size}편 · 중앙 ${cl.median_year}년 · 핵심어 ${esc((cl.terms||[]).slice(0,4).join(', '))}</div>`+
+    `<div class="pmeta">논문 ${cl.size}편 · 중앙 ${cl.median_year}년 · ${esc(cl.domain||'미분류')}`+
+    ` · KRISS 논문 ${cl.kriss_n||0}편 (${pct(cl.kriss_share)})</div>`+
+    `<div class="pmeta">핵심어 ${esc((cl.terms||[]).slice(0,4).join(', '))}</div>`+
     `<p class="pdesc">${esc(cl.desc||'')}</p>`+
     `<div class="ph">대표 논문 (클릭 → 서사/원문)</div>`+
     cl.top.map(p=>{const has=DOSS[p.id]?'hasdoss':'';
