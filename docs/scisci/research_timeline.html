@@ -1,0 +1,164 @@
+<title>연구 계보 타임라인 — 팀·Disruption 과학</title>
+<style>
+  :root{
+    --paper:#FBFAF7;--ink:#1B2530;--ink2:#5A6675;--muted:#8B96A3;
+    --line:#E4E0D8;--panel:#F3F0EA;--panel-br:#E0DBD1;
+    --spine:#C8792E;--spine-soft:#E7B788;--link:#3F7385;--chip:#EFEAE1;--chip-br:#DED7CB;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --paper:#0F151A;--ink:#E7EDF3;--ink2:#A9B6C2;--muted:#6E7C8A;
+    --line:#232D36;--panel:#141C23;--panel-br:#27323C;
+    --spine:#E0913F;--spine-soft:#7A5628;--link:#79AABC;--chip:#18212A;--chip-br:#2A3540;
+  }}
+  :root[data-theme="light"]{
+    --paper:#FBFAF7;--ink:#1B2530;--ink2:#5A6675;--muted:#8B96A3;--line:#E4E0D8;
+    --panel:#F3F0EA;--panel-br:#E0DBD1;--spine:#C8792E;--spine-soft:#E7B788;
+    --link:#3F7385;--chip:#EFEAE1;--chip-br:#DED7CB;}
+  :root[data-theme="dark"]{
+    --paper:#0F151A;--ink:#E7EDF3;--ink2:#A9B6C2;--muted:#6E7C8A;--line:#232D36;
+    --panel:#141C23;--panel-br:#27323C;--spine:#E0913F;--spine-soft:#7A5628;
+    --link:#79AABC;--chip:#18212A;--chip-br:#2A3540;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:44px 24px 72px}
+  .eyebrow{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+  h1{font-size:clamp(27px,4.4vw,42px);line-height:1.06;letter-spacing:-.022em;
+    margin:.34em 0 .32em;text-wrap:balance;font-weight:770}
+  .lede{font-size:17px;color:var(--ink2);max-width:64ch;margin:0 0 8px}
+  .method{font-size:13px;color:var(--muted);max-width:66ch;
+    border-left:2px solid var(--spine);padding:6px 0 6px 14px;margin:22px 0 8px}
+  .timeline{position:relative;margin-top:30px;padding-left:40px}
+  .timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:34px;
+    width:2px;background:linear-gradient(var(--spine),var(--spine-soft))}
+  .era{position:relative;margin-bottom:14px}
+  .era::before{content:"";position:absolute;left:-34px;top:6px;width:14px;height:14px;
+    border-radius:50%;background:var(--spine);border:3px solid var(--paper);
+    box-shadow:0 0 0 1px var(--spine)}
+  .flowlink{margin:0 0 14px -6px;font-family:ui-monospace,monospace;font-size:11.5px;
+    color:var(--muted);display:flex;align-items:center;gap:8px}
+  .flowbar{height:3px;background:var(--spine-soft);border-radius:2px;display:inline-block}
+  .period{font-family:ui-monospace,"SF Mono",monospace;font-size:12.5px;
+    letter-spacing:.08em;color:var(--spine);font-variant-numeric:tabular-nums}
+  h2{font-size:21px;line-height:1.2;margin:.18em 0 .45em;text-wrap:balance;font-weight:700}
+  .narrative{font-size:15.5px;margin:0 0 14px}
+  .cite{cursor:pointer;color:var(--link);font-family:ui-monospace,monospace;
+    font-size:.78em;vertical-align:.35em;text-decoration:none;padding:0 1px;font-weight:600}
+  .cite:hover{text-decoration:underline}
+  .papers{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+  .chip{font-size:12px;border:1px solid var(--chip-br);background:var(--chip);
+    border-radius:7px;padding:4px 9px;color:var(--ink2);cursor:pointer;
+    max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chip.main{border-color:var(--spine);color:var(--ink)}
+  .chip .yr{font-family:ui-monospace,monospace;color:var(--muted);font-size:11px}
+  .chip:hover{border-color:var(--spine)}
+  .tip{position:fixed;z-index:20;max-width:320px;background:var(--panel);
+    border:1px solid var(--panel-br);border-radius:10px;padding:11px 13px;
+    font-size:13px;line-height:1.4;box-shadow:0 8px 30px rgba(0,0,0,.16);
+    pointer-events:none;opacity:0;transition:opacity .12s}
+  .tip .tt{font-weight:650;color:var(--ink);margin-bottom:3px}
+  .tip .tm{color:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}
+  .foot{margin-top:34px;font-size:12.5px;color:var(--muted);max-width:72ch;
+    border-top:1px solid var(--line);padding-top:16px}
+  a{color:var(--link)}
+  :focus-visible{outline:2px solid var(--spine);outline-offset:2px}
+</style>
+
+
+<style>
+  .sitenav{position:sticky;top:0;z-index:50;display:flex;gap:18px;align-items:center;
+    flex-wrap:wrap;padding:9px 22px;background:var(--paper);border-bottom:1px solid var(--line);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px}
+  .sitenav .brand{font-weight:750;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+  .sitenav nav{display:flex;gap:2px;align-items:center}
+  .sitenav .lab{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted);margin-right:6px}
+  .sitenav a.pill{color:var(--ink2);text-decoration:none;padding:5px 11px;border-radius:8px;
+    border:1px solid transparent}
+  .sitenav a.pill:hover{border-color:var(--panel-br)}
+  .sitenav a.pill.on{background:var(--spine);color:#fff;font-weight:600}
+  .sitenav .sp{flex:1}
+  .sitenav .src{color:var(--muted);font-size:11.5px}
+</style>
+<header class="sitenav"><a class="brand" href="../">CiteSage</a><span class="lab">코퍼스</span><nav><a class="pill on" href="research_timeline.html">Science of Science</a><a class="pill" href="../kriss/cluster_map.html">KRISS 화학·측정</a></nav><span class="lab">보기</span><nav><a class="pill" href="cluster_map.html">테마 지도</a><a class="pill" href="theme_alluvial.html">테마 계보</a><a class="pill" href="knowledge_flow.html">지식 흐름</a><a class="pill" href="knowledge_sankey.html">시대 간 흐름</a><a class="pill on" href="research_timeline.html">연구 타임라인</a><a class="pill" href="flow_dossier.html">논문 서사</a></nav><span class="sp"></span><span class="src">데이터: OpenAlex 공개 서지</span></header><div class="wrap">
+  <div class="eyebrow">Science of Science · Research Timeline</div>
+  <h1>지식은 어떤 단계를 밟아 왔는가</h1>
+  <p class="lede">팀 규모와 <b>disruption</b> 연구의 계보. 시대 구분은 임의가 아니라
+  <b>인용 구조(SPC 중심경로)</b>에서 도출했고, 모든 서술 문장은 실제 논문에 앵커링돼
+  <span class="cite">[W]</span> 칩을 클릭하면 원문으로 갑니다.</p>
+  <p class="method">각 시대 사이의 막대는 그 시대가 이전 시대를 <b>몇 번 인용해 딛고 섰는지</b>를
+  나타냅니다 — 지식 흐름이 실제 인용으로 연결돼 있음을 보여줍니다.</p>
+
+  <div class="timeline" id="tl"></div>
+
+  <p class="foot">데이터: OpenAlex SciSci 코퍼스 32편 서브그래프. 시대 경계 = SPC 중심경로
+  논문 간 연도 간격. 서술은 각 시대 논문·인용에 근거해 생성(gpt-oss:120b), 문장의
+  [W] 표시는 그 주장이 나온 논문. LLM이 시대를 추측하는 방식과 달리 여기선 구조가 시대를 정의합니다.</p>
+</div>
+
+<div class="tip" id="tip"></div>
+<script>
+const D = {"eras": [{"start": 2001, "end": 2008, "title": "Metrics, Teams, and Global Collaboration", "narrative": "The period saw the formalization of individual impact metrics, most notably the introduction of the h‑index [W2128438887] and its refinement through the g‑index theory [W2005706022], providing standardized quantitative tools for evaluating researchers. Parallel to metric development, empirical work documented a rapid shift toward collaborative, often multinational, research teams, revealing increasing dominance of teams [W1965631677], the structural dynamics of international co‑authorship networks [W1964920419], and national patterns in cross‑border collaborations [W1799889357]. These insights were complemented by the discovery of universal citation distribution patterns [W2151866568], enabling more objective cross‑disciplinary impact assessments and reinforcing the centrality of networked, team‑based science.", "anchors": ["W2128438887", "W2005706022", "W2151866568"], "n_build_on": 0, "papers": [{"id": "W2128438887", "t": "An index to quantify an individual's scientific research output", "y": 2005, "c": 11571, "a": ["J. E. Hirsch"], "main": true}, {"id": "W1965631677", "t": "The Increasing Dominance of Teams in Production of Knowledge", "y": 2007, "c": 3639, "a": ["Stefan Wuchty", "Benjamin F. Jones", "Brian Uzzi"], "main": false}, {"id": "W2005706022", "t": "Theory and practise of the g-index", "y": 2006, "c": 2309, "a": ["Leo Egghe"], "main": true}, {"id": "W1964920419", "t": "Network structure, self-organization, and the growth of international collaboration in science", "y": 2005, "c": 1102, "a": ["Caroline S. Wagner", "Loet Leydesdorff"], "main": false}, {"id": "W2151866568", "t": "Universality of citation distributions: Toward an objective measure of scientific impact", "y": 2008, "c": 835, "a": ["Filippo Radicchi", "Santo Fortunato", "Claudio Castellano"], "main": true}, {"id": "W2096523843", "t": "Multi-University Research Teams: Shifting Impact, Geography, and Stratification in Science", "y": 2008, "c": 798, "a": ["Benjamin F. Jones", "Stefan Wuchty", "Brian Uzzi"], "main": false}, {"id": "W2074975096", "t": "Collaborative Research Across Disciplinary and Organizational Boundaries", "y": 2005, "c": 752, "a": ["Jonathon N. Cummings", "Sara Kiesler"], "main": false}, {"id": "W1799889357", "t": "National characteristics in international scientific co-authorship relations", "y": 2001, "c": 727, "a": ["Wolfgang Glänzel"], "main": false}]}, {"start": 2013, "end": 2013, "title": "Equity, Novelty, and Longevity", "narrative": "In 2013 the field expanded bibliometric analysis to address systemic gender gaps, demonstrating persistent worldwide disparities in authorship and citation rates [W2050990045]. Concurrently, researchers quantified how atypical combinations of prior knowledge predict high scientific impact, linking interdisciplinary novelty to citation success [W2066752129], and introduced models that forecast long‑term citation trajectories, enabling assessment of lasting influence beyond early peaks [W2124689612].", "anchors": ["W2124689612"], "n_build_on": 7, "papers": [{"id": "W2050990045", "t": "Bibliometrics: Global gender disparities in science", "y": 2013, "c": 1497, "a": ["Vincent Larivière", "Chaoqun Ni", "Yves Gingras"], "main": false}, {"id": "W2066752129", "t": "Atypical Combinations and Scientific Impact", "y": 2013, "c": 1432, "a": ["Brian Uzzi", "Satyam Mukherjee", "Michael J. Stringer"], "main": false}, {"id": "W2124689612", "t": "Quantifying Long-Term Scientific Impact", "y": 2013, "c": 877, "a": ["Dashun Wang", "Chaoming Song", "Albert-Ĺaszló Barabási"], "main": true}]}, {"start": 2019, "end": 2019, "title": "Citation Metrics and Team Dynamics", "narrative": "In 2019 the field consolidated its theoretical foundations of citation‑based evaluation, clarifying the meaning of citation counts and derived indicators for assessing research quality [W2913788248]. At the same time empirical work revealed how team size shapes scientific contribution, showing that large collaborations tend to develop existing knowledge while small teams are more likely to produce disruptive breakthroughs [W2913773162]. These insights built on earlier scholarship, integrating metric theory with sociological analyses of innovation.", "anchors": ["W2913773162"], "n_build_on": 5, "papers": [{"id": "W2913788248", "t": "Citations, Citation Indicators, and Research Quality: An Overview of Basic Concepts and Theories", "y": 2019, "c": 1212, "a": ["Dag W. Aksnes", "Liv Langfeldt", "Paul Wouters"], "main": false}, {"id": "W2913773162", "t": "Large teams develop and small teams disrupt science and technology", "y": 2019, "c": 1029, "a": ["Lingfei Wu", "Dashun Wang", "James A. Evans"], "main": true}]}, {"start": 2023, "end": 2024, "title": "Maturing Metrics and Declining Disruption", "narrative": "The 2023–2024 period solidified the field’s methodological core by codifying responsible metric use through the Leiden Manifesto, quantifying the field’s expanding influence, and synthesizing decades of citation‑impact research into comprehensive reviews of indicators and drivers of citation counts [W2068452509][W1021000864][W767067438][W2277805675]. Building on earlier work on performance‑based funding and the broader science‑of‑science framework, scholars applied these refined metrics to large‑scale analyses that revealed a systematic decline in the disruptiveness of papers and patents over time [W2094749002][W2793071066][W4313545395]. Concurrently, investigations into the double‑edged sword of recombination highlighted both its capacity to spark breakthroughs and its potential to generate incremental advances, underscoring the nuanced relationship between novelty, citation impact, and innovation dynamics [W1877361684].", "anchors": ["W4313545395", "W4396534991"], "n_build_on": 44, "papers": [{"id": "W1021000864", "t": "The bibliometric analysis of scholarly production: How great is the impact?", "y": 2015, "c": 3033, "a": ["Ole Ellegaard", "Johan Albert Wallin"], "main": false}, {"id": "W2068452509", "t": "Bibliometrics: The Leiden Manifesto for research metrics", "y": 2015, "c": 2686, "a": ["Diana Hicks", "Paul Wouters", "Ludo Waltman"], "main": false}, {"id": "W2793071066", "t": "Science of science", "y": 2018, "c": 1397, "a": ["Santo Fortunato", "Carl T. Bergstrom", "Katy Börner"], "main": false}, {"id": "W767067438", "t": "A review of the literature on citation impact indicators", "y": 2016, "c": 1286, "a": ["Ludo Waltman"], "main": false}, {"id": "W2094749002", "t": "Performance-based university research funding systems", "y": 2011, "c": 1018, "a": ["Diana Hicks"], "main": false}, {"id": "W2277805675", "t": "Factors affecting number of citations: a comprehensive review of the literature", "y": 2016, "c": 906, "a": ["Iman Tahamtan", "Askar Safipour Afshar", "Khadijeh Ahamdzadeh"], "main": false}, {"id": "W4313545395", "t": "Papers and patents are becoming less disruptive over time", "y": 2023, "c": 845, "a": ["Michael Park", "Erin Leahey", "Russell J. Funk"], "main": true}, {"id": "W1877361684", "t": "The double‐edged sword of recombination in breakthrough innovation", "y": 2014, "c": 750, "a": ["Sarah Kaplan", "Keyvan Vakili"], "main": false}, {"id": "W2117269329", "t": "Diversity and network coherence as indicators of interdisciplinarity: case studies in bionanoscience", "y": 2009, "c": 663, "a": ["Ismael Ràfols", "Martin Meyer"], "main": false}, {"id": "W2158550208", "t": "Incentives and creativity: evidence from the academic life sciences", "y": 2011, "c": 661, "a": ["Pierre Azoulay", "Joshua Graff Zivin", "Gustavo Manso"], "main": false}, {"id": "W4250810012", "t": "Bibliometrics and Citation Analysis: From the Science Citation Index to Cybermetrics", "y": 2009, "c": 659, "a": ["Jeppe Nicolaisen"], "main": false}, {"id": "W2130456849", "t": "Team size matters: Collaboration and scientific impact since 1900", "y": 2014, "c": 482, "a": ["Vincent Larivière", "Yves Gingras", "Cassidy R. Sugimoto"], "main": false}, {"id": "W1998116478", "t": "Creativity in scientific teams: Unpacking novelty and impact", "y": 2014, "c": 355, "a": ["You-Na Lee", "John P. Walsh", "Jian Wang"], "main": false}, {"id": "W4396534991", "t": "Unveiling the dynamics of team age structure and its impact on scientific innovation", "y": 2024, "c": 19, "a": ["Alex J. Yang", "Huimin Xu", "Ying Ding"], "main": true}, {"id": "W4327614966", "t": "Effect of the topic-combination novelty on the disruption and impact of scientific articles: Evidence from PubMed", "y": 2023, "c": 18, "a": ["Xuanmin Ruan", "Weiyi Ao", "Dongqing Lyu"], "main": false}, {"id": "W4401373509", "t": "The interaction of inter-organizational diversity and team size, and the scientific impact of papers", "y": 2024, "c": 13, "a": ["Hyoung Sun Yoo", "Ye Lim Jung", "June Young Lee"], "main": false}, {"id": "W4390502838", "t": "Inverted U-Shaped relationship between team size and citation impact: Mediating role of responsibility diffusion", "y": 2024, "c": 9, "a": ["Yetong Gan", "Jialin Liu", "Yixuan Zhao"], "main": false}, {"id": "W4405616180", "t": "Breaking down the relationship between disruption scores and citation counts", "y": 2024, "c": 5, "a": ["Mingtang Li", "Giacomo Livan", "Simone Righi"], "main": false}, {"id": "W3134861680", "t": "Novelty, Disruption, and the Evolution of Scientific Impact.", "y": 2021, "c": 1, "a": ["Yiling Lin", "James A. Evans", "Lingfei Wu"], "main": false}]}], "meta": {"W2094749002": {"t": "Performance-based university research funding systems", "y": 2011, "a": ["Diana Hicks"], "c": 1018}, "W2158550208": {"t": "Incentives and creativity: evidence from the academic life sciences", "y": 2011, "a": ["Pierre Azoulay", "Joshua Graff Zivin", "Gustavo Manso"], "c": 661}, "W4396534991": {"t": "Unveiling the dynamics of team age structure and its impact on scientific innovation", "y": 2024, "a": ["Alex J. Yang", "Huimin Xu", "Ying Ding"], "c": 19}, "W2005706022": {"t": "Theory and practise of the g-index", "y": 2006, "a": ["Leo Egghe"], "c": 2309}, "W1964920419": {"t": "Network structure, self-organization, and the growth of international collaboration in science", "y": 2005, "a": ["Caroline S. Wagner", "Loet Leydesdorff"], "c": 1102}, "W2793071066": {"t": "Science of science", "y": 2018, "a": ["Santo Fortunato", "Carl T. Bergstrom", "Katy Börner"], "c": 1397}, "W2151866568": {"t": "Universality of citation distributions: Toward an objective measure of scientific impact", "y": 2008, "a": ["Filippo Radicchi", "Santo Fortunato", "Claudio Castellano"], "c": 835}, "W1998116478": {"t": "Creativity in scientific teams: Unpacking novelty and impact", "y": 2014, "a": ["You-Na Lee", "John P. Walsh", "Jian Wang"], "c": 355}, "W2913773162": {"t": "Large teams develop and small teams disrupt science and technology", "y": 2019, "a": ["Lingfei Wu", "Dashun Wang", "James A. Evans"], "c": 1029}, "W2130456849": {"t": "Team size matters: Collaboration and scientific impact since 1900", "y": 2014, "a": ["Vincent Larivière", "Yves Gingras", "Cassidy R. Sugimoto"], "c": 482}, "W2277805675": {"t": "Factors affecting number of citations: a comprehensive review of the literature", "y": 2016, "a": ["Iman Tahamtan", "Askar Safipour Afshar", "Khadijeh Ahamdzadeh"], "c": 906}, "W1799889357": {"t": "National characteristics in international scientific co-authorship relations", "y": 2001, "a": ["Wolfgang Glänzel"], "c": 727}, "W767067438": {"t": "A review of the literature on citation impact indicators", "y": 2016, "a": ["Ludo Waltman"], "c": 1286}, "W2117269329": {"t": "Diversity and network coherence as indicators of interdisciplinarity: case studies in bionanoscience", "y": 2009, "a": ["Ismael Ràfols", "Martin Meyer"], "c": 663}, "W4405616180": {"t": "Breaking down the relationship between disruption scores and citation counts", "y": 2024, "a": ["Mingtang Li", "Giacomo Livan", "Simone Righi"], "c": 5}, "W1965631677": {"t": "The Increasing Dominance of Teams in Production of Knowledge", "y": 2007, "a": ["Stefan Wuchty", "Benjamin F. Jones", "Brian Uzzi"], "c": 3639}, "W2074975096": {"t": "Collaborative Research Across Disciplinary and Organizational Boundaries", "y": 2005, "a": ["Jonathon N. Cummings", "Sara Kiesler"], "c": 752}, "W3134861680": {"t": "Novelty, Disruption, and the Evolution of Scientific Impact.", "y": 2021, "a": ["Yiling Lin", "James A. Evans", "Lingfei Wu"], "c": 1}, "W1021000864": {"t": "The bibliometric analysis of scholarly production: How great is the impact?", "y": 2015, "a": ["Ole Ellegaard", "Johan Albert Wallin"], "c": 3033}, "W4313545395": {"t": "Papers and patents are becoming less disruptive over time", "y": 2023, "a": ["Michael Park", "Erin Leahey", "Russell J. Funk"], "c": 845}, "W2128438887": {"t": "An index to quantify an individual's scientific research output", "y": 2005, "a": ["J. E. Hirsch"], "c": 11571}, "W2124689612": {"t": "Quantifying Long-Term Scientific Impact", "y": 2013, "a": ["Dashun Wang", "Chaoming Song", "Albert-Ĺaszló Barabási"], "c": 877}, "W2050990045": {"t": "Bibliometrics: Global gender disparities in science", "y": 2013, "a": ["Vincent Larivière", "Chaoqun Ni", "Yves Gingras"], "c": 1497}, "W4250810012": {"t": "Bibliometrics and Citation Analysis: From the Science Citation Index to Cybermetrics", "y": 2009, "a": ["Jeppe Nicolaisen"], "c": 659}, "W2913788248": {"t": "Citations, Citation Indicators, and Research Quality: An Overview of Basic Concepts and Theories", "y": 2019, "a": ["Dag W. Aksnes", "Liv Langfeldt", "Paul Wouters"], "c": 1212}, "W4327614966": {"t": "Effect of the topic-combination novelty on the disruption and impact of scientific articles: Evidence from PubMed", "y": 2023, "a": ["Xuanmin Ruan", "Weiyi Ao", "Dongqing Lyu"], "c": 18}, "W2096523843": {"t": "Multi-University Research Teams: Shifting Impact, Geography, and Stratification in Science", "y": 2008, "a": ["Benjamin F. Jones", "Stefan Wuchty", "Brian Uzzi"], "c": 798}, "W4390502838": {"t": "Inverted U-Shaped relationship between team size and citation impact: Mediating role of responsibility diffusion", "y": 2024, "a": ["Yetong Gan", "Jialin Liu", "Yixuan Zhao"], "c": 9}, "W2066752129": {"t": "Atypical Combinations and Scientific Impact", "y": 2013, "a": ["Brian Uzzi", "Satyam Mukherjee", "Michael J. Stringer"], "c": 1432}, "W4401373509": {"t": "The interaction of inter-organizational diversity and team size, and the scientific impact of papers", "y": 2024, "a": ["Hyoung Sun Yoo", "Ye Lim Jung", "June Young Lee"], "c": 13}, "W1877361684": {"t": "The double‐edged sword of recombination in breakthrough innovation", "y": 2014, "a": ["Sarah Kaplan", "Keyvan Vakili"], "c": 750}, "W2068452509": {"t": "Bibliometrics: The Leiden Manifesto for research metrics", "y": 2015, "a": ["Diana Hicks", "Paul Wouters", "Ludo Waltman"], "c": 2686}}};
+const tl = document.getElementById('tl');
+const tip = document.getElementById('tip');
+const meta = D.meta;
+
+function chipTitle(id){ const m=meta[id]; return m?`${m.t}`:id; }
+function showTip(el,id){
+  const m=meta[id]; if(!m)return;
+  tip.innerHTML=`<div class="tt">${esc(m.t)}</div>`+
+    `<div class="tm">${esc((m.a||[]).join(', '))} · ${m.y} · 피인용 ${m.c.toLocaleString()}</div>`;
+  const r=el.getBoundingClientRect();
+  tip.style.left=Math.min(r.left, window.innerWidth-340)+'px';
+  tip.style.top=(r.bottom+8)+'px'; tip.style.opacity='1';
+}
+function hideTip(){ tip.style.opacity='0'; }
+function open(id){ window.open('https://openalex.org/'+id,'_blank'); }
+
+D.eras.forEach((e,i)=>{
+  const era=document.createElement('div'); era.className='era';
+  // between-era flow connector
+  if(i>0){
+    const maxb=Math.max(...D.eras.map(x=>x.n_build_on||0),1);
+    const w=8+ (e.n_build_on/maxb)*120;
+    const fl=document.createElement('div'); fl.className='flowlink';
+    fl.innerHTML=`<span class="flowbar" style="width:${w}px"></span> 이전 시대를 ${e.n_build_on}회 인용해 발전`;
+    era.appendChild(fl);
+  }
+  const html=
+    `<div class="period">${e.start}${e.end!==e.start?'–'+e.end:''}</div>`+
+    `<h2>${esc(e.title)}</h2>`+
+    `<p class="narrative">${linkCites(e.narrative)}</p>`+
+    `<div class="papers">`+
+      e.papers.slice(0,10).map(p=>
+        `<span class="chip${p.main?' main':''}" data-id="${p.id}">`+
+        `${p.main?'★ ':''}${esc(trunc(p.t,42))} <span class="yr">${p.y}</span></span>`).join('')+
+    `</div>`;
+  const body=document.createElement('div'); body.innerHTML=html;
+  while(body.firstChild) era.appendChild(body.firstChild);
+  tl.appendChild(era);
+});
+
+// wire chips + cite superscripts
+tl.querySelectorAll('.chip').forEach(c=>{
+  const id=c.dataset.id;
+  c.addEventListener('mouseenter',()=>showTip(c,id));
+  c.addEventListener('mouseleave',hideTip);
+  c.addEventListener('click',()=>open(id));
+});
+tl.querySelectorAll('.cite').forEach(c=>{
+  const id=c.dataset.id;
+  c.addEventListener('mouseenter',()=>showTip(c,id));
+  c.addEventListener('mouseleave',hideTip);
+  c.addEventListener('click',()=>open(id));
+});
+
+function linkCites(txt){
+  return esc(txt||'').replace(/\[(W\d+)\]/g,(m,id)=>
+    meta[id]?`<a class="cite" data-id="${id}" title="${esc(chipTitle(id))}">[${id.slice(0,5)}…]</a>`:m);
+}
+function trunc(s,n){s=s||'';return s.length>n?s.slice(0,n-1)+'…':s;}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+</script>
