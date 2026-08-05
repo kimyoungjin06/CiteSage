@@ -280,6 +280,17 @@ grounded 종합 초안 모드, knowledge_flow 레이아웃 수정, 라이트모�
 질의("KRISS가 기여한 것")는 타분야 논문이 소스에 혼입 — 데모는 도메인 질의로 구성할 것.
 검증 로그: `experiments/kriss_chem_demo/`.
 
+**정적 데모 페이지 + 한국어 질의 (08-05)**: 오프사이트 행사에서 LLM 엔드포인트·GPU가
+없을 수 있어, 검증된 Q&A를 구운 자기완결 HTML(`artifacts/demo_static.html`,
+빌더는 `experiments/kriss_chem_demo/build_static_demo.py`)을 만듦 — 인용 칩 클릭 시
+출처 카드, `#qN` 딥링크, 오프라인 동작. **한국어 질의가 유효함을 확인**: bge-m3가
+다국어라 "인증표준물질의 균질성·안정성 평가" 같은 한국어 질의로도 정확히 검색되고
+답변도 한국어로 나옴 → 데모 8건 중 5건을 한국어로 구성(유기 qNMR, CRM 균질성,
+불확도 MC vs GUM, 임상 LC-MS/MS, CCQM→CMC). 인용 64개 전수 코퍼스 대조, 환각 0.
+부수 발견: 한국어 답변은 같은 내용에 토큰을 ~2배 써서 `max_tokens=1600`에 걸려
+**인용 중간에 잘림** → `SCISCI_MAX_TOKENS`로 오버라이드 가능하게 하고(기본값 불변)
+빌더가 잘린 답변을 거부하도록 함(조용한 절단 금지).
+
 **alluvial KRISS판 (08-05)**: 첫 렌더가 SciSci 라벨을 출력 — 원인은 git에 추적되던
 구 코퍼스의 `alluvial_res05/10.json`을 렌더러가 읽은 것(LESSONS C에 추가). 재생성 후에도
 두 문제: ① 구획(~2011)이 KRISS 연도분포와 안 맞아 55%가 한 시기에 몰림 → 시기당 3~5천 편
