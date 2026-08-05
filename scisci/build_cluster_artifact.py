@@ -83,9 +83,9 @@ HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까�
   :focus-visible{outline:2px solid var(--spine);outline-offset:2px}
 </style>
 <div class="wrap">
-  <div class="eyebrow">Science of Science · Theme map (paper → micro-cluster)</div>
+  <div class="eyebrow">KRISS 화학·측정 코퍼스 · Theme map (paper → micro-cluster)</div>
   <h1>테마에서 논문 서사까지, 한 화면에서 줌인</h1>
-  <p class="lede">8,449편을 <b>40개 micro-cluster</b>로 묶은 주제 지도. 위치 = 주제 유사도,
+  <p class="lede">__NPAPERS__편을 <b>__NCLUSTERS__개 micro-cluster</b>로 묶은 주제 지도. 위치 = 주제 유사도,
   크기 = 논문 수, 색 = 중앙 연도. 얇은 화살표 = 클러스터 간 인용 흐름(과거→현재). 클러스터를
   클릭하면 소속 논문이, 논문을 클릭하면 그 논문의 <b>근거 기반 서사</b>가 열립니다.</p>
   <div class="toggle" id="toggle" role="tablist">
@@ -94,16 +94,16 @@ HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까�
     <button data-mode="impact">임팩트 (Y=피인용)</button>
   </div>
   <div class="legend">
-    <span class="ramp">연도 <i style="background:var(--c0)"></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i> 2010→2022</span>
+    <span class="ramp">연도 <i style="background:var(--c0)"></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i> __Y0__→__Y1__</span>
     <span>원 크기 = 논문 수 · 화살표 = 인용 흐름</span>
   </div>
   <div class="layout">
     <div class="canvas-wrap"><svg id="viz"></svg></div>
     <div class="panel" id="panel"><p class="empty">← 클러스터를 클릭하세요. 왼쪽 지도의 각 원이 하나의 연구 테마입니다.</p></div>
   </div>
-  <p class="foot">클러스터 = bge-m3 임베딩 k-means(40), 라벨은 각 클러스터 대표 논문에 근거해 생성.
-  화살표 = 클러스터 간 실제 인용(각 클러스터 상위 흐름만). 논문 서사(dossier)는 인용 계보 스레드
-  32편에 대해 사전 생성(★ 표시) — 실제 시스템에서는 임의 논문에 온디맨드 생성. 테마→논문→서사의 계층 줌.</p>
+  <p class="foot">클러스터 = bge-m3 임베딩 k-means(__NCLUSTERS__), 라벨은 각 클러스터 대표 논문에 근거해 생성.
+  화살표 = 클러스터 간 실제 인용(각 클러스터 상위 흐름만). 논문 클릭 시 OpenAlex 원문 정보로 연결
+  (근거 기반 서사는 웹 UI에서 온디맨드 생성). 테마→논문→서사의 계층 줌.</p>
 </div>
 <script>
 const D=__DATA__; const NS='http://www.w3.org/2000/svg';
@@ -261,5 +261,13 @@ function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>'
 </script>
 """
 OUT.parent.mkdir(parents=True, exist_ok=True)
-OUT.write_text(HTML.replace("__DATA__", payload))
+_cl = CV["clusters"]
+_years = [c["median_year"] for c in _cl if c.get("median_year")]
+OUT.write_text(
+    HTML.replace("__DATA__", payload)
+    .replace("__NPAPERS__", f"{sum(c.get('size', 0) for c in _cl):,}")
+    .replace("__NCLUSTERS__", str(len(_cl)))
+    .replace("__Y0__", str(min(_years)))
+    .replace("__Y1__", str(max(_years)))
+)
 print(f"wrote {OUT}: {len(CV['clusters'])} clusters, {len(CV['links'])} flows")
