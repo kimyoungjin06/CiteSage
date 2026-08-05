@@ -162,6 +162,11 @@ HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까�
       <button data-all="0" class="on">강한 것만</button>
       <button data-all="1">전체</button>
     </div>
+    <span class="ctrl-lab">범위</span>
+    <div class="toggle" id="ftoggle" role="tablist">
+      <button data-core="0" class="on">전 분야</button>
+      <button data-core="1">기타 제외</button>
+    </div>
   </div>
   <div class="legend" id="legend"></div>
   <div class="layout">
@@ -224,13 +229,24 @@ function norm(vals){const lo=Math.min(...vals),hi=Math.max(...vals);return v=>(v
 const nYear=norm(CL.map(c=>c.median_year));
 const nCC=norm(CL.map(c=>Math.log(1+(c.tot_cc||0))));
 const nMy=norm(CL.map(c=>c.y));
+// '기타' clusters come from the topic backfill and sit far off the semantic map —
+// one of them alone was holding 36% of the canvas width. Filtering them is an
+// explicit, labeled control (never a silent drop) and the rest is renormalized
+// to fill the space.
+let CORE_ONLY=/filter=core/.test(location.hash||'');
+function vis(c){return !CORE_ONLY||c.domain!=='기타';}
 function computeLayout(mode){
-  const P={};
+  const P={}, V=CL.filter(vis);
   if(mode==='thematic'){CL.forEach(c=>P[c.c]=[c.x,c.y]);}
   else if(mode==='timeline'){CL.forEach(c=>P[c.c]=[nYear(c.median_year),nMy(c.y)]);}
   else {CL.forEach(c=>P[c.c]=[nYear(c.median_year),1-nCC(Math.log(1+(c.tot_cc||0)))]);}
-  // overlap resolution in pixel space
-  const keys=CL.map(c=>c.c);
+  // renormalize over the VISIBLE set so it fills the canvas
+  for(const i of [0,1]){
+    const vals=V.map(c=>P[c.c][i]), lo=Math.min(...vals), hi=Math.max(...vals);
+    if(hi-lo>1e-9)V.forEach(c=>P[c.c][i]=(P[c.c][i]-lo)/(hi-lo));
+  }
+  // overlap resolution in pixel space (visible clusters only)
+  const keys=V.map(c=>c.c);
   for(let it=0;it<60;it++){
     for(let a=0;a<keys.length;a++)for(let b=a+1;b<keys.length;b++){
       const A=P[keys[a]],B=P[keys[b]];
@@ -288,15 +304,16 @@ function applyEdgeStyle(){
     const on=edgeVisible(e);
     const rel=FOCUS!=null&&(e.dataset.s==FOCUS||e.dataset.t==FOCUS);
     // focusing a cluster reveals ALL of its links, even weak ones
-    const show=on||rel;
+    const ends=vis(cById[+e.dataset.s])&&vis(cById[+e.dataset.t]);
+    const show=ends&&(on||rel);
     e.style.display=show?'':'none';
     e.style.opacity=FOCUS==null?opOf(+e.dataset.v):(rel?Math.max(.55,opOf(+e.dataset.v)):0.04);
   });
 }
 // nodes
-const nodeEls={}, labelEls={};
+const nodeEls={}, labelEls={}, gEls={};
 CL.forEach(c=>{
-  const g=document.createElementNS(NS,'g');
+  const g=document.createElementNS(NS,'g');gEls[c.c]=g;
   const ci=document.createElementNS(NS,'circle');
   ci.setAttribute('r',rOf(c.size));
   ci.setAttribute('fill',fillOf(c));ci.setAttribute('class','cnode');
@@ -311,11 +328,10 @@ CL.forEach(c=>{
   ci.addEventListener('mouseenter',()=>hi(c.c,true));
   ci.addEventListener('mouseleave',()=>hi(c.c,false));
   g.appendChild(ci);nodeEls[c.c]=ci;
-  if(c.size>=230){
-    const t=document.createElementNS(NS,'text');
-    t.setAttribute('text-anchor','middle');t.setAttribute('class','clab');
-    t.textContent=(c.label||'').slice(0,20);g.appendChild(t);labelEls[c.c]=t;
-  }
+  // every cluster gets a label; placeLabels() decides which ones actually fit
+  const t=document.createElementNS(NS,'text');
+  t.setAttribute('text-anchor','middle');t.setAttribute('class','clab');
+  t.textContent=(c.label||'').slice(0,22);g.appendChild(t);labelEls[c.c]=t;
   svg.appendChild(g);
 });
 function positionAll(){
@@ -330,8 +346,33 @@ function positionAll(){
     const mx=(ax+bx)/2-uy*Math.min(14,d*0.10), my=(ay+by)/2+ux*Math.min(14,d*0.10);
     e.setAttribute('d',`M${ax},${ay} Q${mx},${my} ${bx},${by}`);});
   CL.forEach(c=>{const ci=nodeEls[c.c];ci.setAttribute('cx',px(c.c));ci.setAttribute('cy',py(c.c));
-    const t=labelEls[c.c];if(t){t.setAttribute('x',px(c.c));t.setAttribute('y',py(c.c)+rOf(c.size)+11);}});
+    gEls[c.c].style.display=vis(c)?'':'none';});
+  placeLabels();
   drawAxis();
+}
+// Greedy label placement: biggest clusters pick first, 8 candidate slots around
+// the circle, reject anything that leaves the canvas or hits a placed label.
+// A label with no free slot stays hidden — the tooltip and the table still carry it.
+function placeLabels(){
+  const placed=[];
+  const order=CL.filter(vis).sort((a,b)=>b.size-a.size);
+  CL.forEach(c=>{labelEls[c.c].style.display='none';});
+  order.forEach(c=>{
+    const t=labelEls[c.c];
+    if(!c._lw){t.style.display='';c._lw=t.getComputedTextLength()||60;t.style.display='none';}
+    const w=c._lw, h=11, x=px(c.c), y=py(c.c), r=rOf(c.size), d=r*0.72;
+    const cands=[[0,r+11,'middle'],[0,-(r+5),'middle'],[r+6,4,'start'],[-(r+6),4,'end'],
+                 [d+4,-d,'start'],[-(d+4),-d,'end'],[d+4,d+9,'start'],[-(d+4),d+9,'end']];
+    for(const [dx,dy,anchor] of cands){
+      const cx=x+dx, cy=y+dy;
+      const x0=anchor==='middle'?cx-w/2:(anchor==='start'?cx:cx-w);
+      const box={x0,y0:cy-h,x1:x0+w,y1:cy+3};
+      if(box.x0<3||box.x1>W-3||box.y0<3||box.y1>H-3)continue;
+      if(placed.some(p=>!(box.x1<p.x0||box.x0>p.x1||box.y1<p.y0||box.y0>p.y1)))continue;
+      t.setAttribute('x',cx);t.setAttribute('y',cy);t.setAttribute('text-anchor',anchor);
+      t.style.display='';placed.push(box);return;
+    }
+  });
 }
 function drawAxis(){
   axis.innerHTML='';
@@ -369,18 +410,20 @@ function renderLegend(){
   const sizeNote='<span>원 면적 = 논문 수</span>'
     +`<span>화살표 굵기 = 인용 세기 · ${shown}/${LK.length}개 표시`
     +` (흐름의 ${flowShare(shown)}%)</span>`;
+  const hidden=CL.length-CL.filter(vis).length;
+  const scopeNote=hidden?`<span>기타 ${hidden}개 제외 (표에는 남아 있음)</span>`:'';
   if(CMODE==='domain'){
-    const present=DOMS.filter(d=>CL.some(c=>c.domain===d));
-    L.innerHTML=present.map(d=>{const n=CL.filter(c=>c.domain===d).length;
+    const present=DOMS.filter(d=>CL.filter(vis).some(c=>c.domain===d));
+    L.innerHTML=present.map(d=>{const n=CL.filter(c=>vis(c)&&c.domain===d).length;
       return `<span class="key"><i style="background:var(${DOMVAR[d]})"></i>${d} (${n})</span>`;}).join('')
-      +sizeNote;
+      +sizeNote+scopeNote;
   }else if(CMODE==='year'){
     L.innerHTML=`<span class="ramp">중앙 연도 ${RAMP.map(v=>`<i style="background:var(${v})"></i>`).join('')}`
-      +` ${yMin} → ${yMax}</span>`+sizeNote;
+      +` ${yMin} → ${yMax}</span>`+sizeNote+scopeNote;
   }else{
     L.innerHTML=`<span class="ramp">KRISS 논문 비중 ${BRAMP.map(v=>`<i style="background:var(${v})"></i>`).join('')}`
       +` ${pct(Math.min(...CL.map(c=>c.kriss_share||0)))} → ${pct(Math.max(...CL.map(c=>c.kriss_share||0)))}</span>`
-      +sizeNote;
+      +sizeNote+scopeNote;
   }
 }
 function renderTable(){
@@ -393,6 +436,15 @@ function renderTable(){
     `<table class="tbl"><thead><tr><th>테마</th><th>분야</th><th>논문</th>`
     +`<th>중앙연도</th><th>KRISS</th><th>피인용</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
+// scope filter: drop the backfill '기타' clusters and refit the map
+document.getElementById('ftoggle').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  document.querySelectorAll('#ftoggle button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');CORE_ONLY=b.dataset.core==='1';
+  if(SEL!=null&&!vis(cById[SEL])){SEL=null;FOCUS=null;
+    panel.innerHTML='<p class="empty">← 클러스터를 클릭하세요. 왼쪽 지도의 각 원이 하나의 연구 테마입니다.</p>';}
+  POS=computeLayout(MODE);positionAll();applyEdgeStyle();renderLegend();
+});
 // connection-density toggle
 document.getElementById('etoggle').addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
@@ -423,6 +475,8 @@ function renderMatrix(){
 }
 document.querySelectorAll('#ctoggle button').forEach(b=>
   b.classList.toggle('on',b.dataset.cmode===CMODE));
+document.querySelectorAll('#ftoggle button').forEach(b=>
+  b.classList.toggle('on',(b.dataset.core==='1')===CORE_ONLY));
 positionAll();applyEdgeStyle();renderLegend();renderTable();renderMatrix();
 // #sel=<cluster id> opens with that theme selected (a slide can link the hub)
 const _sm=/sel=(\d+)/.exec(location.hash||'');
