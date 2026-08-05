@@ -92,10 +92,11 @@ def main():
     for cl in clusters:
         papers = "\n".join(f"- {p['t']} ({p['y']})" for p in cl["top"])
         prompt = (f"These are the most representative papers of one research micro-cluster "
-                  f"in the Science of Science literature (terms: {', '.join(cl['terms'])}):\n"
-                  f"{papers}\n\nGive a concise cluster LABEL (3-6 words) and a 1-2 sentence "
-                  f"KOREAN description of what this research theme is about, grounded in these "
-                  f"papers. Do not invent.\n"
+                  f"in a measurement-science / chemistry corpus (KRISS + metrology journals) "
+                  f"(terms: {', '.join(cl['terms'])}):\n"
+                  f"{papers}\n\nGive a concise KOREAN cluster LABEL (한국어, 2-5 단어; 널리 쓰이는 "
+                  f"영문 약어(예: LC-MS, CCQM)는 그대로 허용) and a 1-2 sentence KOREAN description "
+                  f"of what this research theme is about, grounded in these papers. Do not invent.\n"
                   f'Respond ONLY JSON: {{"label":"...","desc":"..."}}')
         try:
             out = llm(prompt)

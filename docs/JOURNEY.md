@@ -280,6 +280,15 @@ grounded 종합 초안 모드, knowledge_flow 레이아웃 수정, 라이트모�
 질의("KRISS가 기여한 것")는 타분야 논문이 소스에 혼입 — 데모는 도메인 질의로 구성할 것.
 검증 로그: `experiments/kriss_chem_demo/`.
 
+**시각화 A/B (08-05)**: 클러스터 지도 좌표 — 현행 MDS(센트로이드 40점) vs
+논문 18,852편 전체 UMAP(cosine, n_neighbors=30) 후 클러스터=멤버 중앙값
+(`experiments/kriss_umap_layout.py`). **UMAP 채택**: 화학(LC-MS/전처리/약물대사)
+대륙과 측정표준(CCQM/BIPM/전압·저항) 대륙이 지리적으로 분리되고, 비관련 백필
+클러스터(대중교통, T11890 유래)가 외딴 섬으로 고립 — 의미 구조가 눈에 보임.
+비용: 원 겹침 소폭 증가(수용). build_cluster_layout.py는 probe 산출물이 있으면
+UMAP 좌표를 쓰도록 오버라이드. 라벨도 한글 강제 프롬프트로 재생성(40/40 성공,
+도메인 서술을 SciSci→측정과학·화학으로 교정).
+
 ---
 
 ## 기각된 것들의 명예의 전당 (negative results)

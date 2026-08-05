@@ -34,6 +34,16 @@ xy = MDS(n_components=2, dissimilarity="precomputed", random_state=42,
 xy -= xy.min(0)
 xy /= (xy.max(0) + 1e-9)
 
+# A/B verdict (experiments/kriss_umap_layout.py): paper-level UMAP medians give
+# clearer semantic neighborhoods than centroid MDS (chemistry/standards regions
+# separate; off-domain backfill isolates). If the probe output exists, it wins.
+UMAP_XY = ROOT / "data" / "viz" / "umap_cluster_xy.json"
+if UMAP_XY.exists():
+    pos = json.load(UMAP_XY.open())
+    for c in range(K):
+        xy[c] = pos[str(c)]
+    print("layout: using UMAP cluster coordinates (paper-level medians)")
+
 # prune links: keep each cluster's top-3 outgoing + top-3 incoming
 links = CL["links"]
 by_out, by_in = {}, {}

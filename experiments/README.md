@@ -20,3 +20,4 @@ to `PYTHONPATH`. Each earned a decision:
 - `viz/alluvial_embonly.json`, `viz/alluvial_kmeans.json` — pre-Leiden clustering backups (kept for the compare above).
 - `viz/alluvial.json` — orphan dup of the res1.0 view (shipped views are `data/viz/alluvial_res05.json` + `_res10.json`).
 - `eval/*_v1_contaminated.jsonl` — the first eval set/results, contaminated by author-homonym papers (the lesson that led to per-paper affiliation verification).
+| `kriss_umap_layout.py` | do paper-level UMAP medians beat centroid MDS for the cluster map? | semantic regions separate + off-domain isolates → **UMAP adopted** (kriss-chem) |
