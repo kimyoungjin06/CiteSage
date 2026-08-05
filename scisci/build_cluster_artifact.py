@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Hierarchical micro-cluster map: themes laid out by similarity, sized by papers,
-colored by era; inter-cluster citation flow as faint arrows. Click a cluster ->
-its papers; click a paper -> its grounded dossier (where available) else OpenAlex.
-The paper->micro-cluster zoom-out, drillable back down to paper narrative."""
+colored by a swappable encoding (domain / median year / KRISS share); inter-cluster
+citation flow as arrows whose width carries strength. Click a cluster -> its papers
+and its strongest links; click a paper -> its grounded dossier else OpenAlex.
+A 4x4 domain flow matrix summarizes what cites what across fields."""
 import json
 from pathlib import Path
 
@@ -11,8 +12,23 @@ CV = json.load((ROOT / "data" / "viz" / "clusters_viz.json").open())
 DOSS = json.load((ROOT / "data" / "viz" / "dossiers.json").open())
 OUT = ROOT / "artifacts" / "cluster_map.html"
 
+# The map draws the PRUNED links (top-3 in/out per cluster) — good for a readable
+# map, wrong for a flow statistic. The domain matrix is therefore computed on the
+# FULL inter-cluster link set from clusters.json, and says so in its footnote.
+FULL = json.load((ROOT / "data" / "viz" / "clusters.json").open())
+DOM_ORDER = ["화학·분석", "측정표준·물리", "소재·소자", "기타"]
+_dom = {c["c"]: (c.get("domain") or "기타") for c in FULL["clusters"]}
+MAT = {a: {b: 0 for b in DOM_ORDER} for a in DOM_ORDER}
+for _l in FULL["links"]:
+    MAT[_dom.get(_l["s"], "기타")][_dom.get(_l["t"], "기타")] += _l["v"]
+_tot = sum(MAT[a][b] for a in DOM_ORDER for b in DOM_ORDER)
+_intra = sum(MAT[a][a] for a in DOM_ORDER)
+
 payload = json.dumps({"clusters": CV["clusters"], "links": CV["links"],
-                      "dossiers": DOSS}, ensure_ascii=False)
+                      "dossiers": DOSS, "matrix": MAT, "domOrder": DOM_ORDER,
+                      "matMeta": {"nLinks": len(FULL["links"]), "total": _tot,
+                                  "intraPct": round(100 * _intra / max(1, _tot))}},
+                     ensure_ascii=False)
 
 HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까지</title>
 <style>
@@ -80,7 +96,7 @@ HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까�
      each one a surface-colored outline instead of tinting the text itself */
   .clab{font-size:10.5px;fill:var(--ink);pointer-events:none;font-weight:600;
     paint-order:stroke;stroke:var(--paper);stroke-width:3.2px;stroke-linejoin:round}
-  .cedge{stroke:var(--edge);fill:none;opacity:.16}
+  .cedge{stroke:var(--edge);fill:none;opacity:.16;stroke-linecap:round}
   .cnode{cursor:pointer;stroke:var(--paper);stroke-width:1.5;transition:cx .6s cubic-bezier(.4,0,.2,1),cy .6s cubic-bezier(.4,0,.2,1)}
   .cnode.sel{stroke:var(--ink);stroke-width:2.5}
   .cedge{transition:opacity .3s,d .6s cubic-bezier(.4,0,.2,1)}
@@ -96,6 +112,20 @@ HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까�
   .paper:hover{border-color:var(--spine)}
   .paper .y{font-family:ui-monospace,monospace;color:var(--muted);font-size:11px;flex:none}
   .paper.hasdoss{border-left:3px solid var(--spine)}
+  .conn{font-size:12.5px;padding:5px 9px;border:1px solid var(--chip-br);background:var(--chip);
+    border-radius:7px;cursor:pointer;margin-bottom:5px;display:flex;justify-content:space-between;gap:8px}
+  .conn:hover{border-color:var(--spine)}
+  .conn .y{font-family:ui-monospace,monospace;color:var(--ink2);font-size:11.5px;
+    font-variant-numeric:tabular-nums;flex:none}
+  .mat{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+  .mat h3{font-size:15px;margin:0 0 3px}
+  .mat p{font-size:12.5px;color:var(--ink2);margin:0 0 10px;max-width:78ch}
+  table.flow{border-collapse:collapse;font-size:12px}
+  table.flow th{color:var(--ink2);font-weight:600;padding:5px 9px;text-align:left;white-space:nowrap}
+  table.flow th.col{text-align:center}
+  table.flow td{padding:6px 9px;text-align:right;font-family:ui-monospace,monospace;
+    font-variant-numeric:tabular-nums;border:2px solid var(--paper);border-radius:3px}
+  table.flow td.diag{font-weight:700}
   .dossbox{margin-top:12px;border-top:1px dashed var(--panel-br);padding-top:12px}
   .dossbox h4{margin:.2em 0 .4em;font-size:14px}
   .narr{font-size:13.5px;line-height:1.6}
@@ -112,7 +142,7 @@ HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까�
   <h1>테마에서 논문 서사까지, 한 화면에서 줌인</h1>
   <p class="lede">__NPAPERS__편을 <b>__NCLUSTERS__개 micro-cluster</b>로 묶은 주제 지도. 위치 = 주제 유사도,
   원 면적 = 논문 수, <b>색은 아래에서 바꿔 끼울 수 있습니다</b>(분야 / 중앙 연도 / KRISS 비중).
-  얇은 화살표 = 클러스터 간 인용 흐름(과거→현재). 클러스터를
+  <b>화살표 굵기 = 인용 세기</b>(과거→현재). 클러스터를
   클릭하면 소속 논문이, 논문을 클릭하면 그 논문의 <b>근거 기반 서사</b>가 열립니다.</p>
   <div class="ctrls">
     <span class="ctrl-lab">배치</span>
@@ -127,11 +157,21 @@ HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까�
       <button data-cmode="year">중앙 연도</button>
       <button data-cmode="kriss">KRISS 비중</button>
     </div>
+    <span class="ctrl-lab">연결</span>
+    <div class="toggle" id="etoggle" role="tablist">
+      <button data-all="0" class="on">강한 것만</button>
+      <button data-all="1">전체</button>
+    </div>
   </div>
   <div class="legend" id="legend"></div>
   <div class="layout">
     <div class="canvas-wrap"><svg id="viz"></svg></div>
     <div class="panel" id="panel"><p class="empty">← 클러스터를 클릭하세요. 왼쪽 지도의 각 원이 하나의 연구 테마입니다.</p></div>
+  </div>
+  <div class="mat">
+    <h3>분야는 서로 얼마나 인용하나</h3>
+    <p id="matnote"></p>
+    <div id="mat"></div>
   </div>
   <details class="tblwrap">
     <summary>표로 보기 — 40개 테마 전체 (색으로만 읽지 않아도 되는 대체 경로)</summary>
@@ -217,14 +257,42 @@ defs.innerHTML=`<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth
 svg.appendChild(defs);
 // axis layer (labels for timeline/impact)
 const axis=document.createElementNS(NS,'g');svg.appendChild(axis);
-// edges
+// ---- edges: width AND opacity carry citation strength ----
+// Flow is heavily skewed (median 48, max 619): drawing 170 identical hairlines
+// hid the hierarchy. Default view keeps the strongest TOP_N (their share of flow
+// is printed in the legend) — the rest are one toggle away, never silently gone.
+const LK=D.links.filter(L=>cById[L.s]&&cById[L.t]).sort((a,b)=>b.v-a.v);
+const vMax=Math.max(...LK.map(L=>L.v)), TOP_N=40;
+let SHOW_ALL=false;
+const wOf=v=>0.5+4.0*Math.sqrt(v/vMax);
+const opOf=v=>0.20+0.50*Math.sqrt(v/vMax);
+const flowShare=n=>{const s=LK.slice(0,n).reduce((a,L)=>a+L.v,0),
+  t=LK.reduce((a,L)=>a+L.v,0);return Math.round(100*s/t);};
 const edgeEls=[];
-D.links.forEach(L=>{
-  if(!cById[L.s]||!cById[L.t])return;
+LK.forEach((L,i)=>{
   const p=document.createElementNS(NS,'path');
   p.setAttribute('class','cedge');p.setAttribute('marker-end','url(#a)');
-  p.dataset.s=L.s;p.dataset.t=L.t;svg.appendChild(p);edgeEls.push(p);
+  p.setAttribute('stroke-width',wOf(L.v));
+  p.dataset.s=L.s;p.dataset.t=L.t;p.dataset.v=L.v;p.dataset.rank=i;
+  const tt=document.createElementNS(NS,'title');
+  tt.textContent=`${cById[L.s].label} → ${cById[L.t].label} · 인용 ${L.v}회`;
+  p.appendChild(tt);
+  svg.appendChild(p);edgeEls.push(p);
 });
+// FOCUS = cluster whose links are isolated right now (hover or selection);
+// SEL = the clicked one, so leaving a hover falls back to it instead of resetting.
+let FOCUS=null, SEL=null;
+function edgeVisible(e){return SHOW_ALL||+e.dataset.rank<TOP_N;}
+function applyEdgeStyle(){
+  edgeEls.forEach(e=>{
+    const on=edgeVisible(e);
+    const rel=FOCUS!=null&&(e.dataset.s==FOCUS||e.dataset.t==FOCUS);
+    // focusing a cluster reveals ALL of its links, even weak ones
+    const show=on||rel;
+    e.style.display=show?'':'none';
+    e.style.opacity=FOCUS==null?opOf(+e.dataset.v):(rel?Math.max(.55,opOf(+e.dataset.v)):0.04);
+  });
+}
 // nodes
 const nodeEls={}, labelEls={};
 CL.forEach(c=>{
@@ -251,9 +319,16 @@ CL.forEach(c=>{
   svg.appendChild(g);
 });
 function positionAll(){
+  // Trim each path to the circle boundaries: center-to-center paths buried both
+  // ends (and the arrowhead) under the bubbles, which is why flow was invisible.
   edgeEls.forEach(e=>{const s=+e.dataset.s,t=+e.dataset.t;
-    const x0=px(s),y0=py(s),x1=px(t),y1=py(t),mx=(x0+x1)/2,my=(y0+y1)/2-18;
-    e.setAttribute('d',`M${x0},${y0} Q${mx},${my} ${x1},${y1}`);});
+    const x0=px(s),y0=py(s),x1=px(t),y1=py(t);
+    const dx=x1-x0,dy=y1-y0,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
+    const gapS=rOf(cById[s].size)+2, gapT=rOf(cById[t].size)+4;
+    if(d<=gapS+gapT+6){e.setAttribute('d','');return;}   // neighbours touching
+    const ax=x0+ux*gapS, ay=y0+uy*gapS, bx=x1-ux*gapT, by=y1-uy*gapT;
+    const mx=(ax+bx)/2-uy*Math.min(14,d*0.10), my=(ay+by)/2+ux*Math.min(14,d*0.10);
+    e.setAttribute('d',`M${ax},${ay} Q${mx},${my} ${bx},${by}`);});
   CL.forEach(c=>{const ci=nodeEls[c.c];ci.setAttribute('cx',px(c.c));ci.setAttribute('cy',py(c.c));
     const t=labelEls[c.c];if(t){t.setAttribute('x',px(c.c));t.setAttribute('y',py(c.c)+rOf(c.size)+11);}});
   drawAxis();
@@ -271,8 +346,7 @@ function drawAxis(){
     yl.setAttribute('class','axnote');yl.textContent='↑ 총 피인용 (임팩트)';axis.appendChild(yl);
   }
 }
-function hi(c,on){edgeEls.forEach(e=>{const rel=(e.dataset.s==c||e.dataset.t==c);
-  e.style.opacity=on?(rel?0.7:0.05):0.16;});}
+function hi(c,on){FOCUS=on?c:(SEL!=null?SEL:null);applyEdgeStyle();}
 // layout toggle
 document.getElementById('toggle').addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
@@ -291,7 +365,10 @@ function recolor(){
 }
 function renderLegend(){
   const L=document.getElementById('legend');
-  const sizeNote='<span>원 면적 = 논문 수</span>';
+  const shown=SHOW_ALL?LK.length:Math.min(TOP_N,LK.length);
+  const sizeNote='<span>원 면적 = 논문 수</span>'
+    +`<span>화살표 굵기 = 인용 세기 · ${shown}/${LK.length}개 표시`
+    +` (흐름의 ${flowShare(shown)}%)</span>`;
   if(CMODE==='domain'){
     const present=DOMS.filter(d=>CL.some(c=>c.domain===d));
     L.innerHTML=present.map(d=>{const n=CL.filter(c=>c.domain===d).length;
@@ -316,25 +393,68 @@ function renderTable(){
     `<table class="tbl"><thead><tr><th>테마</th><th>분야</th><th>논문</th>`
     +`<th>중앙연도</th><th>KRISS</th><th>피인용</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
+// connection-density toggle
+document.getElementById('etoggle').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  document.querySelectorAll('#etoggle button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');SHOW_ALL=b.dataset.all==='1';applyEdgeStyle();renderLegend();
+});
+// ---- domain flow matrix: the 4x4 story the arrows can't tell at a glance ----
+function renderMatrix(){
+  const M=D.matrix, O=D.domOrder, meta=D.matMeta;
+  const vals=O.flatMap(a=>O.map(b=>M[a][b]));
+  const mx=Math.max(...vals);
+  const cell=v=>{ // one-hue sequential; the number is printed, so never color-only
+    const k=Math.min(RAMP.length-1,Math.floor(Math.sqrt(v/mx)*RAMP.length));
+    return `background:var(${RAMP[k]});color:${k>=3?'#fff':'var(--ink)'}`;};
+  const head=`<tr><th></th>`+O.map(b=>`<th class="col">${b} →</th>`).join('')+`</tr>`;
+  const rows=O.map(a=>`<tr><th>${a}</th>`+O.map(b=>
+    `<td class="${a===b?'diag':''}" style="${cell(M[a][b])}">${M[a][b].toLocaleString()}</td>`
+    ).join('')+`</tr>`).join('');
+  document.getElementById('mat').innerHTML=
+    `<table class="flow"><thead>${head}</thead><tbody>${rows}</tbody></table>`;
+  const ch=M['화학·분석']['측정표준·물리']+M['측정표준·물리']['화학·분석'];
+  document.getElementById('matnote').innerHTML=
+    `행 = 인용된 쪽(과거), 열 = 인용한 쪽(현재). 대각선이 같은 분야 내부 흐름입니다 — `
+    +`전체의 <b>${meta.intraPct}%</b>. 특히 <b>화학·분석 ↔ 측정표준·물리</b>는 양방향 합쳐 `
+    +`${ch.toLocaleString()}회로 전체의 <b>${(100*ch/meta.total).toFixed(1)}%</b>뿐입니다 — `
+    +`이 코퍼스 안에서 두 영역은 거의 별개의 인용 세계입니다. `
+    +`(클러스터 간 링크 ${meta.nLinks}개 전체 기준. 지도에는 읽기 좋게 가지치기한 일부만 그려집니다.)`;
+}
 document.querySelectorAll('#ctoggle button').forEach(b=>
   b.classList.toggle('on',b.dataset.cmode===CMODE));
-positionAll();renderLegend();renderTable();
+positionAll();applyEdgeStyle();renderLegend();renderTable();renderMatrix();
+// #sel=<cluster id> opens with that theme selected (a slide can link the hub)
+const _sm=/sel=(\d+)/.exec(location.hash||'');
+if(_sm&&cById[+_sm[1]])selectCluster(+_sm[1]);
 
 function selectCluster(c){
   Object.values(nodeEls).forEach(n=>n.classList.remove('sel'));
   nodeEls[c].classList.add('sel');
+  SEL=c;FOCUS=c;applyEdgeStyle();
   const cl=cById[c];
+  // strongest links of this cluster, as numbers (readable without the colors)
+  const conn=LK.filter(L=>L.s==c||L.t==c).slice(0,5).map(L=>{
+    const other=L.s==c?L.t:L.s, dir=L.s==c?'→':'←';
+    return {id:other,v:L.v,dir,label:cById[other].label};});
+  const connHtml=conn.length?
+    `<div class="ph">가장 강한 연결 (인용 횟수)</div>`+
+    conn.map(x=>`<div class="conn" data-go="${x.id}">`
+      +`<span>${x.dir} ${esc(x.label)}</span><span class="y">${x.v}</span></div>`).join('')
+    :'';
   panel.innerHTML=
     `<div class="plabel">${esc(cl.label)}</div>`+
     `<div class="pmeta">논문 ${cl.size}편 · 중앙 ${cl.median_year}년 · ${esc(cl.domain||'미분류')}`+
     ` · KRISS 논문 ${cl.kriss_n||0}편 (${pct(cl.kriss_share)})</div>`+
     `<div class="pmeta">핵심어 ${esc((cl.terms||[]).slice(0,4).join(', '))}</div>`+
     `<p class="pdesc">${esc(cl.desc||'')}</p>`+
+    connHtml+
     `<div class="ph">대표 논문 (클릭 → 서사/원문)</div>`+
     cl.top.map(p=>{const has=DOSS[p.id]?'hasdoss':'';
       return `<div class="paper ${has}" data-id="${p.id}"><span>${has?'★ ':''}${esc(trunc(p.t,54))}</span>`+
         `<span class="y">${p.y||''}</span></div>`;}).join('');
   panel.querySelectorAll('.paper').forEach(el=>el.addEventListener('click',()=>selectPaper(el.dataset.id,c)));
+  panel.querySelectorAll('.conn').forEach(el=>el.addEventListener('click',()=>selectCluster(+el.dataset.go)));
 }
 function selectPaper(id,fromC){
   const d=DOSS[id];
