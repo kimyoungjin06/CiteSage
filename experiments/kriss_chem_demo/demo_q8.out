@@ -1,0 +1,26 @@
+CCQM 국제 핵심비교(CCQM key comparison)의 결과는 다음과 같은 절차를 통해 각국의 측정능력(Calibration and Measurement Capability, CMC)으로 이어진다:
+
+1. **비교의 목적과 설계**: CCQM 핵심비교는 특정 물질(예: H₂S, SO₂, CO₂, CO 등)의 특정 농도(예: 10 µmol/mol, 100 µmol/mol, 2000 µmol/mol 등)에서 측정 능력을 평가하기 위해 설계된다. 이는 NMIs(국가측정표준기관)가 CMC 신청을 위한 객관적 증거를 제공할 수 있도록 하기 위함이다 [W2048803123], [W2056781363], [W2077385759], [W3176397074], [W2794588514].
+
+2. **기준값(Key Comparison Reference Value, KCRV) 산정**: 참여 기관의 측정 결과를 종합하여 KCRV가 산정되며, 이는 비교의 기준이 된다. 예를 들어, CCQM-K76(SO₂ in N₂)에서는 16개 참여 기관 중 13개가 KCRV 구간 내에 위치하여 일관성을 보였고, 나머지 3개(NIM, SMU, NPLI)는 구간 밖으로 나타났다 [W2056781363].
+
+3. **CMC 신청을 위한 증거 제공**: 각 기관의 측정값이 KCRV와 통계적으로 일치하면, 해당 기관은 해당 측정 능력을 CMC로 신청할 수 있는 근거를 갖게 된다. 예:  
+   - CCQM-K173.1(Na₂CO₃)에서 KRISS의 결과는 KCRV와 잘 일치하여 CMC 주장에 사용 가능함 [W4403252302].  
+   - CCQM-K96.2023.1(K₂Cr₂O₇)에서 VNIIM-UNIIM의 결과도 KCRV와 일치하여 CMC 신청 근거로 활용됨 [W4410372916].  
+   - APMP.QM-S4(CO₂ at 2000 µmol/mol)는 기존 비교(CCQM-K1.b, CCQM-K52)보다 높은 농도 범위에서 CMC를 신청할 수 있도록 지원함 [W2077385759].
+
+4. **CCQM의 승인 및 BIPM-KCDB 등재**: 최종 보고서는 CCQM의 심사 및 승인을 거친 후, BIPM의 KCDB(Key Comparison Database, https://www.bipm.org/kcdb/)에 게재되며, 이는 CIPM MRA(CIPM Mutual Recognition Arrangement) 하에서 국제적으로 인정되는 증거로 활용된다 [W2048803123], [W2056781363], [W4403252302], [W4410372916], [W3176397074].
+
+5. **성과 벤치마킹**: Brewer & Brown(2020)은 CCQM 비교의 성공을 평가하는 메커니즘을 제안하며, 단순히 KCRV 일치 여부를 넘어서 각 실험실의 성과를 정량적으로 평가하는 새로운 접근법을 제시하였다 [W3085409542].
+
+요약하면, CCQM 핵심비교는 **표준화된 물질과 농도에서 NMIs의 측정 결과를 KCRV와 비교**하고, **통계적으로 일치하는 기관은 CMC 신청을 위한 증거로 활용**하며, **CCQM 승인 후 BIPM KCDB에 등재되어 국제적으로 인정**되는 구조로 작동한다.
+
+--- sources ---
+[W2048803123] Final report on international key comparison APMP.QM-K41: 10 µmol/mol hydrogen sulfide in nitrogen (2014) https://openalex.org/W2048803123
+[W2056781363] International comparison CCQM-K76: Sulfur dioxide in nitrogen (2011) https://openalex.org/W2056781363
+[W4403252302] CCQM-K173.1 - Assay of sodium carbonate. Final report (2024) https://openalex.org/W4403252302
+[W2077385759] Final report on international comparison APMP.QM-S4: Carbon dioxide in nitrogen at 2000 µmol/mol (2014) https://openalex.org/W2077385759
+[W4410372916] Final report of CCQM-K96.2023.1: assay of potassium dichromate (2025) https://openalex.org/W4410372916
+[W3176397074] Final report for supplementary comparison APMP.QM-S15: carbon dioxide in nitrogen at 1000 μmol/mol (2021) https://openalex.org/W3176397074
+[W3085409542] Benchmarking the success of CCQM key comparisons for metrology institutes and their stakeholders (2020) https://openalex.org/W3085409542
+[W2794588514] Comparison of measurement capability with 100 μmol/mol of carbon monoxide in nitrogen (2018) https://openalex.org/W2794588514

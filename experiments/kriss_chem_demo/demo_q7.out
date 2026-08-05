@@ -1,0 +1,23 @@
+LC-MS/MS 기반 임상 기준측정법(reference measurement procedure) 개발의 핵심 요소는 다음과 같습니다:
+
+1. **동위원소 희석법(isotope dilution)**: 정확하고 신뢰할 수 있는 정량 분석을 위해 동위원소 표준물질(예: phenylalanine-ring-(¹³C₆))을 내부 표준물질로 사용하는 것이 핵심입니다. 이는 시료 준비 과정에서의 손실 및 이온화 효율 변화를 보정할 수 있어, 측정의 정확도와 재현성을 크게 향상시킵니다 [W2055245512].
+
+2. **간편한 시료 전처리**: 기존 HPLC 방법과 달리 LC-MS/MS 기반 기준법은 일반적으로 별도의 유도화(derivatization) 없이도 분석이 가능하여, 오류 발생 가능성을 줄이고 분석 시간을 단축합니다 [W2055245512].
+
+3. **고선택적 검출**: 다중 반응 모니터링(MRM) 모드를 활용한 LC-MS/MS는 복잡한 생체 시료(예: 혈청) 내에서 목표 분석물의 특이적 검출을 가능하게 하며, 간섭 물질의 영향을 최소화합니다 [W2055245512].
+
+4. **측정 불확실성의 최소화**: 위의 요소들을 통합함으로써, Lee 등(2006)은 혈청 내 페닐알라닌 측정의 확장 불확실성을 약 1.2% (95% 신뢰수준)로 달성했습니다. 이는 기준측정법으로서의 요구사항을 충족하는 수준입니다 [W2055245512].
+
+5. **표준물질을 통한 검증**: 인증된 표준물질 및 중량법(gravimetric value)과의 비교를 통해 방법의 타당성을 입증하는 것이 필수적입니다 [W2055245512].
+
+이러한 요소들은 특히 임상 분야에서 LC-MS/MS 기반 기준측정법을 개발할 때 핵심적으로 고려되어야 하며, [W2055245512]는 이를 구체적인 사례를 통해 명확히 보여줍니다.
+
+--- sources ---
+[W2055245512] Determination of phenylalanine in human serum by isotope dilution liquid chromatography/tandem mass spectrometry (2006) https://openalex.org/W2055245512
+[W2999757868] Current developments in LC-MS for pharmaceutical analysis (2020) https://openalex.org/W2999757868
+[W2011348557] Metabonomics: the use of electrospray mass spectrometry coupled to reversed‐phase liquid chromatography shows potential for the screening of rat urine in drug development (2002) https://openalex.org/W2011348557
+[W1977032270] Liquid Chromatography Tandem-mass Spectrometry (LC-MS/MS) - Technique and Applications in Endocrinology (2007) https://openalex.org/W1977032270
+[W2049133822] Future of Liquid Chromatography–Mass Spectrometry in Metabolic Profiling and Metabolomic Studies for Biomarker Discovery (2007) https://openalex.org/W2049133822
+[W2332901890] Progress of Liquid Chromatography–Mass Spectrometry in Clinical and Forensic Toxicology (2002) https://openalex.org/W2332901890
+[W2127933783] Applications of hyphenated LC-MS techniques in pharmaceutical analysis (2000) https://openalex.org/W2127933783
+[W2806940655] Comprehensive Strategy to Construct In-House Database for Accurate and Batch Identification of Small Molecular Metabolites (2018) https://openalex.org/W2806940655

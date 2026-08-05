@@ -3,9 +3,13 @@
 
 Why: the hackathon showcase runs at an offsite venue where neither the GPU
 retrieval stack nor the LLM endpoint may be reachable. `make serve` needs both;
-this page needs neither — the three validated answers (citations verified, zero
-hallucination) are inlined, citation chips open the source card offline, and
-OpenAlex links work when online.
+this page needs neither — the validated answers (every citation checked against
+the corpus, zero hallucinated) are inlined, citation chips open the source card
+offline, and OpenAlex links work when online. `#q3` in the URL opens question 3.
+
+Regenerating a Q&A: run scisci/ask.py with SCISCI_MAX_TOKENS=4000 (Korean answers
+overrun the 1600 default mid-citation), verify citations exist in the corpus, then
+re-run this builder — it refuses to bake a truncated answer.
 
 Run:  uv run python experiments/kriss_chem_demo/build_static_demo.py
 Out:  artifacts/demo_static.html
@@ -19,9 +23,16 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 OUT = ROOT / "artifacts" / "demo_static.html"
 
+# Display order groups by division interest: 무기 → 가스 → 유기 → CRM 일반 →
+# 불확도 → 임상 → 국제비교 → 기관. Every citation verified present in corpus.
 QUERIES = [
     ("demo_q1.out", "무기 CRM을 동위원소희석 질량분석(ID-MS)으로 인증하는 주요 접근법은?"),
     ("demo_q2.out", "중량법 표준가스 조제의 지배적인 불확도 요인은?"),
+    ("demo_q4.out", "유기 순도 표준물질 평가에서 qNMR과 질량균형법은 어떻게 비교되는가?"),
+    ("demo_q5.out", "인증표준물질의 균질성·안정성 평가는 통계적으로 어떻게 수행되는가?"),
+    ("demo_q6.out", "몬테카를로법(GUM S1)과 GUM 전통적 전파법은 어떻게 다른가?"),
+    ("demo_q7.out", "LC-MS/MS 기반 임상 기준측정법 개발의 핵심 요소는?"),
+    ("demo_q8.out", "CCQM 국제 핵심비교는 어떻게 각국의 측정능력(CMC)으로 이어지는가?"),
     ("demo_q3.out", "KRISS는 온실가스·동위원소비 표준에 어떤 기여를 해왔나?"),
 ]
 
@@ -39,14 +50,58 @@ def parse_out(path):
 
 
 def md_to_html(text):
-    """Minimal renderer for the answer format: **bold**, numbered/bullet lists, [W...] chips."""
-    out, in_list = [], None
+    """Minimal renderer for the answer format: ### headers, **bold**, tables,
+    numbered/bullet lists, [W...] chips. Horizontal rules are dropped (the card
+    already separates sections visually)."""
+    out, in_list, rows = [], None, []
+
+    def close_list():
+        nonlocal in_list
+        if in_list:
+            out.append(f"</{in_list}>")
+            in_list = None
+
+    def flush_table():
+        """Emit a collected markdown table; the divider row (|---|) is skipped."""
+        if not rows:
+            return
+        out.append("<table>")
+        for i, cells in enumerate(rows):
+            tag = "th" if i == 0 else "td"
+            out.append("<tr>" + "".join(f"<{tag}>{c}</{tag}>" for c in cells) + "</tr>")
+        out.append("</table>")
+        rows.clear()
+
+    def chips(m):
+        """One bracket may hold several ids: [W123, W456] -> two chips."""
+        return " ".join(f'<a class="chip" data-w="{w}" href="#">{w}</a>'
+                        for w in re.findall(r"W\d+", m.group(1)))
+
     for raw in text.splitlines():
-        line = html.escape(raw.rstrip())
+        indent = len(raw) - len(raw.lstrip())
+        line = html.escape(raw.strip())
         line = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", line)
-        line = re.sub(r"\[(W\d+)\]", r'<a class="chip" data-w="\1" href="#">\1</a>', line)
+        line = re.sub(r"(?<![\w*])\*([^*\n]+?)\*(?![\w*])", r"<i>\1</i>", line)
+        line = re.sub(r"\[(W\d+(?:\s*,\s*W\d+)*)\]", chips, line)
+
+        if line.strip().startswith("|"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if not all(re.fullmatch(r":?-{2,}:?", c) for c in cells):
+                close_list()
+                rows.append(cells)
+            continue
+        flush_table()
+
+        if re.fullmatch(r"-{3,}", line.strip()):
+            continue
+        m_h = re.match(r"#{2,4}\s+(.*)", line)
+        if m_h:
+            close_list()
+            out.append(f"<h3>{m_h.group(1)}</h3>")
+            continue
+
         m_num = re.match(r"(\d+)\.\s+(.*)", line)
-        m_bul = re.match(r"-\s+(.*)", line)
+        m_bul = re.match(r"[-*]\s+(.*)", line)
         if m_num:
             if in_list != "ol":
                 if in_list: out.append(f"</{in_list}>")
@@ -56,17 +111,24 @@ def md_to_html(text):
             if in_list != "ul":
                 if in_list: out.append(f"</{in_list}>")
                 out.append("<ul>"); in_list = "ul"
-            out.append(f"<li>{m_bul.group(1)}</li>")
+            cls = ' class="sub"' if indent >= 2 else ""
+            out.append(f"<li{cls}>{m_bul.group(1)}</li>")
         elif line.strip():
-            if in_list: out.append(f"</{in_list}>"); in_list = None
+            close_list()
             out.append(f"<p>{line}</p>")
-    if in_list: out.append(f"</{in_list}>")
+    flush_table()
+    close_list()
     return "\n".join(out)
 
 
 data = []
 for fn, q in QUERIES:
     body, sources = parse_out(HERE / fn)
+    # A truncated generation (max_tokens exhausted) must never ship silently into
+    # a demo page — it ends mid-word or mid-citation.
+    if re.search(r"\[W\d*$", body) or not re.search(r"[.!?。\]]\s*$", body):
+        raise SystemExit(f"{fn}: answer looks truncated — re-run with a larger "
+                         f"SCISCI_MAX_TOKENS.\n  tail: ...{body[-70:]!r}")
     data.append({"q": q, "answer_html": md_to_html(body), "sources": sources})
 
 payload = json.dumps(data, ensure_ascii=False)
@@ -91,6 +153,12 @@ HTML = r"""<!doctype html><meta charset="utf-8">
   .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
   .card h2{font-size:16px;margin:0 0 10px;color:var(--ink)}
   .answer p{margin:0 0 10px}.answer li{margin:0 0 8px}
+  .answer h3{font-size:14.5px;margin:18px 0 8px;color:var(--spine)}
+  .answer li.sub{margin-left:14px;list-style:'– ';color:var(--ink2)}
+  .answer table{border-collapse:collapse;width:100%;margin:0 0 14px;font-size:13.5px}
+  .answer th,.answer td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  .answer th{background:var(--panel);font-weight:600}
+  .answer{max-height:none}
   .chip{display:inline-block;background:var(--chip);border:1px solid var(--chip-br);
     border-radius:7px;padding:0 6px;font-family:ui-monospace,Menlo,monospace;font-size:12px;
     color:var(--ink2);text-decoration:none}
@@ -108,7 +176,7 @@ HTML = r"""<!doctype html><meta charset="utf-8">
 <div class="wrap">
   <div class="eyebrow">KRISS 화학·측정 코퍼스 18,852편 · citation-grounded assistant</div>
   <h1>CiteSage 화학본부판 — 인용에 근거한 답변</h1>
-  <p class="lede">아래는 이 코퍼스에서 <b>실제로 실행·검증된 질의 3건</b>입니다(모든 인용의
+  <p class="lede">아래는 이 코퍼스에서 <b>실제로 실행·검증된 질의 __NQ__건</b>입니다(모든 인용의
   실재 확인 완료). 답변 속 <span class="chip">W…</span> 칩을 클릭하면 근거 논문이 열립니다.
   질문을 자유롭게 던지는 라이브 버전은 웹 UI(<code>make serve</code>)에서 동작합니다.</p>
   <div class="qs" id="qs"></div>
@@ -138,11 +206,15 @@ function render(i,hotW){
   ans.querySelectorAll('.chip').forEach(c=>c.classList.toggle('hot',c.dataset.w===hotW));
 }
 D.forEach((d,i)=>{const b=document.createElement('button');b.textContent='Q'+(i+1)+'. '+d.q;
-  b.onclick=()=>render(i);qs.appendChild(b);});
-render(0);
+  b.onclick=()=>{location.hash='q'+(i+1);render(i);};qs.appendChild(b);});
+// #q3 in the URL opens that question — lets a slide/bookmark jump straight to one.
+function fromHash(){const m=/^#q(\d+)$/.exec(location.hash);
+  return m&&D[+m[1]-1]?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>render(fromHash()));
+render(fromHash());
 </script>
 """
 
-OUT.write_text(HTML.replace("__DATA__", payload))
+OUT.write_text(HTML.replace("__DATA__", payload).replace("__NQ__", str(len(data))))
 print(f"wrote {OUT} ({len(data)} queries, "
       f"{sum(len(d['sources']) for d in data)} sources)")

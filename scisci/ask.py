@@ -342,7 +342,9 @@ def generate(query, context, model_name):
             {"role": "user", "content": user},
         ],
         "temperature": 0.2,
-        "max_tokens": 1600,
+        # Korean answers spend ~2x the tokens of English for the same content and
+        # hit the 1600 ceiling mid-citation; override per run, default unchanged.
+        "max_tokens": int(os.environ.get("SCISCI_MAX_TOKENS", "1600")),
     }).encode()
     req = urllib.request.Request(
         f"{LLM_BASE}/chat/completions", data=body,

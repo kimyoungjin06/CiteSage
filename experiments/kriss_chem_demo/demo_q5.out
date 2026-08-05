@@ -1,0 +1,60 @@
+인증표준물질(CRM)의 **균질성**(homogeneity)과 **안정성**(stability) 평가는 통계적으로 다음과 같은 절차와 방법으로 수행된다:
+
+---
+
+### 1. **균질성 평가**(Homogeneity Evaluation)
+
+- **목적**: CRM 내부(Within-bottle) 및 병 간(Between-bottles)에서 분석물질의 농도 분포가 균일한지를 통계적으로 검증하는 것.
+- **표준 절차**:  
+  - ISO 13528의 부속서 B를 준용하여 수행 [W1986709016].  
+  - 일반적으로 무작위로 선정된 여러 병에서 표본을 채취하고, 반복 측정을 통해 분산을 추정.  
+  - **분산분석**(ANOVA) 또는 **t-검정**, **F-검정** 등을 이용해 병 간 및 병 내 변동성을 평가.  
+  - 균질성은 측정값의 변동이 인증 불확도에 비해 유의미하게 크지 않음을 확인함으로써 판단.
+
+- **사례**:  
+  - KRISS CRM 109-03-SSD(토양)는 ISO 13528 부속서 B를 준용해 균질성을 평가 [W1986709016].  
+  - NMIJ CRM 7204-a(해수)는 ICP-MS/MS를 이용해 균질성을 조사 [W4200086800].
+
+---
+
+### 2. **안정성 평가**(Stability Evaluation)
+
+- **목적**: CRM이 저장 조건 하에서 시간에 따라 성분이 변하지 않는지를 평가.
+- **방법**:  
+  - **즉시 분석**(t=0)과 **장기 저장 후 분석**(t>0)을 비교.  
+  - **가속 노화 시험**(accelerated aging test) 또는 **실온/냉장 보관 시계열 분석** 수행.  
+  - 통계적으로는 **회귀분석**, **t-검정**, 또는 **방향성 없는 편차 검정**(e.g., F-test)을 통해 안정성을 평가.
+
+- **사례**:  
+  - Chinese cabbage CRM의 농약 잔류물질 안정성은 시간에 따른 농도 변화를 추적하여 평가 [W1987252823].  
+  - NMIJ CRM 7204-a는 안정성도 ICP-MS/MS로 조사하였고, 측정 불확도에 포함됨 [W4200086800].
+
+---
+
+### 3. **통계적 통합 및 불확도 산정**
+
+- 균질성 및 안정성 평가에서 얻은 표준편차는 최종 **합성 불확도**(combined uncertainty)에 포함됨.  
+  - 예: NMIJ CRM 7204-a의 합성 불확도는 균질성, 안정성, 반복성, 방법 간 분산, 교정 표준의 불확도 등 5요소의 제곱평균제곱근(RMS)으로 산정 [W4200086800].  
+  - NIST SRM 1508a 재인증 시에도 여러 방법의 결과를 가중평균하고, 불확도는 다양한 기여요인(Rukhin 등 [W2058341019])을 고려.
+
+---
+
+### 요약
+
+| 항목 | 평가 방법 | 표준/근거 |
+|------|-------------|-----------|
+| **균질성** | 병 간/병 내 분산 분석 (ANOVA, t-test 등), ISO 13528 부속서 B | [W1986709016], [W4200086800] |
+| **안정성** | 시계열 분석, 가속 노화, t-test 또는 회귀분석 | [W1987252823], [W4200086800] |
+| **불확도 통합** | RMS 기반 합성 불확도 산정 | [W4200086800], [W2058341019] |
+
+이러한 통계적 접근은 CRM의 신뢰성과 측정 결과의 **측정 불확도 추적 가능성**(traceability)을 보장하는 핵심 요소이다.
+
+--- sources ---
+[W1986709016] Development of soil certified reference material for determination of the hazardous elements (2010) https://openalex.org/W1986709016
+[W4200086800] Development and Co-Validation of a Certified Reference Material (NMIJ CRM 7204-A) for the Analysis of Trace Elements in Seawater Sample (2021) https://openalex.org/W4200086800
+[W2057006164] Compatibility verification of certified reference materials and user measurements (2013) https://openalex.org/W2057006164
+[W1987252823] Stability Monitoring of Pesticide Residues in a Chinese Cabbage Certified Reference Material (2011) https://openalex.org/W1987252823
+[W2058341019] An application of combining results from multiple methods—statistical evaluation of uncertainty for NIST SRM 1508a (2006) https://openalex.org/W2058341019
+[W4284972321] Development of Certified Reference Material for Amino Acids in Dried Blood Spots and Accuracy Assessment of Disc Sampling (2022) https://openalex.org/W4284972321
+[W1990809426] Results of round robin test for specific surface area (2011) https://openalex.org/W1990809426
+[W2257457937] Bias detection and certified reference materials for random measurands (2015) https://openalex.org/W2257457937
