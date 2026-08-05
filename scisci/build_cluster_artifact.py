@@ -99,6 +99,13 @@ HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까�
   .cedge{stroke:var(--edge);fill:none;opacity:.16;stroke-linecap:round}
   .cnode{cursor:pointer;stroke:var(--paper);stroke-width:1.5;transition:cx .6s cubic-bezier(.4,0,.2,1),cy .6s cubic-bezier(.4,0,.2,1)}
   .cnode.sel{stroke:var(--ink);stroke-width:2.5}
+  .cnode.nb{stroke:var(--spine);stroke-width:2.5}
+  .cnode.dim{opacity:.15}
+  .cnode{transition:opacity .25s,cx .6s cubic-bezier(.4,0,.2,1),cy .6s cubic-bezier(.4,0,.2,1)}
+  .clab.hot{font-weight:800}
+  .zoomto{color:var(--link);cursor:pointer;text-transform:none;letter-spacing:0}
+  .zoomto:hover{text-decoration:underline}
+  #ztoggle button{min-width:34px;font-size:14px;line-height:1}
   .cedge{transition:opacity .3s,d .6s cubic-bezier(.4,0,.2,1)}
   @media (prefers-reduced-motion:reduce){.cnode,.cedge{transition:none}}
   .panel{border:1px solid var(--panel-br);background:var(--panel);border-radius:12px;
@@ -162,6 +169,12 @@ HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까�
       <button data-all="0" class="on">강한 것만</button>
       <button data-all="1">전체</button>
     </div>
+    <span class="ctrl-lab">보기</span>
+    <div class="toggle" id="ztoggle">
+      <button data-z="out" title="축소">−</button>
+      <button data-z="in" title="확대">+</button>
+      <button data-z="reset">전체</button>
+    </div>
     <span class="ctrl-lab">범위</span>
     <div class="toggle" id="ftoggle" role="tablist">
       <button data-core="0" class="on">전 분야</button>
@@ -195,7 +208,7 @@ const W=760,H=560,pad=56;
 const X=v=>pad+v*(W-2*pad), Y=v=>pad+v*(H-2*pad);
 // Area is proportional to paper count: r = R*sqrt(s/smax), no constant term —
 // a constant flattens the ratio (8x papers used to read as 2x radius).
-const smax=Math.max(...CL.map(c=>c.size)), rOf=s=>40*Math.sqrt(s/smax);
+const smax=Math.max(...CL.map(c=>c.size)), rOf=s=>29*Math.sqrt(s/smax);
 const yMin=Math.min(...CL.map(c=>c.median_year)), yMax=Math.max(...CL.map(c=>c.median_year));
 const ccMax=Math.max(...CL.map(c=>c.tot_cc||1));
 
@@ -252,7 +265,7 @@ function computeLayout(mode){
       const A=P[keys[a]],B=P[keys[b]];
       const ax=X(A[0]),ay=Y(A[1]),bx=X(B[0]),by=Y(B[1]);
       const dx=ax-bx,dy=ay-by,dist=Math.hypot(dx,dy)||1;
-      const need=rOf(cById[keys[a]].size)+rOf(cById[keys[b]].size)+6;
+      const need=rOf(cById[keys[a]].size)+rOf(cById[keys[b]].size)+17;
       if(dist<need){const push=(need-dist)/2/dist;
         A[0]+=dx*push/(W-2*pad);A[1]+=dy*push/(H-2*pad);
         B[0]-=dx*push/(W-2*pad);B[1]-=dy*push/(H-2*pad);
@@ -273,6 +286,13 @@ defs.innerHTML=`<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth
 svg.appendChild(defs);
 // axis layer (labels for timeline/impact)
 const axis=document.createElementNS(NS,'g');svg.appendChild(axis);
+// scene = everything the zoom transform applies to; labels live OUTSIDE it so they
+// keep a constant screen size — zooming in then frees room and reveals more of them.
+const scene=document.createElementNS(NS,'g');svg.appendChild(scene);
+const gEdges=document.createElementNS(NS,'g');scene.appendChild(gEdges);
+const gNodes=document.createElementNS(NS,'g');scene.appendChild(gNodes);
+const gFocus=document.createElementNS(NS,'g');scene.appendChild(gFocus); // edges raised on focus
+const gLabels=document.createElementNS(NS,'g');svg.appendChild(gLabels);
 // ---- edges: width AND opacity carry citation strength ----
 // Flow is heavily skewed (median 48, max 619): drawing 170 identical hairlines
 // hid the hierarchy. Default view keeps the strongest TOP_N (their share of flow
@@ -293,7 +313,7 @@ LK.forEach((L,i)=>{
   const tt=document.createElementNS(NS,'title');
   tt.textContent=`${cById[L.s].label} → ${cById[L.t].label} · 인용 ${L.v}회`;
   p.appendChild(tt);
-  svg.appendChild(p);edgeEls.push(p);
+  gEdges.appendChild(p);edgeEls.push(p);
 });
 // FOCUS = cluster whose links are isolated right now (hover or selection);
 // SEL = the clicked one, so leaving a hover falls back to it instead of resetting.
@@ -331,9 +351,71 @@ CL.forEach(c=>{
   // every cluster gets a label; placeLabels() decides which ones actually fit
   const t=document.createElementNS(NS,'text');
   t.setAttribute('text-anchor','middle');t.setAttribute('class','clab');
-  t.textContent=(c.label||'').slice(0,22);g.appendChild(t);labelEls[c.c]=t;
-  svg.appendChild(g);
+  t.textContent=(c.label||'').slice(0,22);gLabels.appendChild(t);labelEls[c.c]=t;
+  gNodes.appendChild(g);
 });
+// ---- zoom / pan ----
+let Z={k:1,tx:0,ty:0};
+const sx=c=>px(c)*Z.k+Z.tx, sy=c=>py(c)*Z.k+Z.ty;   // screen coords of a cluster
+function applyZoom(){
+  scene.setAttribute('transform',`translate(${Z.tx},${Z.ty}) scale(${Z.k})`);
+  placeLabels();
+}
+function clampZoom(){
+  Z.k=Math.max(1,Math.min(6,Z.k));
+  const margin=60;                       // keep the scene overlapping the viewport
+  Z.tx=Math.min(margin,Math.max(W-W*Z.k-margin,Z.tx));
+  Z.ty=Math.min(margin,Math.max(H-H*Z.k-margin,Z.ty));
+}
+function zoomAt(px_,py_,factor){
+  const k0=Z.k;Z.k*=factor;clampZoom();
+  const r=Z.k/k0;Z.tx=px_-(px_-Z.tx)*r;Z.ty=py_-(py_-Z.ty)*r;clampZoom();applyZoom();
+}
+function zoomReset(){Z={k:1,tx:0,ty:0};applyZoom();}
+function zoomTo(c,k){                    // centre a cluster at scale k
+  Z.k=k;clampZoom();
+  Z.tx=W/2-px(c)*Z.k;Z.ty=H/2-py(c)*Z.k;clampZoom();applyZoom();
+}
+function svgPoint(ev){
+  const r=svg.getBoundingClientRect();
+  return [(ev.clientX-r.left)/r.width*W,(ev.clientY-r.top)/r.height*H];
+}
+svg.addEventListener('wheel',ev=>{ev.preventDefault();
+  const [mx,my]=svgPoint(ev);zoomAt(mx,my,ev.deltaY<0?1.18:1/1.18);},{passive:false});
+let drag=null;
+svg.addEventListener('pointerdown',ev=>{if(ev.target.classList.contains('cnode'))return;
+  drag={x:ev.clientX,y:ev.clientY,tx:Z.tx,ty:Z.ty};svg.style.cursor='grabbing';});
+svg.addEventListener('pointermove',ev=>{if(!drag)return;
+  const r=svg.getBoundingClientRect();
+  Z.tx=drag.tx+(ev.clientX-drag.x)/r.width*W;Z.ty=drag.ty+(ev.clientY-drag.y)/r.height*H;
+  clampZoom();applyZoom();});
+addEventListener('pointerup',()=>{drag=null;svg.style.cursor='';});
+
+// neighbours of the selected cluster, with their strongest link value
+function neighbours(c){
+  const m=new Map();
+  LK.forEach(L=>{if(L.s==c||L.t==c){const o=L.s==c?L.t:L.s;
+    if(!m.has(o)||m.get(o)<L.v)m.set(o,L.v);}});
+  return m;
+}
+let NBRS=new Map();
+// Selection emphasis: the picked node comes forward, its neighbours keep their
+// colour and get a ring, everything else recedes — so "who is connected" reads
+// from the nodes, not only from the arrows.
+function applyEmphasis(){
+  CL.forEach(c=>{
+    const el=nodeEls[c.c];
+    el.classList.toggle('sel',SEL===c.c);
+    el.classList.toggle('nb',SEL!=null&&NBRS.has(c.c));
+    el.classList.toggle('dim',SEL!=null&&SEL!==c.c&&!NBRS.has(c.c));
+  });
+  if(SEL!=null)gNodes.appendChild(gEls[SEL]);      // raise the selected node
+  // raise the selected cluster's edges above the nodes so they are never covered
+  edgeEls.forEach(e=>{
+    const rel=SEL!=null&&(e.dataset.s==SEL||e.dataset.t==SEL);
+    (rel?gFocus:gEdges).appendChild(e);
+  });
+}
 function positionAll(){
   // Trim each path to the circle boundaries: center-to-center paths buried both
   // ends (and the arrowhead) under the bubbles, which is why flow was invisible.
@@ -355,12 +437,18 @@ function positionAll(){
 // A label with no free slot stays hidden — the tooltip and the table still carry it.
 function placeLabels(){
   const placed=[];
-  const order=CL.filter(vis).sort((a,b)=>b.size-a.size);
-  CL.forEach(c=>{labelEls[c.c].style.display='none';});
+  // With a selection, only the selected cluster and its neighbours are labelled —
+  // that IS the highlight. Otherwise: biggest first.
+  let order=CL.filter(vis);
+  if(SEL!=null)order=order.filter(c=>c.c===SEL||NBRS.has(c.c))
+    .sort((a,b)=>(a.c===SEL?1e9:NBRS.get(a.c)||0)<(b.c===SEL?1e9:NBRS.get(b.c)||0)?1:-1);
+  else order=order.sort((a,b)=>b.size-a.size);
+  CL.forEach(c=>{labelEls[c.c].style.display='none';
+    labelEls[c.c].classList.toggle('hot',SEL!=null&&(c.c===SEL||NBRS.has(c.c)));});
   order.forEach(c=>{
     const t=labelEls[c.c];
     if(!c._lw){t.style.display='';c._lw=t.getComputedTextLength()||60;t.style.display='none';}
-    const w=c._lw, h=11, x=px(c.c), y=py(c.c), r=rOf(c.size), d=r*0.72;
+    const w=c._lw, h=11, x=sx(c.c), y=sy(c.c), r=rOf(c.size)*Z.k, d=r*0.72;
     const cands=[[0,r+11,'middle'],[0,-(r+5),'middle'],[r+6,4,'start'],[-(r+6),4,'end'],
                  [d+4,-d,'start'],[-(d+4),-d,'end'],[d+4,d+9,'start'],[-(d+4),d+9,'end']];
     for(const [dx,dy,anchor] of cands){
@@ -436,6 +524,15 @@ function renderTable(){
     `<table class="tbl"><thead><tr><th>테마</th><th>분야</th><th>논문</th>`
     +`<th>중앙연도</th><th>KRISS</th><th>피인용</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
+document.getElementById('ztoggle').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.z==='reset'){clearSel();zoomReset();}
+  else zoomAt(W/2,H/2,b.dataset.z==='in'?1.4:1/1.4);
+});
+function clearSel(){SEL=null;FOCUS=null;NBRS=new Map();applyEmphasis();applyEdgeStyle();
+  placeLabels();
+  panel.innerHTML='<p class="empty">← 클러스터를 클릭하세요. 왼쪽 지도의 각 원이 하나의 연구 테마입니다.</p>';}
+svg.addEventListener('click',ev=>{if(!ev.target.classList.contains('cnode')&&SEL!=null&&!drag)clearSel();});
 // scope filter: drop the backfill '기타' clusters and refit the map
 document.getElementById('ftoggle').addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
@@ -485,17 +582,18 @@ if(_sm&&cById[+_sm[1]])selectCluster(+_sm[1]);
 function selectCluster(c){
   Object.values(nodeEls).forEach(n=>n.classList.remove('sel'));
   nodeEls[c].classList.add('sel');
-  SEL=c;FOCUS=c;applyEdgeStyle();
+  SEL=c;FOCUS=c;NBRS=neighbours(c);applyEmphasis();applyEdgeStyle();placeLabels();
   const cl=cById[c];
   // strongest links of this cluster, as numbers (readable without the colors)
   const conn=LK.filter(L=>L.s==c||L.t==c).slice(0,5).map(L=>{
     const other=L.s==c?L.t:L.s, dir=L.s==c?'→':'←';
     return {id:other,v:L.v,dir,label:cById[other].label};});
-  const connHtml=conn.length?
+  const connHtml=`<div class="ph">이 테마 <span class="zoomto" id="zt">확대해서 보기 →</span></div>`
+    +(conn.length?
     `<div class="ph">가장 강한 연결 (인용 횟수)</div>`+
     conn.map(x=>`<div class="conn" data-go="${x.id}">`
       +`<span>${x.dir} ${esc(x.label)}</span><span class="y">${x.v}</span></div>`).join('')
-    :'';
+    :'');
   panel.innerHTML=
     `<div class="plabel">${esc(cl.label)}</div>`+
     `<div class="pmeta">논문 ${cl.size}편 · 중앙 ${cl.median_year}년 · ${esc(cl.domain||'미분류')}`+
@@ -509,6 +607,7 @@ function selectCluster(c){
         `<span class="y">${p.y||''}</span></div>`;}).join('');
   panel.querySelectorAll('.paper').forEach(el=>el.addEventListener('click',()=>selectPaper(el.dataset.id,c)));
   panel.querySelectorAll('.conn').forEach(el=>el.addEventListener('click',()=>selectCluster(+el.dataset.go)));
+  const zt=document.getElementById('zt');if(zt)zt.addEventListener('click',()=>zoomTo(c,2.4));
 }
 function selectPaper(id,fromC){
   const d=DOSS[id];
