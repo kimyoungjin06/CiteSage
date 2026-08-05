@@ -34,6 +34,16 @@ xy = MDS(n_components=2, dissimilarity="precomputed", random_state=42,
 xy -= xy.min(0)
 xy /= (xy.max(0) + 1e-9)
 
+# A/B verdict (experiments/kriss_umap_layout.py): paper-level UMAP medians give
+# clearer semantic neighborhoods than centroid MDS (chemistry/standards regions
+# separate; off-domain backfill isolates). If the probe output exists, it wins.
+UMAP_XY = ROOT / "data" / "viz" / "umap_cluster_xy.json"
+if UMAP_XY.exists():
+    pos = json.load(UMAP_XY.open())
+    for c in range(K):
+        xy[c] = pos[str(c)]
+    print("layout: using UMAP cluster coordinates (paper-level medians)")
+
 # prune links: keep each cluster's top-3 outgoing + top-3 incoming
 links = CL["links"]
 by_out, by_in = {}, {}
@@ -48,16 +58,26 @@ for c in range(K):
         keep.add((L["s"], L["t"]))
 pruned = [L for L in links if (L["s"], L["t"]) in keep]
 
-# per-cluster total citations (for the "impact" layout axis)
+# per-cluster total citations (for the "impact" layout axis) and recency
+# (fraction of the cluster's papers published 2020+). The KRISS instance uses an
+# institutional share here; this corpus has only 2.8% seed-author papers, so that
+# metric would be all-zero — recency is the informative third color mode instead.
 lab = km.labels_
 tot_cc = {}
+n_tot, n_kriss = {}, {}
 for i, w in enumerate(ids):
-    tot_cc[int(lab[i])] = tot_cc.get(int(lab[i]), 0) + (corpus[w].get("cited_by_count") or 0)
+    c = int(lab[i])
+    tot_cc[c] = tot_cc.get(c, 0) + (corpus[w].get("cited_by_count") or 0)
+    n_tot[c] = n_tot.get(c, 0) + 1
+    if (corpus[w].get("year") or 0) >= 2020:
+        n_kriss[c] = n_kriss.get(c, 0) + 1
 
 for cl in CL["clusters"]:
     cl["x"] = round(float(xy[cl["c"]][0]), 4)
     cl["y"] = round(float(xy[cl["c"]][1]), 4)
     cl["tot_cc"] = int(tot_cc.get(cl["c"], 0))
+    cl["share_n"] = int(n_kriss.get(cl["c"], 0))
+    cl["share"] = round(n_kriss.get(cl["c"], 0) / max(1, n_tot.get(cl["c"], 1)), 4)
 
 out = {"clusters": CL["clusters"], "links": pruned}
 OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1))

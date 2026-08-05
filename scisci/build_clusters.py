@@ -93,7 +93,8 @@ def main():
         papers = "\n".join(f"- {p['t']} ({p['y']})" for p in cl["top"])
         prompt = (f"These are the most representative papers of one research micro-cluster "
                   f"in the Science of Science literature (terms: {', '.join(cl['terms'])}):\n"
-                  f"{papers}\n\nGive a concise cluster LABEL (3-6 words) and a 1-2 sentence "
+                  f"{papers}\n\nGive a concise KOREAN cluster LABEL (한국어, 2-6 단어; "
+                  f"널리 쓰이는 영문 약어(예: h-index, OA)는 그대로 허용) and a 1-2 sentence "
                   f"KOREAN description of what this research theme is about, grounded in these "
                   f"papers. Do not invent.\n"
                   f'Respond ONLY JSON: {{"label":"...","desc":"..."}}')
