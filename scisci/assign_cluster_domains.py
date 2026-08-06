@@ -84,6 +84,9 @@ def main():
                 if s < 0 or e < 0:
                     raise ValueError(f"no JSON in response (len={len(out)})")
                 d = json.loads(out[s:e + 1]).get("domain", "").strip()
+                # the model sometimes echoes the whole definition line
+                # ("지표·평가: 계량서지학 지표, …") — keep the enum value only
+                d = d.split(":")[0].strip()
                 if d not in DOMAINS:
                     raise ValueError(f"unknown domain {d!r}")
                 got = d
