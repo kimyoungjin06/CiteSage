@@ -59,6 +59,7 @@
   .tbl tr:hover td{background:var(--panel)}
   .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:baseline}
   .layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+  .mapcol{display:flex;flex-direction:column;min-width:0}
   @media (max-width:900px){.layout{grid-template-columns:1fr}}
   .canvas-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden}
   svg{display:block;width:100%;height:auto}
@@ -173,13 +174,15 @@
   </div>
   <div class="legend" id="legend"></div>
   <div class="layout">
-    <div class="canvas-wrap"><svg id="viz"></svg></div>
+    <div class="mapcol">
+      <div class="canvas-wrap"><svg id="viz"></svg></div>
+      <div class="mat">
+        <h3>분야는 서로 얼마나 인용하나</h3>
+        <p id="matnote"></p>
+        <div id="mat"></div>
+      </div>
+    </div>
     <div class="panel" id="panel"><p class="empty">← 클러스터를 클릭하세요. 왼쪽 지도의 각 원이 하나의 연구 테마입니다.</p></div>
-  </div>
-  <div class="mat">
-    <h3>분야는 서로 얼마나 인용하나</h3>
-    <p id="matnote"></p>
-    <div id="mat"></div>
   </div>
   <details class="tblwrap">
     <summary>표로 보기 — 40개 테마 전체 (색으로만 읽지 않아도 되는 대체 경로)</summary>
