@@ -1,25 +1,19 @@
-The dominant sources of uncertainty in preparing primary gas standard mixtures by gravimetry, as reported in the provided literature, include:
+중량법으로 표준가스 혼합물을 조제할 때는 하나의 요인을 항상 "지배적"이라고 정하기보다, 가스종·농도·실린더·희석 단계에 맞춰 다음 항목을 불확도 예산에서 점검해야 한다.
 
-1. **Buoyancy effects due to cylinder expansion** — Cylinder volume changes under pressure (due to elastic deformation) affect the mass determination via buoyancy corrections. These volume changes depend on cylinder construction material (e.g., aluminium alloy vs. manganese steel), nominal capacity, and filling gas species, and can introduce significant uncertainty [W2031327355].
+1. **원료가스 순도와 불순물 보정** — 원료가스의 불순물은 최종 몰분율에 직접 반영된다. 검출한계 부근의 불순물에는 대칭분포가 부적절할 수 있어, ISO 19229에 맞는 비대칭 분포와 몬테카를로 전파가 필요한 경우가 있다 [W1967416930, W7139013649].
 
-2. **Adsorption loss onto cylinder walls** — Physical adsorption of analyte onto the internal surface of cylinders can reduce the effective amount of gas in the headspace, leading to a measured concentration lower than the gravimetrically calculated one. This effect can be larger than the gravimetric uncertainty itself, especially for trace components or reactive species like acetonitrile [W2747874022], [W4403313453].
+2. **질량 측정과 상관관계** — 연속 칭량의 오차는 서로 독립이 아닐 수 있다. 이 상관을 무시하면 최종 몰분율 불확도를 과대 또는 부정확하게 계산할 수 있으며, 적절히 반영하면 불확도가 줄어들 수 있다 [W2166498629].
 
-3. **Uncertainty in gas purity analysis** — Impurities in the component gases contribute directly to composition uncertainty. For impurities near or below the limit of detection, asymmetric probability distributions may be required, and improper assumptions (e.g., symmetric distributions) can lead to unphysical uncertainty estimates [W1967416930], [W7139013649].
+3. **실린더 팽창과 부력 보정** — 고압 충전으로 실린더 체적이 변하면 부력 보정에 영향을 준다. 변화량은 재질과 용량 등에 따라 달라 실제 실린더에 맞는 평가가 필요하다 [W2031327355]. 다만 선형 팽창과 상관된 칭량을 전제로 하면 그 영향이 최종 몰분율에서 상쇄될 수 있으므로, 이를 무조건 지배요인으로 간주해서는 안 된다 [W2166498629].
 
-4. **Weighing uncertainties and correlated errors** — Uncertainties in mass measurements (e.g., due to buoyancy, calibration, or environmental factors) are significant, but correlation effects (e.g., between successive weighings in serial dilution) can reduce the overall uncertainty in the final mixture’s mole fraction [W2166498629].
+4. **벽면 흡착과 장기 안정성** — 미량 또는 반응성 성분은 실린더 내벽 흡착 때문에 중량법 계산값과 실제 기상 농도가 달라질 수 있다 [W2747874022]. 아세토니트릴 사례에서는 10 nmol/mol 미만에서 큰 흡착 손실이 관찰됐지만, 100 nmol/mol과 10 µmol/mol에서는 조제법을 조정해 3년 유효기간의 표준을 확보했다 [W4403313453].
 
-5. **Uncertainty in cylinder volume determination** — Direct measurement of cylinder volume under high pressure is challenging; indirect methods are required, and assumptions about linearity of expansion may introduce error [W2031327355].
-
-6. **Long-term stability issues** — For some compounds (e.g., acetonitrile), even after preparation, the mixture may not remain stable over time due to ongoing adsorption/desorption processes, limiting the usability of the standard [W4403313453].
-
-Collectively, these sources are well-documented in the gravimetric preparation literature, with the most critical being buoyancy corrections (linked to cylinder expansion), adsorption losses, and purity-related uncertainties [W1967416930], [W2031327355], [W2747874022].
+따라서 핵심은 보편적인 순위가 아니라, 목표 조성과 사용 기간에 맞춰 **순도·칭량 상관·부력·흡착·안정성**을 실제 데이터로 평가하는 것이다.
 
 --- sources ---
 [W2031327355] Evaluation of changes in cylinder volume due to gas filling and subsequent release (2013) https://openalex.org/W2031327355
-[W2037310247] Validation of the gravimetric values and uncertainties of independently prepared primary standard gas mixtures (2006) https://openalex.org/W2037310247
 [W1967416930] Gravimetric methods for the preparation of standard gas mixtures (2011) https://openalex.org/W1967416930
 [W2747874022] Determination of physical adsorption loss of primary standard gas mixtures in cylinders using cylinder-to-cylinder division (2017) https://openalex.org/W2747874022
-[W1972124265] International key comparison APMP.QM-S1: Comparison of primary standards of nitrogen in helium (2009) https://openalex.org/W1972124265
 [W7139013649] Monte Carlo uncertainty evaluation of gravimetric gas mixture with asymmetric distributions (2026) https://openalex.org/W7139013649
 [W2166498629] Uncertainty reduction due to correlation effects in weighing during the preparation of primary gas standards (2002) https://openalex.org/W2166498629
 [W4403313453] Development of accurate and stable primary standard gas mixtures for global atmospheric acetonitrile monitoring: evaluating adsorption loss and long-term stability (2024) https://openalex.org/W4403313453

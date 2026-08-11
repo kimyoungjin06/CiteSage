@@ -1,8 +1,34 @@
-# kriss_chem_demo — 화학본부 데모 질의 검증 (2026-08-05)
+# kriss_chem_demo — 화학본부 데모 질의 검토 (2026-08-11)
 
-kriss-chem 브랜치(코퍼스 18,852편) 대상 검증된 데모 질의 3종의 원본 출력.
-인용 [W...] 전수 실재 확인, 환각 0. 상세: docs/JOURNEY.md Phase 9.
+`kriss-chem` 브랜치의 공개 정적 데모 원본입니다. 코퍼스 18,852편은
+KRISS 연구자 시드 문헌 7,970편과 계량·분석화학 배경 문헌 10,882편의 혼합입니다.
+현재 검색·검토 단위는 OpenAlex 제목·초록입니다.
 
-- demo_q1.out — ID-MS 기반 무기 CRM 인증 접근법
-- demo_q2.out — 중량법 표준가스 조제의 지배적 불확도 요인
-- demo_q3.out — KRISS의 온실가스·동위원소비 표준 기여 (기관 질의라 소스에 타분야 혼입 — 관찰 ② 참조)
+## 공개 선별본
+
+| 파일 | 질문 | 상태 |
+|---|---|---|
+| `demo_q2.out` | 중량법 표준가스의 불확도 요인 | `INCLUDE` · source support `PASS` |
+| `demo_q4.out` | qNMR과 질량수지의 선택·교차확인 | `INCLUDE` · source support `PASS` |
+| `demo_q7.out` | 혈청 페닐알라닌 후보 기준측정절차 사례 | `INCLUDE` · source support `PASS` |
+
+세 답변은 인용 ID 11개를 사용합니다. 빌더는 각 ID의 코퍼스 존재, 본문 사용,
+출처 카드 대응을 자동 검사합니다. 별도의 사람이 각 주장 범위를 출처 초록과 대조했지만,
+측정·화학 분야 전문가 검토는 `NOT_RUN`입니다.
+
+## 제외·보류본
+
+`demo_q1.out`, `demo_q3.out`, `demo_q5.out`, `demo_q6.out`, `demo_q8.out`은 원출력을
+보존하되 공개본에서는 제외합니다. 잘못된 정의나 기여 귀속은 `FAIL`, 초록만으로 충분히
+판정하지 못한 것은 `PENDING`입니다. 질의별 상태와 사유의 단일 출처는
+[`review_manifest.json`](review_manifest.json)입니다.
+
+## 재생성
+
+```bash
+uv run python experiments/kriss_chem_demo/build_static_demo.py
+```
+
+빌더는 잘린 답변, `source_support_status != PASS`, 무인용 답변, 코퍼스에 없는 ID,
+본문에 없는 출처 카드, 출처 카드가 없는 본문 인용을 fail-closed로 거부합니다.
+상세 결정 기록은 `docs/JOURNEY.md` Phase 9와 `docs/LESSONS.md`를 참조하세요.

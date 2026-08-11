@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Build colab_run.ipynb — one-notebook bootstrap that runs the FULL package on
-free Colab T4: clone -> deps -> Ollama-in-Colab -> corpus+index -> ask ->
-web UI via Colab port proxy -> inline visualizations. Output at repo root."""
+"""Build the KRISS-chem Colab backup: clone the pinned branch, build its
+title/abstract corpus and index, ask a KRISS demo question, and open the UI."""
 
 import json
 from pathlib import Path
@@ -19,18 +18,19 @@ def code(src):
                   "outputs": [], "execution_count": None})
 
 
-md("""# SciSci Mini Assistant — Colab에서 전체 실행
+md("""# CiteSage KRISS 화학·측정판 — Colab 백업
 
-무료 **T4 GPU**로 패키지 전체(수집→인덱스→질의→웹 UI→시각화)를 부트스트랩합니다.
+무료 **T4 GPU**로 `kriss-chem` 브랜치의 제목·초록 코퍼스 수집→인덱스→질의→웹 UI를 부트스트랩합니다.
 
 | 단계 | 시간 | 내용 |
 |---|---|---|
-| 1. 준비 | ~5분 | 레포 + 의존성 + **Ollama(로컬 LLM 서버)** |
-| 2. 데이터 | ~15분 | OpenAlex 코퍼스 수집 + 인덱스 빌드 (1회, 이후 Drive 캐시 가능) |
+| 1. 준비 | 환경 의존 | `kriss-chem` 브랜치 + 의존성 + **Ollama(로컬 LLM 서버)** |
+| 2. 데이터 | 환경 의존 | OpenAlex 혼합 코퍼스 수집 + 인덱스 빌드 (1회, 이후 Drive 캐시 가능) |
 | 3. 사용 | 즉시 | CLI 질의 · **웹 UI(프록시)** · 시각화 인라인 |
 
-> 런타임 유형 = **T4 GPU** 필수. 콜드 스타트 총 ~25분, 이후 세션은 Drive 캐시로 ~5분.
-> PDF 본문 청크는 시간상 생략(수 시간) — 없어도 자동 강등(graceful fallback)으로 동작.
+> 런타임 유형 = **T4 GPU**. 실행 시간은 Colab 자원과 OpenAlex 응답 속도에 따라 달라지므로
+> 행사 현장에서는 사전 실행한 인덱스나 정적 HTML 데모를 사용하세요. 이 KRISS 인스턴스의
+> 검색 단위는 OpenAlex 제목·초록이며 PDF 본문을 수집했다고 가정하지 않습니다.
 """)
 
 code("""# 0) GPU 확인
@@ -38,12 +38,12 @@ import torch
 assert torch.cuda.is_available(), "런타임 유형을 T4 GPU로 변경하세요!"
 print(torch.cuda.get_device_name(0))""")
 
-code("""# 1) 레포 가져오기 — GitHub URL을 채우거나, 없으면 zip 업로드로 폴백
+code("""# 1) KRISS 브랜치 가져오기 — GitHub URL을 채우거나, 없으면 branch zip 업로드로 폴백
 REPO_URL = "https://github.com/kimyoungjin06/CiteSage.git"
 
 import os
 if REPO_URL:
-    !git clone -q {REPO_URL} citesage
+    !git clone -q --branch kriss-chem --single-branch {REPO_URL} citesage
 elif not os.path.exists("citesage"):
     print("REPO_URL이 비어 있음 → 레포 zip을 업로드하세요 (레포 루트에서 `git archive -o repo.zip HEAD`)")
     from google.colab import files
@@ -72,7 +72,7 @@ time.sleep(4)
 !ollama pull qwen3:4b 2>&1 | tail -1
 print(json.load(urllib.request.urlopen("http://localhost:11434/api/version"))["version"], "— 서버 OK")""")
 
-code("""# 4) 코퍼스 수집 + 인덱스 빌드 (콜드 스타트 ~15-20분; Drive 캐시 있으면 이 셀 건너뛰기)
+code("""# 4) KRISS 시드 + 배경 문헌 코퍼스 수집과 인덱스 빌드 (Drive 캐시가 있으면 건너뛰기)
 !python scisci/fetch_openalex_corpus.py 2>&1 | tail -2
 !python scisci/build_index.py 2>&1 | tail -2
 # (선택) Drive에 캐시해 다음 세션에서 재사용:
@@ -82,8 +82,8 @@ code("""# 4) 코퍼스 수집 + 인덱스 빌드 (콜드 스타트 ~15-20분; Dr
 code("""# 5) 환경 진단 — 전부 초록불이어야 정상
 !python scisci/doctor.py""")
 
-code("""# 6) CLI 질의 — 인용 달린 답변
-!python scisci/ask.py "why do small teams disrupt science?" 2>/dev/null""")
+code("""# 6) CLI 질의 — KRISS 화학·측정 예시
+!SCISCI_MAX_TOKENS=4000 python scisci/ask.py "중량법 표준가스 조제에서 불확도 요인을 어떻게 분류하고 평가해야 하나요?" 2>/dev/null""")
 
 code("""# 7) 웹 UI — Colab 프록시로 브라우저에서 사용 (다운로드 불필요!)
 import subprocess, time
@@ -93,17 +93,18 @@ from google.colab.output import eval_js
 url = eval_js("google.colab.kernel.proxyPort(8020)")
 print("웹 UI (본인 계정 인증 터널):", url)""")
 
-code("""# 8) 시각화 인라인 — 자체완결 HTML이라 노트북 안에서 바로 렌더
+code("""# 8) KRISS 혼합 코퍼스 시각화 인라인 — 자체완결 HTML
 from IPython.display import HTML, display
 display(HTML(f'<iframe srcdoc="{open("artifacts/theme_alluvial.html").read().replace(chr(34),"&quot;")}" width="100%" height="700" style="border:none"></iframe>'))
-# 다른 뷰: artifacts/cluster_map.html, knowledge_sankey.html, research_timeline.html, flow_dossier.html""")
+# 다른 뷰: artifacts/cluster_map.html, artifacts/demo_static.html""")
 
 md("""## 참고
 
 - **파인튜닝까지**: `workshop/scisci_finetune_workshop.ipynb` (30분 QLoRA, T4 검증)
 - **RAG 개념 실습**: `workshop/scisci_rag_workshop.ipynb` (1시간)
-- 새 논문 반영: `python scisci/update.py` · 설정 변경: `.env` (SCISCI_* 변수)
-- PDF 본문 청크·LoRA 어댑터는 이 부트스트랩 범위 밖 (data/README.md 참고)
+- 현재 코퍼스 계약: KRISS 연구자 시드 7,970편 + 계량·분석화학 배경 10,882편
+- 공개 데모 검토 계약: `experiments/kriss_chem_demo/review_manifest.json`
+- PDF 본문 청크·LoRA 어댑터는 이 KRISS 백업 범위 밖
 - **이 설계에 도달하기까지 기각된 것들** (GraphRAG·에이전트·MMR 등 — 가설→실측→메커니즘): `docs/LESSONS.md`
 """)
 

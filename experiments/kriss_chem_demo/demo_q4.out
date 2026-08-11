@@ -1,19 +1,15 @@
-유기 순도 표준물질의 순도 평가에서 **qNMR**(quantitative nuclear magnetic resonance)과 **질량균형법**(mass balance)은 다음과 같이 비교된다:
+두 방법은 경쟁 관계라기보다 시료 특성과 이용 가능한 불순물 정보에 따라 선택하거나 교차 확인하는 방법이다.
 
-- **질량균형법**은 표준물질의 주성분과 모든 잡물의 질량 분율을 합산하여 순도를 산출하는 방법이다. 그러나 이 방법은 **모든 잡물의 정량적 분석이 가능해야 하며**, 특히 **비휘발성**, **비자외선 흡수성** 물질(예: 퓨모신신 B₁)의 경우 정확한 잡물 분석이 어렵기 때문에 적용에 한계가 있다 [W3005154217]. 즉, 잡물의 구조 및 정량 데이터가 불완전할 경우 질량균형법은 신뢰할 수 없는 순도 평가를 초래할 수 있다.
+- **질량균형법**은 관련 불순물을 빠짐없이 분리·검출·정량할 수 있을 때 유용하다. 반대로 푸모니신 B₁처럼 비휘발성이고 UV 흡수가 약한 물질은 필요한 불순물 분석이 어려워 질량균형법 적용이 제한될 수 있다 [W3005154217].
 
-- 반면, **qNMR**은 **비파괴적이고 보편적인 정량 분석법**으로, 분자 내 수소 원자의 신호 강도를 기준으로 주성분의 순도를 직접 측정한다. 이 방법은 잡물의 정확한 구조 정보 없이도 주성분의 순도를 평가할 수 있으며, 특히 **비휘발성**, **비자외선 흡수성** 물질에 유리하다 [W3005154217]. qNMR은 질량균형법과 달리 잡물의 전체 정량화 없이도 주성분의 모수적 정량이 가능하므로, **표준물질의 순도 평가 및 인증 기준물질(CRM) 개발에 적합**하다 [W3125977334].
+- **qNMR**은 NMR 신호 면적이 핵 수에 비례한다는 원리를 이용해 표준물질과 분석물질의 신호를 비교하여 주성분 함량을 정량한다. 푸모니신 B₁ 사례에서는 벤조산 내부표준을 사용해 993 mg/g, 확장불확도 32 mg/g을 얻었다 [W3005154217].
 
-- 추가적으로, qNMR은 **SI 단위계**(International System of Units)에 대한 추적성을 확보할 수 있으며, 내부/외부 표준물을 활용해 높은 정확도(±1% 수준)와 정밀도(≤2%)를 달성할 수 있다 [W2319758165], [W2072331499].
+- **SI 추적성은 자동으로 생기지 않는다.** 적합한 내부·외부 표준, 신호 분리, 측정조건 최적화와 불확도 평가가 필요하다. 검증된 내부표준물질군은 최적 조건에서 약 1 mg/g 수준의 표준불확도를 보였고 [W2973765253], 외부표준 방식은 특정 조건에서 약 1%의 정확도와 정밀도를 달성했다 [W2072331499].
 
-요약하면, 질량균형법은 잡물의 전체 정량이 가능한 경우 정확하지만, qNMR은 잡물 정보가 불완전하더라도 주성분의 순도를 직접·신뢰성 있게 평가할 수 있는 **대체 및 보완적 방법**으로, 특히 유기 순도 표준물질의 인증에 널리 채택되고 있다 [W1998907791], [W2973765253].
+정리하면, 불순물을 포괄적으로 정량할 수 있으면 질량균형법을 사용할 수 있고, 그 경로가 제한되거나 독립적인 순도 값이 필요하면 qNMR이 강한 대안이 된다. 최종 인증에서는 두 방법의 적용 가능성과 불확도 예산을 시료별로 판단해야 한다 [W3125977334].
 
 --- sources ---
 [W3005154217] Purity Assessment of Fumonisin B<sub>1</sub> by Quantitative <sup>1</sup>H NMR Spectroscopy (2020) https://openalex.org/W3005154217
-[W2319758165] Accurate Determination of Reference Materials and Natural Isolates by Means of Quantitative <sup>1</sup>H NMR Spectroscopy (2014) https://openalex.org/W2319758165
-[W1998907791] qNMR ? a versatile concept for the validation of natural product reference compounds (2001) https://openalex.org/W1998907791
 [W3125977334] Quantitative NMR as a Versatile Tool for the Reference Material Preparation (2021) https://openalex.org/W3125977334
-[W2240879217] Quantitative nuclear magnetic resonance for purity assessment of polycyclic aromatic hydrocarbons (2015) https://openalex.org/W2240879217
 [W2973765253] Development and validation of a suite of standards for the purity assignment of organic compounds by quantitative NMR spectroscopy (2019) https://openalex.org/W2973765253
-[W2963523166] Development of nuclear magnetic resonance as a tool of quantitative analysis for organic materials (2019) https://openalex.org/W2963523166
 [W2072331499] Quantitative <sup>1</sup>H NMR with External Standards:  Use in Preparation of Calibration Solutions for Algal Toxins and Other Natural Products (2005) https://openalex.org/W2072331499

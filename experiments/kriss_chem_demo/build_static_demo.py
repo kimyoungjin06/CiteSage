@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Bake the validated demo Q&As into a self-contained static HTML page.
+"""Bake reviewed demo Q&As into a self-contained static HTML page.
 
 Why: the hackathon showcase runs at an offsite venue where neither the GPU
 retrieval stack nor the LLM endpoint may be reachable. `make serve` needs both;
-this page needs neither — the validated answers (every citation checked against
-the corpus, zero hallucinated) are inlined, citation chips open the source card
-offline, and OpenAlex links work when online. `#q3` in the URL opens question 3.
+this page needs neither. Included answers must pass the review contract in
+``review_manifest.json``. Citation IDs are checked against the local corpus at
+build time, citation chips open source cards offline, and OpenAlex links work
+when online. `#q3` in the URL opens question 3.
 
 Regenerating a Q&A: run scisci/ask.py with SCISCI_MAX_TOKENS=4000 (Korean answers
-overrun the 1600 default mid-citation), verify citations exist in the corpus, then
-re-run this builder — it refuses to bake a truncated answer.
+overrun the 1600 default mid-citation), review claim support and update the
+manifest, then re-run this builder. It refuses to bake truncated, unreviewed,
+uncited, or corpus-missing answers.
 
 Run:  uv run python experiments/kriss_chem_demo/build_static_demo.py
 Out:  artifacts/demo_static.html
@@ -22,19 +24,18 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 OUT = ROOT / "artifacts" / "demo_static.html"
+MANIFEST = HERE / "review_manifest.json"
+CORPUS = ROOT / "data" / "corpus" / "openalex_scisci.jsonl"
 
-# Display order groups by division interest: 무기 → 가스 → 유기 → CRM 일반 →
-# 불확도 → 임상 → 국제비교 → 기관. Every citation verified present in corpus.
-QUERIES = [
-    ("demo_q1.out", "무기 CRM을 동위원소희석 질량분석(ID-MS)으로 인증하는 주요 접근법은?"),
-    ("demo_q2.out", "중량법 표준가스 조제의 지배적인 불확도 요인은?"),
-    ("demo_q4.out", "유기 순도 표준물질 평가에서 qNMR과 질량균형법은 어떻게 비교되는가?"),
-    ("demo_q5.out", "인증표준물질의 균질성·안정성 평가는 통계적으로 어떻게 수행되는가?"),
-    ("demo_q6.out", "몬테카를로법(GUM S1)과 GUM 전통적 전파법은 어떻게 다른가?"),
-    ("demo_q7.out", "LC-MS/MS 기반 임상 기준측정법 개발의 핵심 요소는?"),
-    ("demo_q8.out", "CCQM 국제 핵심비교는 어떻게 각국의 측정능력(CMC)으로 이어지는가?"),
-    ("demo_q3.out", "KRISS는 온실가스·동위원소비 표준에 어떤 기여를 해왔나?"),
-]
+manifest = json.loads(MANIFEST.read_text())
+queries = [q for q in manifest["queries"] if q["demo_status"] == "INCLUDE"]
+if not queries:
+    raise SystemExit("review manifest includes no demo queries")
+
+corpus_ids = set()
+with CORPUS.open() as f:
+    for line in f:
+        corpus_ids.add(json.loads(line)["id"])
 
 
 def parse_out(path):
@@ -122,19 +123,43 @@ def md_to_html(text):
 
 
 data = []
-for fn, q in QUERIES:
+for item in queries:
+    fn = item["file"]
+    if item["source_support_status"] != "PASS":
+        raise SystemExit(f"{fn}: source-support review is not PASS")
     body, sources = parse_out(HERE / fn)
     # A truncated generation (max_tokens exhausted) must never ship silently into
     # a demo page — it ends mid-word or mid-citation.
     if re.search(r"\[W\d*$", body) or not re.search(r"[.!?。\]]\s*$", body):
         raise SystemExit(f"{fn}: answer looks truncated — re-run with a larger "
                          f"SCISCI_MAX_TOKENS.\n  tail: ...{body[-70:]!r}")
-    data.append({"q": q, "answer_html": md_to_html(body), "sources": sources})
+    cited = list(dict.fromkeys(re.findall(r"W\d+", body)))
+    missing_cards = set(cited) - set(sources)
+    unused_cards = set(sources) - set(cited)
+    missing_corpus = set(cited) - corpus_ids
+    if not cited:
+        raise SystemExit(f"{fn}: answer has no citation IDs")
+    if missing_cards:
+        raise SystemExit(f"{fn}: cited IDs lack source cards: {sorted(missing_cards)}")
+    if unused_cards:
+        raise SystemExit(f"{fn}: unused source cards: {sorted(unused_cards)}")
+    if missing_corpus:
+        raise SystemExit(f"{fn}: cited IDs are absent from the corpus: {sorted(missing_corpus)}")
+    data.append({
+        "q": item["question"],
+        "answer_html": md_to_html(body),
+        "sources": {wid: sources[wid] for wid in cited},
+    })
 
-payload = json.dumps(data, ensure_ascii=False)
+meta = {
+    "corpus": manifest["corpus"],
+    "reviewed_on": manifest["reviewed_on"],
+    "citation_count": sum(len(d["sources"]) for d in data),
+}
+payload = json.dumps({"meta": meta, "queries": data}, ensure_ascii=False)
 
 HTML = r"""<!doctype html><meta charset="utf-8">
-<title>CiteSage 화학본부판 — 검증된 질의 데모</title>
+<title>CiteSage 화학본부판 — 근거 범위를 검토한 질의 데모</title>
 <style>
   :root{--paper:#FBFAF7;--ink:#1B2530;--ink2:#5A6675;--muted:#8B96A3;--line:#E4E0D8;
     --panel:#F3F0EA;--panel-br:#E0DBD1;--spine:#C8792E;--chip:#EFEAE1;--chip-br:#DED7CB}
@@ -145,6 +170,10 @@ HTML = r"""<!doctype html><meta charset="utf-8">
     color:var(--muted);text-transform:uppercase}
   h1{font-size:30px;margin:6px 0 8px}
   .lede{color:var(--ink2);max-width:74ch;margin:0 0 18px}
+  .contract{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}
+  .badge{border:1px solid var(--panel-br);background:var(--panel);border-radius:999px;
+    padding:4px 9px;font:11px/1.3 ui-monospace,Menlo,monospace;color:var(--ink2)}
+  .badge.pass{border-color:#A9C7B1;background:#EDF6EF;color:#28623A}
   .qs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
   .qs button{border:1px solid var(--panel-br);background:#fff;border-radius:10px;
     padding:9px 14px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink2);text-align:left}
@@ -174,27 +203,33 @@ HTML = r"""<!doctype html><meta charset="utf-8">
   .foot{margin-top:22px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;max-width:82ch}
 </style>
 <div class="wrap">
-  <div class="eyebrow">KRISS 화학·측정 코퍼스 18,852편 · citation-grounded assistant</div>
+  <div class="eyebrow">KRISS 7,970편 + 배경 문헌 10,882편 · citation-grounded assistant</div>
   <h1>CiteSage 화학본부판 — 인용에 근거한 답변</h1>
-  <p class="lede">아래는 이 코퍼스에서 <b>실제로 실행·검증된 질의 __NQ__건</b>입니다(모든 인용의
-  실재 확인 완료). 답변 속 <span class="chip">W…</span> 칩을 클릭하면 근거 논문이 열립니다.
-  질문을 자유롭게 던지는 라이브 버전은 웹 UI(<code>make serve</code>)에서 동작합니다.</p>
+  <p class="lede">혼합 코퍼스에서 생성한 답변 가운데 <b>출처 초록과 주장 범위를 대조한 __NQ__건</b>을
+  선별했습니다. 답변 속 <span class="chip">W…</span> 칩을 클릭하면 검토에 사용한 출처 카드가 열리고,
+  온라인에서는 OpenAlex 레코드로 이동합니다.</p>
+  <div class="contract">
+    <span class="badge pass">CITATION_ID PASS · __NC__건</span>
+    <span class="badge pass">SOURCE_SUPPORT_REVIEW PASS</span>
+    <span class="badge">DOMAIN_EXPERT_REVIEW NOT_RUN</span>
+  </div>
   <div class="qs" id="qs"></div>
   <div class="layout">
     <div class="card"><h2 id="qtitle"></h2><div class="answer" id="answer"></div></div>
     <div class="panel" id="panel"><p class="empty">← 답변의 인용 칩을 클릭하면 근거 논문이 여기 열립니다.</p></div>
   </div>
-  <p class="foot">검색 = bge-m3 + BM25 + 리랭커 하이브리드 · 생성 = 로컬/OpenAI 호환 LLM ·
-  모든 주장 문장은 코퍼스 내 실제 논문 [W…]에 앵커링. 이 페이지는 사전 실행 결과를 구운
-  정적 데모로, 오프라인에서도 동작합니다.</p>
+  <p class="foot">코퍼스는 KRISS 연구자 시드 7,970편과 계량·분석화학 배경 문헌 10,882편의 혼합입니다.
+  초기 답변은 bge-m3 + BM25 + 리랭커 검색과 로컬/OpenAI 호환 LLM으로 생성했고, 공개본의 인용 ID와
+  출처 초록의 지지 범위를 다시 검토했습니다. 측정·화학 분야 전문가 검토는 아직 수행하지 않았습니다.
+  이 페이지는 사전 실행 결과를 구운 정적 데모입니다.</p>
 </div>
 <script>
-const D=__DATA__;
+const PAYLOAD=__DATA__,D=PAYLOAD.queries;
 const qs=document.getElementById('qs'),ans=document.getElementById('answer'),
       qt=document.getElementById('qtitle'),panel=document.getElementById('panel');
 let cur=0;
 function srcCard(w,s,hot){return `<div class="src${hot?' hot':''}" id="src-${w}"><b>${s.title}</b>
-  <div class="meta">${s.year} · <a href="${s.url}" target="_blank">${w} → OpenAlex에서 원문 보기</a></div></div>`}
+  <div class="meta">${s.year} · <a href="${s.url}" target="_blank">${w} → OpenAlex 레코드 보기</a></div></div>`}
 function render(i,hotW){
   cur=i;const d=D[i];
   [...qs.children].forEach((b,j)=>b.classList.toggle('on',j===i));
@@ -215,6 +250,8 @@ render(fromHash());
 </script>
 """
 
-OUT.write_text(HTML.replace("__DATA__", payload).replace("__NQ__", str(len(data))))
+OUT.write_text(HTML.replace("__DATA__", payload)
+               .replace("__NQ__", str(len(data)))
+               .replace("__NC__", str(meta["citation_count"])))
 print(f"wrote {OUT} ({len(data)} queries, "
-      f"{sum(len(d['sources']) for d in data)} sources)")
+      f"{meta['citation_count']} corpus-checked citations; source-support review PASS)")

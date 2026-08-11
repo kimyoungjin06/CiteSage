@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "reviewed_on": "2026-08-11",
+  "corpus": {
+    "total": 18852,
+    "kriss": 7970,
+    "background": 10882,
+    "description": "KRISS 소속 논문(초록 보유)과 Metrologia, ACQUAL, 분석화학, 측정불확도 배경 문헌"
+  },
+  "validation_contract": {
+    "citation_id": "빌드 시 답변에 표시된 모든 OpenAlex W ID가 코퍼스에 존재하는지 자동 검사",
+    "source_support": "답변 문장을 인용 논문의 코퍼스 수록 초록과 대조한 검토 상태",
+    "domain_expert": "KRISS 분야 전문가의 별도 내용 검토 상태. 이번 빌드에서는 수행하지 않음"
+  },
+  "queries": [
+    {
+      "id": "gas_uncertainty",
+      "file": "demo_q2.out",
+      "question": "중량법 표준가스 조제에서 점검해야 할 주요 불확도·보정 요인은?",
+      "demo_status": "INCLUDE",
+      "citation_id_status": "AUTO",
+      "source_support_status": "PASS",
+      "domain_expert_status": "NOT_RUN",
+      "review_note": "보편적 지배순위를 주장하지 않고 가스종·농도·조제 설계별 불확도 예산으로 범위를 한정"
+    },
+    {
+      "id": "qnmr_purity",
+      "file": "demo_q4.out",
+      "question": "유기 순도 표준물질 평가에서 qNMR과 질량균형법은 어떻게 비교되는가?",
+      "demo_status": "INCLUDE",
+      "citation_id_status": "AUTO",
+      "source_support_status": "PASS",
+      "domain_expert_status": "NOT_RUN",
+      "review_note": "질량균형법의 포괄적 정의 대신 수록 문헌이 직접 지지하는 적용 조건과 qNMR 사례를 비교"
+    },
+    {
+      "id": "phenylalanine_rmp_case",
+      "file": "demo_q7.out",
+      "question": "KRISS의 혈청 페닐알라닌 ID-LC-MS/MS 후보 기준측정법 사례에서 무엇을 확인할 수 있는가?",
+      "demo_status": "INCLUDE",
+      "citation_id_status": "AUTO",
+      "source_support_status": "PASS",
+      "domain_expert_status": "NOT_RUN",
+      "review_note": "단일 분석물질의 후보 기준측정법 사례로 한정하고 SRM 인증값과의 차이도 함께 제시"
+    },
+    {
+      "id": "inorganic_idms",
+      "file": "demo_q1.out",
+      "question": "무기 CRM을 동위원소희석 질량분석(ID-MS)으로 인증하는 주요 접근법은?",
+      "demo_status": "EXCLUDE",
+      "citation_id_status": "NOT_RUN",
+      "source_support_status": "FAIL",
+      "domain_expert_status": "NOT_RUN",
+      "review_note": "double ID 정의 오류와 무기 CRM 범위를 벗어난 유기·단백질 사례 혼입"
+    },
+    {
+      "id": "crm_homogeneity_stability",
+      "file": "demo_q5.out",
+      "question": "인증표준물질의 균질성·안정성 평가는 통계적으로 어떻게 수행되는가?",
+      "demo_status": "EXCLUDE",
+      "citation_id_status": "NOT_RUN",
+      "source_support_status": "PENDING",
+      "domain_expert_status": "NOT_RUN",
+      "review_note": "ISO 13528 사례를 일반 절차로 확장했으며 ISO 33405:2024 기준 재작성 필요"
+    },
+    {
+      "id": "gum_monte_carlo",
+      "file": "demo_q6.out",
+      "question": "몬테카를로법(GUM S1)과 GUM 전통적 전파법은 어떻게 다른가?",
+      "demo_status": "EXCLUDE",
+      "citation_id_status": "NOT_RUN",
+      "source_support_status": "PENDING",
+      "domain_expert_status": "NOT_RUN",
+      "review_note": "비정규 입력, 정확성, 사전정보에 관한 단정적 표현을 JCGM 100·101에 맞춰 재작성 필요"
+    },
+    {
+      "id": "ccqm_to_cmc",
+      "file": "demo_q8.out",
+      "question": "CCQM 국제 핵심비교는 어떻게 각국의 측정능력(CMC)으로 이어지는가?",
+      "demo_status": "EXCLUDE",
+      "citation_id_status": "NOT_RUN",
+      "source_support_status": "PENDING",
+      "domain_expert_status": "NOT_RUN",
+      "review_note": "비교 결과와 CMC 승인 절차를 분리하고 QMS·지역 및 지역 간 동료검토를 포함해 재작성 필요"
+    },
+    {
+      "id": "kriss_ghg_contribution",
+      "file": "demo_q3.out",
+      "question": "KRISS는 온실가스·동위원소비 표준에 어떤 기여를 해왔나?",
+      "demo_status": "EXCLUDE",
+      "citation_id_status": "NOT_RUN",
+      "source_support_status": "FAIL",
+      "domain_expert_status": "NOT_RUN",
+      "review_note": "BIPM 연구자를 KRISS 연구자로 오귀속했고 일부 문헌이 KRISS 기여를 직접 지지하지 않음"
+    }
+  ]
+}
