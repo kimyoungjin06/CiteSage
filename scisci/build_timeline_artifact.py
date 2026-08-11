@@ -1,27 +1,62 @@
 #!/usr/bin/env python3
-"""Render the grounded research timeline into an editorial HTML artifact.
+"""Render the reviewed-content KRISS focus timeline into an HTML artifact.
 
-Every era is derived from citation structure (SPC main-path); every narrative
-claim carries a clickable [W] chip resolving to the cited paper. The amber spine
-= the main-path backbone flowing through eras; the between-era connector width
-encodes how many citations this era makes back to the previous one.
+The contiguous era bounds come from gaps between SPC main-path anchor groups.
+The connector count includes direct links to every earlier era, not only the
+immediately preceding era.
 """
 import json
-import re
+import html
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TL = json.load((ROOT / "data" / "viz" / "disruption_timeline.json").open())
 FLOW = json.load((ROOT / "data" / "viz" / "disruption_flow.json").open())
+CONTENT = json.load((ROOT / "data" / "viz" / "kriss_focus_content.json").open())
 OUT = ROOT / "artifacts" / "research_timeline.html"
 
 meta = {n["id"]: n for n in FLOW["nodes"]}
-payload = json.dumps({"eras": TL["eras"],
+flow_ids = set(meta)
+if CONTENT["scope"]["query"] != TL.get("query") or TL.get("query") != FLOW.get("query"):
+    raise SystemExit("focus content, timeline, and flow queries do not match")
+if set(CONTENT["papers"]) != flow_ids:
+    raise SystemExit("focus content paper IDs do not exactly match the flow graph")
+if CONTENT["scope"].get("source_support_review") != "PASS":
+    raise SystemExit("focus content is not source-support reviewed")
+
+content_eras = {(e["start"], e["end"]): e for e in CONTENT["eras"]}
+timeline_bounds = [(e["start"], e["end"]) for e in TL["eras"]]
+if set(content_eras) != set(timeline_bounds) or len(content_eras) != len(timeline_bounds):
+    raise SystemExit("focus content eras do not exactly match the timeline eras")
+eras = []
+for era in TL["eras"]:
+    curated = content_eras[(era["start"], era["end"])]
+    period_ids = {paper["id"] for paper in era["papers"]}
+    evidence_ids = curated.get("evidence_ids", [])
+    if not evidence_ids or not set(evidence_ids).issubset(period_ids):
+        raise SystemExit(f"invalid evidence IDs for era {era['start']}-{era['end']}")
+    eras.append({**era,
+                 "title": curated["title"],
+                 "narrative": curated["summary"],
+                 "evidence_ids": evidence_ids,
+                 "narrative_mode": "CURATED_ABSTRACT_REVIEW"})
+stats = {
+    "papers": len(FLOW["nodes"]),
+    "edges": len(FLOW["edges"]),
+    "periods": len(TL["eras"]),
+}
+payload = json.dumps({"query": TL.get("query", ""),
+                      "narrative_mode": "CURATED_ABSTRACT_REVIEW + STRUCTURAL_LINKS",
+                      "eras": eras,
+                      "content_scope": CONTENT["scope"],
                       "meta": {k: {"t": v["title"], "y": v["year"],
-                                   "a": v["authors"], "c": v["cited"]}
+                                   "a": v["authors"], "c": v["cited"],
+                                   "kriss": v.get("kriss", False),
+                                   "label": CONTENT["papers"][k]["label"]}
                                for k, v in meta.items()}}, ensure_ascii=False)
 
-HTML = r"""<title>연구 계보 타임라인 — 팀·Disruption 과학</title>
+HTML = r"""<!doctype html><meta charset="utf-8">
+<title>중량법 표준가스 — 연구 계보 타임라인</title>
 <style>
   :root{
     --paper:#FBFAF7;--ink:#1B2530;--ink2:#5A6675;--muted:#8B96A3;
@@ -51,6 +86,9 @@ HTML = r"""<title>연구 계보 타임라인 — 팀·Disruption 과학</title>
   h1{font-size:clamp(27px,4.4vw,42px);line-height:1.06;letter-spacing:-.022em;
     margin:.34em 0 .32em;text-wrap:balance;font-weight:770}
   .lede{font-size:17px;color:var(--ink2);max-width:64ch;margin:0 0 8px}
+  .contract{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 4px}
+  .badge{border:1px solid var(--panel-br);background:var(--panel);border-radius:999px;padding:4px 9px;
+    font:11px/1.3 ui-monospace,Menlo,monospace;color:var(--ink2)}
   .method{font-size:13px;color:var(--muted);max-width:66ch;
     border-left:2px solid var(--spine);padding:6px 0 6px 14px;margin:22px 0 8px}
   .timeline{position:relative;margin-top:30px;padding-left:40px}
@@ -67,6 +105,9 @@ HTML = r"""<title>연구 계보 타임라인 — 팀·Disruption 과학</title>
     letter-spacing:.08em;color:var(--spine);font-variant-numeric:tabular-nums}
   h2{font-size:21px;line-height:1.2;margin:.18em 0 .45em;text-wrap:balance;font-weight:700}
   .narrative{font-size:15.5px;margin:0 0 14px}
+  .evidence{display:flex;align-items:flex-start;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+  .evidence-label{font:10.5px/1.8 ui-monospace,monospace;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--spine);padding-top:3px}
   .cite{cursor:pointer;color:var(--link);font-family:ui-monospace,monospace;
     font-size:.78em;vertical-align:.35em;text-decoration:none;padding:0 1px;font-weight:600}
   .cite:hover{text-decoration:underline}
@@ -90,19 +131,23 @@ HTML = r"""<title>연구 계보 타임라인 — 팀·Disruption 과학</title>
 </style>
 
 <div class="wrap">
-  <div class="eyebrow">Science of Science · Research Timeline</div>
-  <h1>지식은 어떤 단계를 밟아 왔는가</h1>
-  <p class="lede">팀 규모와 <b>disruption</b> 연구의 계보. 시대 구분은 임의가 아니라
-  <b>인용 구조(SPC 중심경로)</b>에서 도출했고, 모든 서술 문장은 실제 논문에 앵커링돼
-  <span class="cite">[W]</span> 칩을 클릭하면 원문으로 갑니다.</p>
-  <p class="method">각 시대 사이의 막대는 그 시대가 이전 시대를 <b>몇 번 인용해 딛고 섰는지</b>를
-  나타냅니다 — 지식 흐름이 실제 인용으로 연결돼 있음을 보여줍니다.</p>
+  <div class="eyebrow">KRISS focus view · Curated abstract review timeline</div>
+  <h1>중량법 표준가스 관련 문헌은 시간축에서 어떻게 연결되는가</h1>
+  <p class="lede"><b>“__QUERY__”</b> 질의 서브그래프의 __NPAPERS__편을
+  겹치거나 빠지는 연도 없이 __NPERIODS__개 구간에 한 번씩 배치했습니다. 구간 제목과 요약은 로컬 OpenAlex
+  제목·초록의 지지 범위를 검토했으며, <span class="cite">[W]</span> 칩은 근거 레코드로 연결됩니다.</p>
+  <div class="contract"><span class="badge">SOURCE_SUPPORT_REVIEW PASS</span>
+    <span class="badge">DOMAIN_EXPERT_REVIEW NOT_RUN</span>
+    <span class="badge">__NPAPERS__ PAPERS · __NEDGES__ DIRECT EDGES</span></div>
+  <p class="method">구간 사이 막대는 해당 구간 논문이 <b>모든 더 이른 구간</b>의 논문을 직접 인용한
+  연결 수를 나타냅니다. 요약은 초록 검토 내용이고 연결선은 구조 정보이므로, 과학적 단계나 인과적 발전으로
+  합쳐 해석하지 않습니다.</p>
 
   <div class="timeline" id="tl"></div>
 
-  <p class="foot">데이터: OpenAlex SciSci 코퍼스 32편 서브그래프. 시대 경계 = SPC 중심경로
-  논문 간 연도 간격. 서술은 각 시대 논문·인용에 근거해 생성(gpt-oss:120b), 문장의
-  [W] 표시는 그 주장이 나온 논문. LLM이 시대를 추측하는 방식과 달리 여기선 구조가 시대를 정의합니다.</p>
+  <p class="foot">데이터: KRISS 혼합 코퍼스에서 질의로 추출한 __NPAPERS__편·코퍼스 내부 직접 인용 __NEDGES__건.
+  내용은 CURATED_ABSTRACT_REVIEW, 연결은 STRUCTURAL_LINKS입니다. 측정·화학 분야 전문가 검토는 아직 수행하지
+  않았으며, SPC 중심경로와 구간은 이 작은 질의 서브그래프에 상대적입니다. 분야 전체의 시대 구분·영향력·인과를 뜻하지 않습니다.</p>
 </div>
 
 <div class="tip" id="tip"></div>
@@ -116,7 +161,7 @@ function chipTitle(id){ const m=meta[id]; return m?`${m.t}`:id; }
 function showTip(el,id){
   const m=meta[id]; if(!m)return;
   tip.innerHTML=`<div class="tt">${esc(m.t)}</div>`+
-    `<div class="tm">${esc((m.a||[]).join(', '))} · ${m.y} · 피인용 ${m.c.toLocaleString()}</div>`;
+    `<div class="tm">${m.kriss?'KRISS':'배경 문헌'} · ${esc((m.a||[]).join(', '))} · ${m.y} · 피인용 ${m.c.toLocaleString()}</div>`;
   const r=el.getBoundingClientRect();
   tip.style.left=Math.min(r.left, window.innerWidth-340)+'px';
   tip.style.top=(r.bottom+8)+'px'; tip.style.opacity='1';
@@ -131,13 +176,16 @@ D.eras.forEach((e,i)=>{
     const maxb=Math.max(...D.eras.map(x=>x.n_build_on||0),1);
     const w=8+ (e.n_build_on/maxb)*120;
     const fl=document.createElement('div'); fl.className='flowlink';
-    fl.innerHTML=`<span class="flowbar" style="width:${w}px"></span> 이전 시대를 ${e.n_build_on}회 인용해 발전`;
+    fl.innerHTML=`<span class="flowbar" style="width:${w}px"></span> 더 이른 구간으로 향한 직접 인용 ${e.n_build_on}건`;
     era.appendChild(fl);
   }
   const html=
     `<div class="period">${e.start}${e.end!==e.start?'–'+e.end:''}</div>`+
     `<h2>${esc(e.title)}</h2>`+
     `<p class="narrative">${linkCites(e.narrative)}</p>`+
+    `<div class="evidence"><span class="evidence-label">근거 초록</span>`+
+      e.evidence_ids.map(id=>`<span class="chip main" data-id="${id}">${esc(meta[id].label)} <span class="yr">${meta[id].y}</span></span>`).join('')+
+    `</div>`+
     `<div class="papers">`+
       e.papers.slice(0,10).map(p=>
         `<span class="chip${p.main?' main':''}" data-id="${p.id}">`+
@@ -172,5 +220,9 @@ function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>'
 """
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
-OUT.write_text(HTML.replace("__DATA__", payload))
-print(f"wrote {OUT} ({len(TL['eras'])} eras)")
+OUT.write_text(HTML.replace("__DATA__", payload)
+               .replace("__QUERY__", html.escape(TL.get("query", "")))
+               .replace("__NPAPERS__", str(stats["papers"]))
+               .replace("__NEDGES__", str(stats["edges"]))
+               .replace("__NPERIODS__", str(stats["periods"])))
+print(f"wrote {OUT} ({len(eras)} curated eras)")

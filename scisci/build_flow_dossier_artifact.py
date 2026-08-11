@@ -1,44 +1,59 @@
 #!/usr/bin/env python3
-"""Flow map + click-to-dossier: the citation-flow graph where clicking any paper
-opens its grounded dossier (built-on / contributed / received), and the lineage
-is navigable — parent/child chips re-center the dossier."""
+"""Render a reviewed abstract and citation-structure dossier for each KRISS focus paper."""
 import json
-import re
+import html
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FLOW = json.load((ROOT / "data" / "viz" / "disruption_flow.json").open())
 DOSS = json.load((ROOT / "data" / "viz" / "dossiers.json").open())
+CONTENT = json.load((ROOT / "data" / "viz" / "kriss_focus_content.json").open())
 OUT = ROOT / "artifacts" / "flow_dossier.html"
+
+flow_ids = {node["id"] for node in FLOW["nodes"]}
+if CONTENT["scope"]["query"] != FLOW.get("query"):
+    raise SystemExit("focus content query does not match the flow graph")
+if set(CONTENT["papers"]) != flow_ids or set(DOSS) != flow_ids:
+    raise SystemExit("focus content and dossier IDs do not exactly match the flow graph")
+if CONTENT["scope"].get("source_support_review") != "PASS":
+    raise SystemExit("focus content is not source-support reviewed")
 
 # meta map for [W] chip resolution: flow nodes + all dossier parents/children
 meta = {}
 for n in FLOW["nodes"]:
-    meta[n["id"]] = {"t": n["title"], "y": n["year"], "a": n["authors"], "c": n["cited"]}
+    meta[n["id"]] = {"t": n["title"], "y": n["year"], "a": n["authors"], "c": n["cited"],
+                     "kriss": n.get("kriss", False), "source_set": n.get("source_set")}
 for w, d in DOSS.items():
     for p in d["parents"] + d["children"]:
         meta.setdefault(p["id"], {"t": p["t"], "y": p.get("y"), "a": [], "c": p.get("c", 0)})
 
 nodes = [{"id": n["id"], "t": n["title"], "y": n["year"], "c": n["cited"],
-          "main": n["main"], "seed": n["seed"]} for n in FLOW["nodes"]]
+          "main": n["main"], "seed": n["seed"], "kriss": n.get("kriss", False),
+          "source_set": n.get("source_set")} for n in FLOW["nodes"]]
 edges = [{"s": e["source"], "d": e["target"], "m": e.get("main", False)} for e in FLOW["edges"]]
-payload = json.dumps({"nodes": nodes, "edges": edges, "dossiers": DOSS, "meta": meta},
+dossiers = {paper_id: {key: value for key, value in dossier.items()
+                       if key != "narrative_mode"}
+            for paper_id, dossier in DOSS.items()}
+payload = json.dumps({"nodes": nodes, "edges": edges, "dossiers": dossiers, "meta": meta,
+                      "content": CONTENT["papers"], "content_scope": CONTENT["scope"]},
                      ensure_ascii=False)
+stats = {"papers": len(nodes), "edges": len(edges)}
 
-HTML = r"""<title>인용 계보 + 논문 서사 — Science of Science</title>
+HTML = r"""<!doctype html><meta charset="utf-8">
+<title>중량법 표준가스 — 초록 검토·인용 구조 dossier</title>
 <style>
   :root{--paper:#FBFAF7;--ink:#1B2530;--ink2:#5A6675;--muted:#8B96A3;--line:#E4E0D8;
-    --panel:#F3F0EA;--panel-br:#E0DBD1;--spine:#C8792E;--spine-soft:#E7B788;--node-off:#9AA6B2;
+    --panel:#F3F0EA;--panel-br:#E0DBD1;--spine:#C8792E;--spine-soft:#E7B788;--node-off:#9AA6B2;--kriss:#2F7183;
     --grid:#EDE9E1;--link:#3F7385;--ext:#5E7A86;--dispute:#C0453B;--chip:#EFEAE1;--chip-br:#DED7CB;}
   @media (prefers-color-scheme:dark){:root{--paper:#0F151A;--ink:#E7EDF3;--ink2:#A9B6C2;
-    --muted:#6E7C8A;--line:#232D36;--panel:#141C23;--panel-br:#27323C;--spine:#E0913F;
+    --muted:#6E7C8A;--line:#232D36;--panel:#141C23;--panel-br:#27323C;--spine:#E0913F;--kriss:#75AEC0;
     --spine-soft:#7A5628;--node-off:#5A6B78;--grid:#1A222A;--link:#79AABC;--ext:#6FA0B0;
     --dispute:#D66A60;--chip:#18212A;--chip-br:#2A3540;}}
   :root[data-theme="light"]{--paper:#FBFAF7;--ink:#1B2530;--ink2:#5A6675;--muted:#8B96A3;--line:#E4E0D8;
-    --panel:#F3F0EA;--panel-br:#E0DBD1;--spine:#C8792E;--spine-soft:#E7B788;--node-off:#9AA6B2;
+    --panel:#F3F0EA;--panel-br:#E0DBD1;--spine:#C8792E;--spine-soft:#E7B788;--node-off:#9AA6B2;--kriss:#2F7183;
     --grid:#EDE9E1;--link:#3F7385;--ext:#5E7A86;--dispute:#C0453B;--chip:#EFEAE1;--chip-br:#DED7CB;}
   :root[data-theme="dark"]{--paper:#0F151A;--ink:#E7EDF3;--ink2:#A9B6C2;--muted:#6E7C8A;--line:#232D36;
-    --panel:#141C23;--panel-br:#27323C;--spine:#E0913F;--spine-soft:#7A5628;--node-off:#5A6B78;
+    --panel:#141C23;--panel-br:#27323C;--spine:#E0913F;--spine-soft:#7A5628;--node-off:#5A6B78;--kriss:#75AEC0;
     --grid:#1A222A;--link:#79AABC;--ext:#6FA0B0;--dispute:#D66A60;--chip:#18212A;--chip-br:#2A3540;}
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);
@@ -49,6 +64,7 @@ HTML = r"""<title>인용 계보 + 논문 서사 — Science of Science</title>
   h1{font-size:clamp(24px,3.6vw,36px);line-height:1.08;letter-spacing:-.02em;margin:.3em 0 .28em;
     text-wrap:balance;font-weight:760}
   .lede{font-size:16px;color:var(--ink2);max-width:70ch;margin:0 0 18px}
+  .reviewline{font:11.5px ui-monospace,Menlo,monospace;color:var(--muted);margin:-8px 0 18px}
   .layout{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start}
   @media (max-width:900px){.layout{grid-template-columns:1fr}}
   .canvas-wrap{border:1px solid var(--line);border-radius:12px;overflow-x:auto}
@@ -58,6 +74,8 @@ HTML = r"""<title>인용 계보 + 논문 서사 — Science of Science</title>
   .edge.spine{stroke:var(--spine);opacity:.9;stroke-width:2.4}
   .node{cursor:pointer}
   .node circle{stroke:var(--paper);stroke-width:1.5}
+  .node.main circle{stroke:var(--spine);stroke-width:3}
+  .node.seed circle{stroke-dasharray:3 2}
   .node.sel circle{stroke:var(--ink);stroke-width:2.5}
   .dossier{border:1px solid var(--panel-br);background:var(--panel);border-radius:12px;
     padding:18px 20px;position:sticky;top:16px;min-height:340px}
@@ -66,7 +84,13 @@ HTML = r"""<title>인용 계보 + 논문 서사 — Science of Science</title>
     padding:2px 9px;margin:0 6px 6px 0}
   .dossier h2{font-size:18px;line-height:1.25;margin:.4em 0 .2em}
   .dmeta{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:12px}
+  .content-label{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 5px}
   .narr{font-size:14.5px;margin:0 0 16px;line-height:1.62}
+  .scope{font-size:12px;color:var(--muted);margin:-6px 0 14px}
+  .struct{font-size:12.5px;color:var(--ink2);margin:0 0 14px;border-left:2px solid var(--spine);padding-left:10px}
+  details.abstract{margin:0 0 16px;border-top:1px solid var(--panel-br);border-bottom:1px solid var(--panel-br);padding:8px 0}
+  details.abstract summary{cursor:pointer;font-size:12px;color:var(--link)}
+  details.abstract p{font-size:12.5px;color:var(--ink2);line-height:1.55;margin:8px 0 4px}
   .lin{display:grid;grid-template-columns:1fr;gap:5px;margin-bottom:12px}
   .lin .h{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.06em;color:var(--ink2);
     margin-bottom:2px}
@@ -85,19 +109,21 @@ HTML = r"""<title>인용 계보 + 논문 서사 — Science of Science</title>
   :focus-visible{outline:2px solid var(--spine);outline-offset:2px}
 </style>
 <div class="wrap">
-  <div class="eyebrow">Science of Science · Citation lineage + paper narrative</div>
-  <h1>논문을 클릭하면, 그 논문의 서사가 열린다</h1>
-  <p class="lede">시간축 인용 흐름 위에서 아무 논문이나 클릭하세요. 오른쪽에 그 논문의
-  <b>근거 기반 dossier</b>가 열립니다 — ① 무엇을 딛고 섰나(부모 인용) ② 무엇을 기여했나(초록)
-  ③ 어떻게 이어졌나(자식 인용). 모든 서술은 실제 인용에 앵커링돼 [W] 칩·목록을 클릭하면
-  계보를 따라 이동합니다.</p>
+  <div class="eyebrow">KRISS focus view · Reviewed abstract + structural citation dossier</div>
+  <h1>한 논문의 내용과 앞뒤 인용 관계를 함께 읽는다</h1>
+  <p class="lede"><b>“__QUERY__”</b> 질의 서브그래프에서 논문을 클릭하면,
+  오른쪽에 제목·초록을 검토한 한국어 요약과 범위, OpenAlex 초록, 관측된 코퍼스 내부 부모·자식 인용 관계가
+  차례로 열립니다. 내용 요약과 인용 구조를 분리해 보여주며 과학적 기여를 자동 생성하지 않습니다.</p>
+  <p class="reviewline">CONTENT SOURCE_SUPPORT_REVIEW PASS · DOMAIN_EXPERT_REVIEW NOT_RUN</p>
   <div class="layout">
     <div class="canvas-wrap"><svg id="viz"></svg></div>
-    <div class="dossier" id="dossier"><p class="empty">← 논문 노드를 클릭하면 서사가 여기에 표시됩니다. ★ = 중심경로.</p></div>
+    <div class="dossier" id="dossier"><p class="empty">← 논문 노드를 클릭하면 검토 요약과 인용 구조가 표시됩니다.</p></div>
   </div>
-  <p class="foot">부모/자식은 코퍼스 내 실제 인용 관계. 서술은 그 논문의 인용 이웃과 초록에 근거해 생성
-  (gpt-oss:120b), 제공된 논문만 [W]로 인용하고 없는 건 지어내지 않도록 제약. paper-curation이 관계를
-  LLM 추론으로 만드는 것과 달리, 여기 계보는 인용 기록에 근거합니다.</p>
+  <p class="foot">범위: 질의 조건부 __NPAPERS__편·직접 인용 __NEDGES__건 서브그래프. 내용은 CURATED_ABSTRACT_REVIEW,
+  관계는 STRUCTURAL_LINKS입니다. 부모는 해당 논문이 인용한
+  코퍼스 내부 선행 레코드, 자식은 해당 논문을 인용한 후속 레코드입니다. 목록은 피인용수 기준 각 5편까지
+  표시하며 전체 수는 별도로 보존합니다. 측정·화학 분야 전문가 검토는 아직 수행하지 않았고, 인용 관계는
+  영향력·계승·인과 또는 내용상 동의를 뜻하지 않습니다.</p>
 </div>
 <script>
 const D=__DATA__; const NS='http://www.w3.org/2000/svg';
@@ -105,10 +131,10 @@ const svg=document.getElementById('viz'), dossier=document.getElementById('dossi
 const meta=D.meta, DOSS=D.dossiers, id2n=new Map(D.nodes.map(n=>[n.id,n]));
 
 // ---- layout (X=year, barycentric Y) ----
-const years=D.nodes.map(n=>n.y), yMin=Math.min(...years), yMax=Math.max(...years);
+const years=D.nodes.map(n=>n.y), yMin=Math.min(...years), yMax=Math.max(...years), yearSpan=Math.max(1,yMax-yMin);
 const W=Math.max(560,(yMax-yMin)*26+120), H=560, padL=54,padR=54,padT=30,padB=42;
-const xOf=y=>padL+(y-yMin)/(yMax-yMin)*(W-padL-padR);
-const cmax=Math.max(...D.nodes.map(n=>n.c)); const rOf=c=>4.5+Math.sqrt(c/cmax)*17;
+const xOf=y=>padL+(y-yMin)/yearSpan*(W-padL-padR);
+const cmax=Math.max(1,...D.nodes.map(n=>n.c)); const rOf=c=>4.5+Math.sqrt(c/cmax)*17;
 const nbr=new Map(D.nodes.map(n=>[n.id,[]]));
 D.edges.forEach(e=>{if(id2n.has(e.s)&&id2n.has(e.d)){nbr.get(e.s).push(e.d);nbr.get(e.d).push(e.s);}});
 const cy=padT+(H-padT-padB)/2;
@@ -123,7 +149,7 @@ for(let it=0;it<80;it++){
       if(Math.abs(dy)<need){const p=(need-Math.abs(dy))/2*(dy<0?-1:1);A._y+=p;B._y-=p;}}}
 }
 svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
-svg.setAttribute('role','img');svg.setAttribute('aria-label','인용 흐름 지도; 노드 클릭 시 서사 표시');
+svg.setAttribute('role','img');svg.setAttribute('aria-label','중량법 표준가스 질의 서브그래프; 노드 클릭 시 초록 검토 요약과 인용 구조 표시');
 for(let y=Math.ceil(yMin/3)*3;y<=yMax;y+=3){const x=xOf(y);
   const t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',H-padB+20);
   t.setAttribute('text-anchor','middle');t.setAttribute('class','yr');t.textContent="'"+String(y).slice(2);
@@ -135,11 +161,10 @@ for(let y=Math.ceil(yMin/3)*3;y<=yMax;y+=3){const x=xOf(y);
   p.setAttribute('class','edge'+(e.m?' spine':''));svg.appendChild(p);});
 const gmap={};
 D.nodes.forEach(n=>{
-  const g=document.createElementNS(NS,'g');g.setAttribute('class','node');g.setAttribute('tabindex','0');
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','node'+(n.main?' main':'')+(n.seed?' seed':''));g.setAttribute('tabindex','0');
   g.setAttribute('transform',`translate(${n._x},${n._y})`);
   const c=document.createElementNS(NS,'circle');c.setAttribute('r',rOf(n.c));
-  c.setAttribute('fill',n.main?'var(--spine)':'var(--node-off)');
-  if(n.seed){c.setAttribute('stroke','var(--ink)');c.setAttribute('stroke-dasharray','2 2');}
+  c.setAttribute('fill',n.kriss?'var(--kriss)':'var(--node-off)');
   g.appendChild(c);
   g.addEventListener('click',()=>select(n.id));
   g.addEventListener('keydown',ev=>{if(ev.key==='Enter')select(n.id);});
@@ -148,11 +173,12 @@ D.nodes.forEach(n=>{
 function select(id){
   Object.values(gmap).forEach(g=>g.classList.remove('sel'));
   if(gmap[id])gmap[id].classList.add('sel');
-  const d=DOSS[id], m=meta[id]||{};
+  const d=DOSS[id], m=meta[id]||{}, c=D.content[id];
   if(!d){ // paper outside dossier set → offer OpenAlex
     dossier.innerHTML=`<h2>${esc(m.t||id)}</h2><div class="dmeta">${m.y||''} · 이 논문은 상세 dossier 범위 밖입니다.</div>`+
       `<a class="cite" href="https://openalex.org/${id}" target="_blank">OpenAlex에서 열기 ↗</a>`;return;}
-  const roles=d.role.map(r=>`<span class="role">${esc(r)}</span>`).join('');
+  const roles=[d.kriss?'KRISS':'BACKGROUND','SOURCE SUPPORT PASS',...(d.role||[])]
+    .map(r=>`<span class="role">${esc(r)}</span>`).join('');
   const refRow=(p)=>`<div class="ref" data-id="${p.id}"><span>${esc(trunc(p.t,52))}</span>`+
     `<span style="display:flex;gap:6px"><span class="y">${p.y||''}</span>`+
     `${p.rel?`<span class="rel ${p.rel}">${p.rel}</span>`:''}</span></div>`;
@@ -161,10 +187,13 @@ function select(id){
     `<h2>${esc(m.t||id)}</h2>`+
     `<div class="dmeta">${esc((m.a||[]).join(', '))} ${m.y?'· '+m.y:''} · 피인용 ${(m.c||0).toLocaleString()} · `+
       `부모 ${d.n_parents} / 자식 ${d.n_children}</div>`+
-    `<p class="narr">${linkCites(d.narrative)}</p>`+
-    (d.parents.length?`<div class="lin"><div class="h">↑ 딛고 선 것 (부모)</div>${d.parents.map(refRow).join('')}</div>`:'')+
-    (d.children.length?`<div class="lin"><div class="h">↓ 이어짐 (자식)</div>${d.children.map(refRow).join('')}</div>`:'')+
-    `<a class="cite" href="https://openalex.org/${id}" target="_blank">OpenAlex ↗</a>`;
+    `<p class="content-label">${esc(c.label)}</p><p class="narr">${esc(c.summary)}</p>`+
+    `<p class="scope">범위: ${esc(c.scope_note)}</p>`+
+    `<p class="struct">인용 구조: ${linkCites(d.narrative)}</p>`+
+    (d.abstract?`<details class="abstract"><summary>OpenAlex 초록 보기</summary><p>${esc(d.abstract)}</p></details>`:'')+
+    (d.parents.length?`<div class="lin"><div class="h">↑ 이 논문이 인용한 선행 레코드 (상위 표시)</div>${d.parents.map(refRow).join('')}</div>`:'')+
+    (d.children.length?`<div class="lin"><div class="h">↓ 이 논문을 인용한 후속 레코드 (상위 표시)</div>${d.children.map(refRow).join('')}</div>`:'')+
+    `<a class="cite" href="https://openalex.org/${id}" target="_blank">OpenAlex 레코드 ↗</a>`;
   dossier.querySelectorAll('.ref').forEach(r=>r.addEventListener('click',()=>nav(r.dataset.id)));
   dossier.querySelectorAll('.cite[data-id]').forEach(c=>c.addEventListener('click',()=>nav(c.dataset.id)));
 }
@@ -174,10 +203,13 @@ function linkCites(t){return esc(t||'').replace(/\[(W\d+)\]/g,(m,id)=>
   meta[id]?`<a class="cite" data-id="${id}" title="${esc(meta[id].t)}">[${id.slice(0,5)}…]</a>`:m);}
 function trunc(s,n){s=s||'';return s.length>n?s.slice(0,n-1)+'…':s;}
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-// open with the main-path anchor paper
-select('W2913773162' in DOSS ? 'W2913773162' : D.nodes[0].id);
+// Open with a current main-path anchor, never a stale domain-specific ID.
+select((D.nodes.find(n=>n.main)||D.nodes[0]).id);
 </script>
 """
 OUT.parent.mkdir(parents=True, exist_ok=True)
-OUT.write_text(HTML.replace("__DATA__", payload))
+OUT.write_text(HTML.replace("__DATA__", payload)
+               .replace("__QUERY__", html.escape(FLOW.get("query", "")))
+               .replace("__NPAPERS__", str(stats["papers"]))
+               .replace("__NEDGES__", str(stats["edges"])))
 print(f"wrote {OUT}: {len(nodes)} nodes, {len(DOSS)} dossiers")

@@ -1,232 +1,162 @@
 #!/usr/bin/env python3
-"""Render the temporal citation-flow data into a self-contained HTML artifact."""
+"""Render the KRISS query-conditioned citation flow as self-contained HTML."""
+
+import html
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data" / "viz" / "disruption_flow.json"
+DATA = ROOT / "data" / "viz" / "disruption_flow.json"  # historical filename
+CONTENT = ROOT / "data" / "viz" / "kriss_focus_content.json"
 OUT = ROOT / "artifacts" / "knowledge_flow.html"
 
-d = json.load(DATA.open())
-# slim payload for the page
-nodes = [{"id": n["id"], "t": n["title"], "y": n["year"], "c": n["cited"],
-          "a": n["authors"], "v": n.get("venue"), "seed": n["seed"], "main": n["main"]}
-         for n in d["nodes"]]
-edges = [{"s": e["source"], "d": e["target"], "r": e["rel"], "m": e.get("main", False)}
-         for e in d["edges"]]
-payload = json.dumps({"nodes": nodes, "edges": edges}, ensure_ascii=False)
+flow = json.load(DATA.open())
+content = json.load(CONTENT.open())
+flow_ids = {node["id"] for node in flow["nodes"]}
+if content["scope"]["query"] != flow.get("query"):
+    raise SystemExit("focus content query does not match the flow graph")
+if set(content["papers"]) != flow_ids:
+    raise SystemExit("focus content paper IDs do not exactly match the flow graph")
+if content["scope"].get("source_support_review") != "PASS":
+    raise SystemExit("focus content is not source-support reviewed")
+nodes = [{
+    "id": node["id"],
+    "t": node["title"],
+    "y": node["year"],
+    "c": node["cited"],
+    "a": node["authors"],
+    "v": node.get("venue"),
+    "seed": node["seed"],
+    "main": node["main"],
+    "kriss": node.get("kriss", False),
+    "source_set": node.get("source_set"),
+    "label": content["papers"][node["id"]]["label"],
+} for node in flow["nodes"]]
+edges = [{
+    "s": edge["source"],
+    "d": edge["target"],
+    "m": edge.get("main", False),
+} for edge in flow["edges"]]
+stats = {
+    "nodes": len(nodes),
+    "edges": len(edges),
+    "main": sum(node["main"] for node in nodes),
+    "kriss": sum(node["kriss"] for node in nodes),
+}
+payload = json.dumps({"query": flow.get("query", ""), "nodes": nodes, "edges": edges,
+                      "content": content["papers"], "content_scope": content["scope"]},
+                     ensure_ascii=False)
 
-HTML = r"""<title>지식의 흐름 — Science of Science 인용 계보</title>
+HTML = r"""<!doctype html><meta charset="utf-8">
+<title>중량법 표준가스 — 논문 단위 인용 흐름</title>
 <style>
-  :root{
-    --paper:#FBFAF7; --ink:#1B2530; --ink2:#5A6675; --muted:#8B96A3;
-    --line:#E4E0D8; --panel:#F3F0EA; --panel-br:#E0DBD1;
-    --spine:#C8792E; --spine-soft:#E7B788; --tributary:#5E7A86; --node-off:#9AA6B2;
-    --grid:#EDE9E1;
-  }
-  @media (prefers-color-scheme:dark){:root{
-    --paper:#0F151A; --ink:#E7EDF3; --ink2:#A9B6C2; --muted:#6E7C8A;
-    --line:#232D36; --panel:#151D24; --panel-br:#26313B;
-    --spine:#E0913F; --spine-soft:#7A5628; --tributary:#6FA0B0; --node-off:#5A6B78;
-    --grid:#1A222A;
-  }}
-  :root[data-theme="light"]{
-    --paper:#FBFAF7; --ink:#1B2530; --ink2:#5A6675; --muted:#8B96A3;
-    --line:#E4E0D8; --panel:#F3F0EA; --panel-br:#E0DBD1;
-    --spine:#C8792E; --spine-soft:#E7B788; --tributary:#5E7A86; --node-off:#9AA6B2; --grid:#EDE9E1;
-  }
-  :root[data-theme="dark"]{
-    --paper:#0F151A; --ink:#E7EDF3; --ink2:#A9B6C2; --muted:#6E7C8A;
-    --line:#232D36; --panel:#151D24; --panel-br:#26313B;
-    --spine:#E0913F; --spine-soft:#7A5628; --tributary:#6FA0B0; --node-off:#5A6B78; --grid:#1A222A;
-  }
+  :root{--paper:#FBFAF7;--ink:#1B2530;--ink2:#5A6675;--muted:#8B96A3;
+    --line:#E4E0D8;--panel:#F3F0EA;--panel-br:#E0DBD1;--spine:#C8792E;
+    --kriss:#2F7183;--background:#A7B0B8;--grid:#EDE9E1}
+  @media (prefers-color-scheme:dark){:root{--paper:#0F151A;--ink:#E7EDF3;--ink2:#A9B6C2;
+    --muted:#6E7C8A;--line:#232D36;--panel:#151D24;--panel-br:#26313B;--spine:#E0913F;
+    --kriss:#75AEC0;--background:#5A6B78;--grid:#1A222A}}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     line-height:1.5;-webkit-font-smoothing:antialiased}
   .wrap{max-width:1180px;margin:0 auto;padding:40px 24px 64px}
-  .eyebrow{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;
-    letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
-  h1{font-size:clamp(26px,4vw,40px);line-height:1.08;letter-spacing:-.02em;
-    margin:.35em 0 .3em;text-wrap:balance;font-weight:760}
-  .thesis{font-size:17px;color:var(--ink2);max-width:64ch;margin:0}
-  .legend{display:flex;flex-wrap:wrap;gap:18px 24px;margin:26px 0 8px;
-    font-size:13px;color:var(--ink2);align-items:center}
-  .legend .item{display:flex;align-items:center;gap:8px}
-  .sw{width:26px;height:0;border-top-width:3px;border-top-style:solid;flex:none}
-  .dot{width:12px;height:12px;border-radius:50%;flex:none}
-  .canvas-wrap{margin-top:14px;border:1px solid var(--line);border-radius:14px;
-    background:linear-gradient(var(--paper),var(--paper));overflow-x:auto;overflow-y:hidden}
-  svg{display:block}
-  .yr{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;fill:var(--muted)}
-  .glab{font-size:11.5px;fill:var(--ink2)}
-  text.node-label{font-size:11px;fill:var(--ink);pointer-events:none}
-  .edge{fill:none;stroke:var(--node-off);opacity:.28;stroke-width:1}
-  .edge.spine{stroke:var(--spine);opacity:.95;stroke-width:2.4}
-  .edge.ext{stroke:var(--tributary);opacity:.6;stroke-width:1.5}
-  .node{cursor:pointer}
-  .node circle{stroke:var(--paper);stroke-width:1.5}
-  .panel{margin-top:20px;border:1px solid var(--panel-br);background:var(--panel);
-    border-radius:12px;padding:18px 20px;min-height:96px}
-  .panel .role{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--spine)}
-  .panel h3{margin:.35em 0 .3em;font-size:18px;line-height:1.25}
-  .panel .meta{font-size:13.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
-  .panel a{color:var(--tributary);text-decoration:none;font-size:13px}
-  .panel a:hover{text-decoration:underline}
-  .hint{color:var(--muted);font-size:13px}
-  .foot{margin-top:26px;font-size:12.5px;color:var(--muted);max-width:70ch;
-    border-top:1px solid var(--line);padding-top:16px}
-  :focus-visible{outline:2px solid var(--spine);outline-offset:2px}
+  .eyebrow{font:12px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+  h1{font-size:clamp(26px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:.35em 0 .3em;font-weight:760}
+  .thesis{font-size:17px;color:var(--ink2);max-width:76ch;margin:0}
+  .contract{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 4px}
+  .badge{border:1px solid var(--panel-br);background:var(--panel);border-radius:999px;padding:4px 9px;
+    font:11px/1.3 ui-monospace,Menlo,monospace;color:var(--ink2)}
+  .reviewline{font:11.5px ui-monospace,Menlo,monospace;color:var(--muted);margin:8px 0 0}
+  .legend{display:flex;flex-wrap:wrap;gap:15px 22px;margin:20px 0 8px;font-size:13px;color:var(--ink2);align-items:center}
+  .item{display:flex;align-items:center;gap:8px}.sw{width:26px;height:0;border-top:3px solid;flex:none}
+  .dot{width:12px;height:12px;border-radius:50%;flex:none}.ring{border:3px solid var(--spine);background:transparent}
+  .canvas-wrap{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow-x:auto;overflow-y:hidden}
+  svg{display:block}.yr{font:11px ui-monospace,Menlo,monospace;fill:var(--muted)}
+  text.node-label{font-size:10.5px;fill:var(--ink);pointer-events:none;paint-order:stroke;
+    stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+  .edge{fill:none;stroke:var(--background);opacity:.35;stroke-width:1.2}.edge.spine{stroke:var(--spine);opacity:.95;stroke-width:2.6}
+  .node{cursor:pointer}.node circle{stroke:var(--paper);stroke-width:1.5}.node.main circle{stroke:var(--spine);stroke-width:3}
+  .node.seed circle{stroke-dasharray:3 2}
+  .panel{margin-top:20px;border:1px solid var(--panel-br);background:var(--panel);border-radius:12px;padding:18px 20px;min-height:96px}
+  .panel .role{font:11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--spine)}
+  .panel h3{margin:.35em 0 .3em;font-size:18px;line-height:1.25}.panel .meta{font-size:13.5px;color:var(--ink2)}
+  .panel .summary{font-size:14.5px;line-height:1.62;margin:12px 0 8px}.panel .scope{font-size:12px;color:var(--muted);margin:0 0 10px}
+  .panel a{color:var(--kriss);text-decoration:none;font-size:13px}.panel a:hover{text-decoration:underline}
+  .hint{color:var(--muted);font-size:13px}.foot{margin-top:26px;font-size:12.5px;color:var(--muted);max-width:86ch;
+    border-top:1px solid var(--line);padding-top:16px}:focus-visible{outline:2px solid var(--spine);outline-offset:2px}
 </style>
-
 <div class="wrap">
-  <div class="eyebrow">Science of Science · 인용 계보</div>
-  <h1>지식은 어떻게 흐르고 진화하는가</h1>
-  <p class="thesis">팀 규모와 <b>disruption</b> 연구 계보를 시간축 인용 흐름으로 본 지도.
-  굵은 호박색 <b>중심 줄기(main path)</b>는 SPC 분석으로 뽑은 이 분야 발전의 척추 —
-  개별 인용이 아니라 지식이 실제로 전달된 경로입니다.</p>
-
+  <div class="eyebrow">KRISS focus view · Query-conditioned citation subgraph</div>
+  <h1>중량법 표준가스 연구는 어떤 인용 경로로 이어졌는가</h1>
+  <p class="thesis"><b>“__QUERY__”</b> 질의로 선택된 논문과 그 코퍼스 내부 직접 인용을 시간축에 놓았습니다.
+  왼쪽→오른쪽은 <b>인용된 선행 논문 → 인용한 후속 논문</b>이라는 지식 흐름 방향이며, 실제 인용 행위는 반대입니다.</p>
+  <div class="contract"><span class="badge">QUERY_SUBGRAPH __NNODES__ PAPERS</span><span class="badge">DIRECT_EDGES __NEDGES__</span>
+    <span class="badge">KRISS __NKRISS__ · BACKGROUND __NBG__</span><span class="badge">SPC_MAIN_PATH __NMAIN__</span></div>
+  <p class="reviewline">CONTENT SOURCE_SUPPORT_REVIEW PASS · DOMAIN_EXPERT_REVIEW NOT_RUN</p>
   <div class="legend">
-    <span class="item"><span class="sw" style="border-top-color:var(--spine);border-top-width:3px"></span>중심 줄기 (main path)</span>
-    <span class="item"><span class="sw" style="border-top-color:var(--tributary);border-top-width:2px"></span>계승·방법 인용 (extends)</span>
-    <span class="item"><span class="sw" style="border-top-color:var(--node-off);opacity:.5"></span>일반 인용</span>
-    <span class="item"><span class="dot" style="background:var(--spine)"></span>줄기 논문</span>
-    <span class="item"><span class="dot" style="background:var(--node-off)"></span>주변 논문</span>
-    <span class="item hint">원 크기 = 피인용수 · 가로축 = 발표연도 · 클릭 = OpenAlex</span>
+    <span class="item"><span class="sw" style="border-top-color:var(--spine)"></span>SPC 중심경로 연결</span>
+    <span class="item"><span class="sw" style="border-top-color:var(--background);border-top-width:1px"></span>그 밖의 직접 인용</span>
+    <span class="item"><span class="dot" style="background:var(--kriss)"></span>KRISS 논문</span>
+    <span class="item"><span class="dot" style="background:var(--background)"></span>배경 문헌</span>
+    <span class="item"><span class="dot ring"></span>SPC 중심경로 노드</span>
+    <span class="item hint">원 크기 = OpenAlex 피인용수 · 점선 테두리 = 질의 시드 · 클릭 = OpenAlex 레코드</span>
   </div>
-
   <div class="canvas-wrap"><svg id="viz"></svg></div>
-
-  <div class="panel" id="panel">
-    <div class="role">노드에 마우스를 올리거나 클릭하세요</div>
-    <h3>지식 흐름 지도</h3>
-    <div class="meta">왼쪽(과거) → 오른쪽(현재)로 인용이 흐릅니다. 중심 줄기를 따라가면 이 분야가
-    계량지표 → 인용동학 → 팀·disruption 과학으로 전개된 궤적이 보입니다.</div>
-  </div>
-
-  <p class="foot">데이터: OpenAlex 8,449편 SciSci 코퍼스에서 질의로 추출한 32편 서브그래프,
-  코퍼스 내부 인용만 표시. 중심 줄기는 Search Path Count(SPC) 메인패스 분석.
-  인용 유형(extends)은 Semantic Scholar citation intent 기반(부분 커버리지).</p>
+  <div class="panel" id="panel"><div class="role">노드에 마우스를 올리거나 포커스하세요</div>
+    <h3>질의 조건부 인용 흐름</h3><div class="meta">노드를 가리키면 제목·초록 검토 요약과 범위가 열립니다.</div></div>
+  <p class="foot">데이터: KRISS 7,970편과 배경 문헌 10,882편의 혼합 코퍼스에서 추출한 __NNODES__편.
+  중심경로는 이 서브그래프에서 계산한 Search Path Count(SPC) 결과이므로 분야 전체의 유일한 발전 경로나
+  영향력·계승·인과를 뜻하지 않습니다. 논문 요약은 로컬 OpenAlex 제목·초록의 지지 범위를
+  검토했으며, 측정·화학 분야 전문가 검토는 아직 수행하지 않았습니다.</p>
 </div>
-
 <script>
-const DATA = __DATA__;
-const svg = document.getElementById('viz');
-const panel = document.getElementById('panel');
-const NS = 'http://www.w3.org/2000/svg';
-
-const years = DATA.nodes.map(n=>n.y);
-const yMin = Math.min(...years), yMax = Math.max(...years);
-const W = Math.max(920, (yMax-yMin)*44 + 160), H = 560;
-const padL=70, padR=70, padT=36, padB=44;
-const xOf = y => padL + (y-yMin)/(yMax-yMin) * (W-padL-padR);
-const cmax = Math.max(...DATA.nodes.map(n=>n.c));
-const rOf = c => 5 + Math.sqrt(c/cmax)*20;
-
-// ---- layout: X=year, Y=barycentric crossing reduction + overlap resolution ----
-const id2n = new Map(DATA.nodes.map(n=>[n.id,n]));
-const nbrs = new Map(DATA.nodes.map(n=>[n.id,[]]));
-DATA.edges.forEach(e=>{ if(id2n.has(e.s)&&id2n.has(e.d)){ nbrs.get(e.s).push(e.d); nbrs.get(e.d).push(e.s);} });
-// init Y: main path centered, others spread by index parity
-const cy = padT + (H-padT-padB)/2;
-DATA.nodes.forEach((n,i)=>{ n._x = xOf(n.y); n._y = n.main ? cy : cy + ((i%2)?1:-1)*(60+ (i%5)*26); });
-for(let it=0; it<80; it++){
-  DATA.nodes.forEach(n=>{
-    const ns = nbrs.get(n.id);
-    if(ns.length){ let s=0; ns.forEach(m=>s+=id2n.get(m)._y); let t=s/ns.length;
-      n._y += (t-n._y)* (n.main?0.12:0.32); }
-    n._y = Math.max(padT+rOf(n.c), Math.min(H-padB-rOf(n.c), n._y));
-  });
-  // resolve overlaps for nodes close in X
-  for(let a=0;a<DATA.nodes.length;a++)for(let b=a+1;b<DATA.nodes.length;b++){
-    const A=DATA.nodes[a],B=DATA.nodes[b];
-    if(Math.abs(A._x-B._x)<34){ const dy=A._y-B._y, need=rOf(A.c)+rOf(B.c)+6;
-      if(Math.abs(dy)<need){ const push=(need-Math.abs(dy))/2*(dy<0?-1:1);
-        A._y+=push; B._y-=push; }}
-  }
+const DATA=__DATA__,svg=document.getElementById('viz'),panel=document.getElementById('panel'),NS='http://www.w3.org/2000/svg';
+const years=DATA.nodes.map(n=>n.y),yMin=Math.min(...years),yMax=Math.max(...years),yearSpan=Math.max(1,yMax-yMin);
+const W=Math.max(920,yearSpan*44+160),H=560,padL=70,padR=70,padT=36,padB=44;
+const xOf=y=>padL+(y-yMin)/yearSpan*(W-padL-padR),cmax=Math.max(1,...DATA.nodes.map(n=>n.c));
+const rOf=c=>5+Math.sqrt(c/cmax)*20,id2n=new Map(DATA.nodes.map(n=>[n.id,n])),nbrs=new Map(DATA.nodes.map(n=>[n.id,[]]));
+DATA.edges.forEach(e=>{if(id2n.has(e.s)&&id2n.has(e.d)){nbrs.get(e.s).push(e.d);nbrs.get(e.d).push(e.s);}});
+const cy=padT+(H-padT-padB)/2;
+DATA.nodes.forEach((n,i)=>{n._x=xOf(n.y);n._y=n.main?cy:cy+((i%2)?1:-1)*(60+(i%5)*26);});
+for(let it=0;it<80;it++){
+  DATA.nodes.forEach(n=>{const ns=nbrs.get(n.id);if(ns.length){let s=0;ns.forEach(m=>s+=id2n.get(m)._y);n._y+=(s/ns.length-n._y)*(n.main?.12:.32);}
+    n._y=Math.max(padT+rOf(n.c),Math.min(H-padB-rOf(n.c),n._y));});
+  for(let a=0;a<DATA.nodes.length;a++)for(let b=a+1;b<DATA.nodes.length;b++){const A=DATA.nodes[a],B=DATA.nodes[b];
+    if(Math.abs(A._x-B._x)<34){const dy=A._y-B._y,need=rOf(A.c)+rOf(B.c)+6;if(Math.abs(dy)<need){const push=(need-Math.abs(dy))/2*(dy<0?-1:1);A._y+=push;B._y-=push;}}}
 }
-
-function edgePath(e){
-  const a=id2n.get(e.s), b=id2n.get(e.d);
-  const mx=(a._x+b._x)/2;
-  return `M${a._x},${a._y} C${mx},${a._y} ${mx},${b._y} ${b._x},${b._y}`;
-}
-
-// ---- render ----
-svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-svg.setAttribute('width',W); svg.setAttribute('height',H);
-svg.setAttribute('role','img');
-svg.setAttribute('aria-label','팀 규모와 disruption 연구의 시간축 인용 흐름 지도');
-
-// grid: year ticks
-for(let y=Math.ceil(yMin/2)*2; y<=yMax; y+=2){
-  const x=xOf(y);
-  const ln=document.createElementNS(NS,'line');
-  ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.setAttribute('y1',padT-8);ln.setAttribute('y2',H-padB+6);
-  ln.setAttribute('stroke','var(--grid)');ln.setAttribute('stroke-width','1');
-  svg.appendChild(ln);
-  const tx=document.createElementNS(NS,'text');
-  tx.setAttribute('x',x);tx.setAttribute('y',H-padB+22);tx.setAttribute('text-anchor','middle');
-  tx.setAttribute('class','yr');tx.textContent="'"+String(y).slice(2);
-  svg.appendChild(tx);
-}
-// arrowhead
-const defs=document.createElementNS(NS,'defs');
-defs.innerHTML=`<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--spine)"/></marker>`;
-svg.appendChild(defs);
-
-// edges (draw non-spine first, spine on top)
-const eSorted=[...DATA.edges].sort((a,b)=>(a.m?1:0)-(b.m?1:0));
-eSorted.forEach(e=>{
-  if(!id2n.has(e.s)||!id2n.has(e.d))return;
-  const p=document.createElementNS(NS,'path');
-  p.setAttribute('d',edgePath(e));
-  p.setAttribute('class','edge'+(e.m?' spine':(e.r==='extends'?' ext':'')));
-  if(e.m) p.setAttribute('marker-end','url(#ah)');
-  svg.appendChild(p);
-});
-
-// nodes
-DATA.nodes.forEach(n=>{
-  const g=document.createElementNS(NS,'g');
-  g.setAttribute('class','node'); g.setAttribute('tabindex','0');
-  g.setAttribute('transform',`translate(${n._x},${n._y})`);
-  const c=document.createElementNS(NS,'circle');
-  c.setAttribute('r',rOf(n.c));
-  c.setAttribute('fill', n.main?'var(--spine)':'var(--node-off)');
-  if(n.seed){ c.setAttribute('stroke','var(--ink)'); c.setAttribute('stroke-width','2'); c.setAttribute('stroke-dasharray','2 2'); }
-  g.appendChild(c);
-  // label only for main-path / high-cite to avoid clutter
-  if(n.main || n.c>1400){
-    const t=document.createElementNS(NS,'text');
-    t.setAttribute('class','node-label');
-    t.setAttribute('x',0); t.setAttribute('y',rOf(n.c)+13);
-    t.setAttribute('text-anchor','middle');
-    let short=n.t.length>26?n.t.slice(0,25)+'…':n.t;
-    t.textContent=short;
-    g.appendChild(t);
-  }
-  const show=()=>render(n);
-  g.addEventListener('mouseenter',show);
-  g.addEventListener('focus',show);
-  g.addEventListener('click',()=>window.open('https://openalex.org/'+n.id,'_blank'));
-  g.addEventListener('keydown',ev=>{if(ev.key==='Enter')window.open('https://openalex.org/'+n.id,'_blank');});
-  svg.appendChild(g);
-});
-
-function render(n){
-  const role = n.main ? '중심 줄기 · MAIN PATH' : (n.seed?'질의 시드 논문':'주변 논문');
-  panel.innerHTML =
-    `<div class="role">${role}</div>`+
-    `<h3>${esc(n.t)}</h3>`+
+const mainOrder=[...DATA.nodes].filter(n=>n.main).sort((a,b)=>a.y-b.y||a._y-b._y);
+mainOrder.forEach((n,i)=>n._labelAbove=i%2===1);
+const edgePath=e=>{const a=id2n.get(e.s),b=id2n.get(e.d),mx=(a._x+b._x)/2;return `M${a._x},${a._y} C${mx},${a._y} ${mx},${b._y} ${b._x},${b._y}`;};
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('role','img');
+svg.setAttribute('aria-label','중량법 표준가스 질의 서브그래프의 시간축 직접 인용 흐름');
+for(let y=Math.ceil(yMin/2)*2;y<=yMax;y+=2){const x=xOf(y),ln=document.createElementNS(NS,'line');
+  ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.setAttribute('y1',padT-8);ln.setAttribute('y2',H-padB+6);ln.setAttribute('stroke','var(--grid)');svg.appendChild(ln);
+  const tx=document.createElementNS(NS,'text');tx.setAttribute('x',x);tx.setAttribute('y',H-padB+22);tx.setAttribute('text-anchor','middle');tx.setAttribute('class','yr');tx.textContent="'"+String(y).slice(2);svg.appendChild(tx);}
+[...DATA.edges].sort((a,b)=>(a.m?1:0)-(b.m?1:0)).forEach(e=>{if(!id2n.has(e.s)||!id2n.has(e.d))return;const p=document.createElementNS(NS,'path');p.setAttribute('d',edgePath(e));p.setAttribute('class','edge'+(e.m?' spine':''));svg.appendChild(p);});
+DATA.nodes.forEach(n=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','node'+(n.main?' main':'')+(n.seed?' seed':''));g.setAttribute('tabindex','0');g.setAttribute('transform',`translate(${n._x},${n._y})`);
+  const c=document.createElementNS(NS,'circle');c.setAttribute('r',rOf(n.c));c.setAttribute('fill',n.kriss?'var(--kriss)':'var(--background)');g.appendChild(c);
+  if(n.main){const t=document.createElementNS(NS,'text');t.setAttribute('class','node-label');t.setAttribute('x',0);
+    t.setAttribute('y',n._labelAbove?-rOf(n.c)-9:rOf(n.c)+16);t.setAttribute('text-anchor','middle');
+    t.textContent=n.label.length>20?n.label.slice(0,19)+'…':n.label;g.appendChild(t);}
+  const show=()=>render(n);g.addEventListener('mouseenter',show);g.addEventListener('focus',show);g.addEventListener('click',()=>window.open('https://openalex.org/'+n.id,'_blank'));
+  g.addEventListener('keydown',ev=>{if(ev.key==='Enter')window.open('https://openalex.org/'+n.id,'_blank');});svg.appendChild(g);});
+function render(n){const labels=[n.kriss?'KRISS':'BACKGROUND'];if(n.main)labels.push('SPC MAIN PATH');if(n.seed)labels.push('QUERY SEED');const c=DATA.content[n.id];
+  panel.innerHTML=`<div class="role">${labels.join(' · ')}</div><h3>${esc(n.t)}</h3>`+
     `<div class="meta">${esc((n.a||[]).join(', '))} · ${n.y} · ${esc(n.v||'')} · 피인용 ${n.c.toLocaleString()}</div>`+
-    `<a href="https://openalex.org/${n.id}" target="_blank" rel="noopener">OpenAlex에서 열기 ↗</a>`;
-}
-function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+    `<p class="summary"><b>${esc(c.label)}</b><br>${esc(c.summary)}</p><p class="scope">범위: ${esc(c.scope_note)}</p>`+
+    `<a href="https://openalex.org/${n.id}" target="_blank" rel="noopener">OpenAlex 레코드 열기 ↗</a>`;}
+function esc(s){return String(s||'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));}
 </script>
 """
 
+rendered = (HTML.replace("__DATA__", payload)
+            .replace("__QUERY__", html.escape(flow.get("query", "")))
+            .replace("__NNODES__", str(stats["nodes"]))
+            .replace("__NEDGES__", str(stats["edges"]))
+            .replace("__NKRISS__", str(stats["kriss"]))
+            .replace("__NBG__", str(stats["nodes"] - stats["kriss"]))
+            .replace("__NMAIN__", str(stats["main"])))
 OUT.parent.mkdir(parents=True, exist_ok=True)
-OUT.write_text(HTML.replace("__DATA__", payload))
-print(f"wrote {OUT} ({len(nodes)} nodes)")
+OUT.write_text(rendered)
+print(f"wrote {OUT}: {stats['nodes']} nodes, {stats['edges']} edges, "
+      f"{stats['kriss']} KRISS")
