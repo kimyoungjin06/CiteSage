@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Grounded per-paper dossiers = each paper's place in the intellectual lineage.
+"""Per-paper structural dossiers for the active query-conditioned flow graph.
 
 For every paper in the flow subgraph, compute the STRUCTURAL skeleton from real
 citations — parents (what it cites in-corpus), children (what cites it), role —
-then have an LLM write a grounded narrative that may ONLY reference those papers,
-citing them as [Wxxx]. Reception tone (extends vs disputes) is drawn from the
-citing children; the model is told to say "reception unclear" rather than invent.
+The default output contains only observed citation structure and the corpus
+abstract. LLM prose is explicit opt-in via ``--llm-narratives`` and must receive
+a separate source-support review before public use.
 
 Output: data/viz/dossiers.json  {wid: {parents, children, n_children, role, narrative}}
 """
 import json
+import argparse
 import sys
 import urllib.request
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,6 +23,21 @@ EDGE_INTENT = ROOT / "data" / "index" / "edge_intent.jsonl"
 OUT = ROOT / "data" / "viz" / "dossiers.json"
 from scisci_config import LLM_BASE  # noqa: E402
 from scisci_config import GEN_MODEL as MODEL  # noqa: E402
+
+
+class _PlainText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+
+def plain_text(value):
+    parser = _PlainText()
+    parser.feed(value or "")
+    return "".join(parser.parts)
 
 
 def llm(prompt, max_tokens=1600):
@@ -54,6 +71,10 @@ def reception(child_id, parent_id, ei):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--llm-narratives", action="store_true",
+                    help="generate interpretive prose; requires later source-support review")
+    args = ap.parse_args()
     corpus = {json.loads(l)["id"]: json.loads(l) for l in CORPUS.open()}
     ei = load_intents()
     main_path = set(FLOW["main_path"])
@@ -83,7 +104,7 @@ def main():
             role.append("코퍼스 뿌리")
 
         def brief(x):
-            return {"id": x, "t": corpus[x]["title"], "y": corpus[x].get("year"),
+            return {"id": x, "t": plain_text(corpus[x]["title"]), "y": corpus[x].get("year"),
                     "c": corpus[x].get("cited_by_count") or 0} if x in corpus else None
 
         top_parents = [b for b in (brief(p) for p in parents[:5]) if b]
@@ -94,14 +115,20 @@ def main():
                 b["rel"] = reception(c, W, ei)
                 top_children.append(b)
 
-        # grounded narrative
+        # Structural-only is the public default. It reports counts and exact
+        # relationships; the corpus abstract is stored separately for reading.
         pj = "\n".join(f"[{p['id']}] {p['t']} ({p['y']})" for p in top_parents) or "(없음 — 코퍼스 내 인용한 논문 없음)"
         cj = "\n".join(f"[{c['id']}] {c['t']} ({c['y']})" for c in top_children) or "(없음)"
+        narrative = (
+            f"이 논문은 현재 코퍼스 안에서 선행 논문 {len(parents)}편을 직접 인용하고, "
+            f"후속 논문 {len(children)}편에서 직접 인용된다. "
+            f"화면에는 피인용수 기준 상위 부모·자식 각 5편까지 표시한다."
+        )
         prompt = (
-            f"You are writing a grounded dossier entry for ONE paper in a Science-of-"
-            f"Science citation lineage. Use ONLY the papers listed; cite them as [Wxxxx]; "
+            f"You are writing a grounded dossier entry for ONE paper in a query-conditioned "
+            f"citation lineage for query: {FLOW.get('query')}. Use ONLY the papers listed; cite them as [Wxxxx]; "
             f"do NOT invent papers or findings.\n\n"
-            f"FOCAL PAPER [{W}]: {r['title']} ({r.get('year')})\n"
+            f"FOCAL PAPER [{W}]: {plain_text(r['title'])} ({r.get('year')})\n"
             f"Abstract: {(r.get('abstract') or '')[:1400]}\n\n"
             f"IT BUILDS ON (papers it cites, in corpus):\n{pj}\n\n"
             f"IT IS CITED BY (papers citing it, in corpus):\n{cj}\n\n"
@@ -111,17 +138,21 @@ def main():
             f"say so, otherwise describe as 계승/확장. If parents or children are '(없음)', "
             f"say so plainly rather than inventing.\n"
             f'Respond ONLY JSON: {{"narrative":"..."}}')
-        narrative = ""
-        try:
-            out = llm(prompt)
-            s, e = out.find("{"), out.rfind("}")
-            narrative = json.loads(out[s:e + 1]).get("narrative", "")
-        except Exception as ex:
-            print(f"  narr err {W}: {ex}", file=sys.stderr)
+        if args.llm_narratives:
+            try:
+                out = llm(prompt)
+                s, e = out.find("{"), out.rfind("}")
+                narrative = json.loads(out[s:e + 1]).get("narrative", "")
+            except Exception as ex:
+                print(f"  narr err {W}: {ex}", file=sys.stderr)
 
         dossiers[W] = {"parents": top_parents, "children": top_children,
                        "n_children": len(children), "n_parents": len(parents),
-                       "role": role, "narrative": narrative}
+                       "role": role, "narrative": narrative,
+                       "narrative_mode": "LLM_REVIEW_REQUIRED" if args.llm_narratives else "STRUCTURAL_ONLY",
+                       "abstract": r.get("abstract") or "",
+                       "source_set": r.get("source_set"),
+                       "kriss": r.get("source_set") == "seed_authors"}
         if k % 8 == 0:
             print(f"[{k}/{len(focal)}] {W} parents={len(parents)} children={len(children)}",
                   file=sys.stderr)

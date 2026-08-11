@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Temporal alluvial artifact: research themes as stacked period-clusters, linked
-by citation lineage ribbons. Shows a theme's lifespan (birth/persist/split/merge/
-fade). Hover a theme -> its full lineage chain lights up across periods. Click ->
-its papers -> grounded dossier."""
+"""Temporal alluvial artifact: period-specific clusters linked by observed
+cross-period citations. Ribbons encode citation counts, not theme identity or
+causal transformation. Hover highlights connected clusters; click opens papers."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DOSS = json.load((ROOT / "data" / "viz" / "dossiers.json").open())
+_dossiers = json.load((ROOT / "data" / "viz" / "dossiers.json").open())
 OUT = ROOT / "artifacts" / "theme_alluvial.html"
 
 # two Leiden resolutions: coarse (fewer, broader themes) & detailed (more, finer)
@@ -18,9 +17,11 @@ for key, fn in [("coarse", "alluvial_res05.json"), ("detailed", "alluvial_res10.
         d = json.load(p.open())
         VIEWS[key] = {"periods": d["period_labels"], "nodes": d["nodes"], "links": d["links"]}
 PERIODS0 = next(iter(VIEWS.values()))["periods"]
+_view_ids = {p["id"] for view in VIEWS.values() for n in view["nodes"] for p in n.get("top", [])}
+DOSS = {wid: d for wid, d in _dossiers.items() if wid in _view_ids}
 payload = json.dumps({"views": VIEWS, "dossiers": DOSS}, ensure_ascii=False)
 
-HTML = r"""<title>연구 테마의 계보 — 시기별 클러스터 alluvial</title>
+HTML = r"""<title>연구 테마의 인용 연결 — 시기별 클러스터 alluvial</title>
 <style>
   :root{--paper:#FBFAF7;--ink:#1B2530;--ink2:#5A6675;--muted:#8B96A3;--line:#E4E0D8;
     --panel:#F3F0EA;--panel-br:#E0DBD1;--spine:#C8792E;--ribbon:#C8926A;--link:#3F7385;
@@ -80,22 +81,24 @@ HTML = r"""<title>연구 테마의 계보 — 시기별 클러스터 alluvial</t
   :focus-visible{outline:2px solid var(--spine);outline-offset:2px}
 </style>
 <div class="wrap">
-  <div class="eyebrow">KRISS 화학·측정 코퍼스 · Theme lineage over time</div>
-  <h1>연구 테마는 언제 태어나 어디로 이어지는가</h1>
-  <p class="lede">각 시기마다 독립적으로 클러스터링한 테마를, <b>인용 계보</b>(후속 시기가 이전 시기를
-  인용)로 이은 alluvial. 리본을 따라가면 테마의 <b>탄생·지속·분화·병합·소멸</b>이 보입니다. 테마에
-  마우스를 올리면 그 <b>계보 전체</b>가 시기를 가로질러 켜지고, 클릭하면 논문·서사로 내려갑니다.</p>
+  <div class="eyebrow">KRISS 7,970편 + 배경 문헌 10,882편 · Citation lineage</div>
+  <h1>시기별 연구 테마는 인용으로 어떻게 연결되는가</h1>
+  <p class="lede">혼합 코퍼스를 시기마다 독립적으로 클러스터링하고, <b>인용 연결</b>(후속 시기 논문이 이전 시기
+  논문을 인용)로 이은 alluvial입니다. 리본은 시기별 클러스터 사이의 연결 강도이며, 한 테마가 다른 테마로
+  변했다는 동일성이나 인과를 뜻하지 않습니다. 테마에
+  마우스를 올리면 연결된 클러스터가 시기를 가로질러 켜지고, 클릭하면 대표 논문으로 내려갑니다.</p>
   <div class="toggle" id="toggle" role="tablist">
     <button data-view="coarse" class="on">굵직하게 (해상도↓)</button>
     <button data-view="detailed">세밀하게 (해상도↑)</button>
   </div>
   <div class="layout">
     <div class="canvas-wrap"><svg id="viz"></svg></div>
-    <div class="panel" id="panel"><p class="empty">← 테마 블록을 클릭하세요. 세로 크기 = 논문 수, 리본 = 인용 계보.</p></div>
+    <div class="panel" id="panel"><p class="empty">← 테마 블록을 클릭하세요. 세로 크기 = 논문 수, 리본 = 인용 연결.</p></div>
   </div>
   <p class="foot">시기별 클러스터링 = BC(서지결합)+bge-m3 임베딩 융합특징 k-NN 그래프에 <b>Leiden</b>
   커뮤니티 검출 — 클러스터 수를 데이터가 결정. 토글로 해상도(굵직/세밀) 전환. 리본 = 후속 시기 테마가
-  직전 시기 테마를 인용한 계보. 세로 크기 = 논문 수, 리본 폭 = 인용 수. 논문 클릭 시 OpenAlex 원문 정보로 연결.</p>
+  직전 시기 테마를 인용한 연결. 세로 크기 = 논문 수, 리본 폭 = 인용 수. 라벨은 대표 논문을 입력으로
+  LLM이 생성한 탐색용 명칭입니다. 논문 클릭 시 OpenAlex 레코드로 연결합니다.</p>
 </div>
 <script>
 const D=__DATA__; const NS='http://www.w3.org/2000/svg';
@@ -126,7 +129,7 @@ function render(viewKey){
   svg.innerHTML='';
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);  // width/height via CSS (100%) so all periods fit
   svg.setAttribute('preserveAspectRatio','xMidYMid meet');
-  svg.setAttribute('role','img');svg.setAttribute('aria-label','연구 테마 계보 alluvial 다이어그램');
+  svg.setAttribute('role','img');svg.setAttribute('aria-label','연구 테마 인용 연결 alluvial 다이어그램');
   PL.forEach((pl,p)=>{const t=document.createElementNS(NS,'text');
     t.setAttribute('x',colX(p)+colW/2);t.setAttribute('y',20);t.setAttribute('text-anchor','middle');
     t.setAttribute('class','plabel');t.textContent=pl;svg.appendChild(t);});
@@ -158,7 +161,7 @@ function render(viewKey){
       t.textContent=(n.label||'').slice(0,16);g.appendChild(t);}
     svg.appendChild(g);
   });
-  panel.innerHTML='<p class="empty">← 테마 블록을 클릭하세요. 세로 크기 = 논문 수, 리본 = 인용 계보.</p>';
+  panel.innerHTML='<p class="empty">← 테마 블록을 클릭하세요. 세로 크기 = 논문 수, 리본 = 인용 연결.</p>';
 }
 // toggle
 document.getElementById('toggle').addEventListener('click',ev=>{
@@ -184,13 +187,13 @@ function selectNode(key){
   Object.values(nodeEls).forEach(n=>n.classList.remove('sel'));nodeEls[key].classList.add('sel');
   const n=byKey[key],ch=[...chain(key)].map(k=>byKey[k]).sort((a,b)=>a.period-b.period);
   const span=[...new Set(ch.map(x=>x.period))].sort();
-  const spanTxt=`${PL[span[0]]} 부터 ${PL[span[span.length-1]]} 까지 (${span.length}개 시기에 걸친 계보)`;
+  const spanTxt=`${PL[span[0]]} 부터 ${PL[span[span.length-1]]} 까지 (${span.length}개 시기의 연결)`;
   panel.innerHTML=
     `<div class="plab">${esc(n.label)}</div>`+
     `<div class="pmeta">${PL[n.period]} · 논문 ${n.size}편 · 핵심어 ${esc((n.terms||[]).slice(0,3).join(', '))}</div>`+
-    `<div class="lifespan">🧬 이 테마의 계보: <b>${spanTxt}</b><br>`+
+    `<div class="lifespan">이 테마의 인용 연결 범위: <b>${spanTxt}</b><br>`+
     `<span style="color:var(--muted);font-size:12px">${ch.map(x=>PL[x.period]+' '+esc(x.label)).join(' → ')}</span></div>`+
-    `<div class="ph">대표 논문 (클릭 → 서사/원문)</div>`+
+    `<div class="ph">대표 논문 (클릭 → OpenAlex 레코드)</div>`+
     n.top.map(p=>{const has=DOSS[p.id]?'hasdoss':'';
       return `<div class="paper ${has}" data-id="${p.id}"><span>${has?'★ ':''}${esc(trunc(p.t,50))}</span><span class="y">${p.y||''}</span></div>`;}).join('');
   panel.querySelectorAll('.paper').forEach(el=>el.addEventListener('click',()=>selectPaper(el.dataset.id,key)));

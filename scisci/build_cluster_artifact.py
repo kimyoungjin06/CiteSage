@@ -9,8 +9,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CV = json.load((ROOT / "data" / "viz" / "clusters_viz.json").open())
-DOSS = json.load((ROOT / "data" / "viz" / "dossiers.json").open())
+_dossiers = json.load((ROOT / "data" / "viz" / "dossiers.json").open())
 OUT = ROOT / "artifacts" / "cluster_map.html"
+
+# Dossiers can outlive a corpus rebuild. Never bake a narrative from another
+# corpus merely because the file is still present; retain only IDs surfaced by
+# this map. A missing dossier falls back to the OpenAlex record in the UI.
+_map_ids = {p["id"] for c in CV["clusters"] for p in c.get("top", [])}
+DOSS = {wid: d for wid, d in _dossiers.items() if wid in _map_ids}
 
 # The map draws the PRUNED links (top-3 in/out per cluster) — good for a readable
 # map, wrong for a flow statistic. The domain matrix is therefore computed on the
@@ -30,7 +36,7 @@ payload = json.dumps({"clusters": CV["clusters"], "links": CV["links"],
                                   "intraPct": round(100 * _intra / max(1, _tot))}},
                      ensure_ascii=False)
 
-HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까지</title>
+HTML = r"""<title>연구 테마 지도 — micro-cluster에서 대표 논문까지</title>
 <style>
   :root{--paper:#FBFAF7;--ink:#1B2530;--ink2:#5A6675;--muted:#8B96A3;--line:#E4E0D8;
     --panel:#F3F0EA;--panel-br:#E0DBD1;--spine:#C8792E;--edge:#B9A88F;--link:#3F7385;
@@ -148,12 +154,12 @@ HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까�
   :focus-visible{outline:2px solid var(--spine);outline-offset:2px}
 </style>
 <div class="wrap">
-  <div class="eyebrow">KRISS 화학·측정 코퍼스 · Theme map (paper → micro-cluster)</div>
-  <h1>테마에서 논문 서사까지, 한 화면에서 줌인</h1>
-  <p class="lede">__NPAPERS__편을 <b>__NCLUSTERS__개 micro-cluster</b>로 묶은 주제 지도. 위치 = 주제 유사도,
+  <div class="eyebrow">KRISS 7,970편 + 배경 문헌 10,882편 · Theme map</div>
+  <h1>테마에서 대표 논문까지, 한 화면에서 줌인</h1>
+  <p class="lede">혼합 코퍼스 __NPAPERS__편을 <b>__NCLUSTERS__개 micro-cluster</b>로 묶은 탐색 지도. 위치 = 주제 유사도,
   원 면적 = 논문 수, <b>색은 아래에서 바꿔 끼울 수 있습니다</b>(분야 / 중앙 연도 / KRISS 비중).
   <b>화살표 굵기 = 인용 세기</b>(과거→현재). 클러스터를
-  클릭하면 소속 논문이, 논문을 클릭하면 그 논문의 <b>근거 기반 서사</b>가 열립니다.</p>
+  클릭하면 소속 논문이, 논문을 클릭하면 OpenAlex 레코드가 열립니다.</p>
   <div class="ctrls">
     <span class="ctrl-lab">X축</span>
     <div class="toggle" id="xtoggle" role="tablist">
@@ -204,9 +210,8 @@ HTML = r"""<title>연구 테마 지도 — micro-cluster에서 논문 서사까�
     <summary>표로 보기 — 40개 테마 전체 (색으로만 읽지 않아도 되는 대체 경로)</summary>
     <div id="tbl"></div>
   </details>
-  <p class="foot">클러스터 = bge-m3 임베딩 k-means(__NCLUSTERS__), 라벨은 각 클러스터 대표 논문에 근거해 생성.
-  화살표 = 클러스터 간 실제 인용(각 클러스터 상위 흐름만). 논문 클릭 시 OpenAlex 원문 정보로 연결
-  (근거 기반 서사는 웹 UI에서 온디맨드 생성). 테마→논문→서사의 계층 줌.</p>
+  <p class="foot">클러스터 = bge-m3 임베딩 k-means(__NCLUSTERS__), 분야·라벨·설명은 대표 논문을 입력으로 LLM이 생성한 탐색용 분류.
+  화살표 = 클러스터 간 실제 인용(각 클러스터 상위 흐름만). 논문 클릭 시 OpenAlex 레코드로 연결합니다.</p>
 </div>
 <script>
 const D=__DATA__; const NS='http://www.w3.org/2000/svg';
@@ -617,8 +622,8 @@ function renderMatrix(){
   document.getElementById('matnote').innerHTML=
     `행 = 인용된 쪽(과거), 열 = 인용한 쪽(현재). 대각선이 같은 분야 내부 흐름입니다 — `
     +`전체의 <b>${meta.intraPct}%</b>. 특히 <b>화학·분석 ↔ 측정표준·물리</b>는 양방향 합쳐 `
-    +`${ch.toLocaleString()}회로 전체의 <b>${(100*ch/meta.total).toFixed(1)}%</b>뿐입니다 — `
-    +`이 코퍼스 안에서 두 영역은 거의 별개의 인용 세계입니다. `
+    +`${ch.toLocaleString()}회이며, 전체 클러스터 간 인용량의 <b>${(100*ch/meta.total).toFixed(1)}%</b>입니다. `
+    +`이는 이 혼합 코퍼스와 LLM 기반 분야 분류 안의 기술통계이며, 두 분야 논문의 상호 인용률을 뜻하지 않습니다. `
     +`(클러스터 간 링크 ${meta.nLinks}개 전체 기준. 지도에는 읽기 좋게 가지치기한 일부만 그려집니다.)`;
 }
 document.querySelectorAll('#ctoggle button').forEach(b=>
@@ -654,7 +659,7 @@ function selectCluster(c){
     `<div class="pmeta">핵심어 ${esc((cl.terms||[]).slice(0,4).join(', '))}</div>`+
     `<p class="pdesc">${esc(cl.desc||'')}</p>`+
     connHtml+
-    `<div class="ph">대표 논문 (클릭 → 서사/원문)</div>`+
+    `<div class="ph">대표 논문 (클릭 → OpenAlex 레코드)</div>`+
     cl.top.map(p=>{const has=DOSS[p.id]?'hasdoss':'';
       return `<div class="paper ${has}" data-id="${p.id}"><span>${has?'★ ':''}${esc(trunc(p.t,54))}</span>`+
         `<span class="y">${p.y||''}</span></div>`;}).join('');

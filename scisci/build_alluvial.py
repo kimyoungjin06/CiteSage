@@ -36,11 +36,11 @@ IDX = ROOT / "data" / "index"
 OUT = ROOT / "data" / "viz" / _args.out
 from scisci_config import LLM_BASE  # noqa: E402
 from scisci_config import GEN_MODEL as MODEL  # noqa: E402
+from viz_periods import PERIOD_LABELS, PERIODS, period_of  # noqa: E402
 
-# kriss-chem: KRISS corpus year mass sits 2000-2024 (SciSci skewed recent) —
-# periods rebalanced so each holds ~3-5k papers instead of 55% in period 1.
-PERIODS = [(0, 2004), (2005, 2009), (2010, 2014), (2015, 2019), (2020, 2030)]
-PLABEL = ["~2004", "2005–09", "2010–14", "2015–19", "2020–"]
+# KRISS corpus year mass sits 2000-2024. Shared bins keep all temporal
+# artifacts on the same denominator and hold roughly 3-5k papers each.
+PLABEL = list(PERIOD_LABELS)
 
 ALPHA = 0.6      # weight on semantic embedding; (1-ALPHA) on bibliographic coupling
 KNN = 15         # neighbours per paper in the similarity graph
@@ -65,12 +65,6 @@ def main():
     emb = np.load(IDX / "embeddings.npy")
     corpus = {json.loads(l)["id"]: json.loads(l) for l in CORPUS.open()}
     pos = {w: i for i, w in enumerate(ids)}
-
-    def period_of(y):
-        for pi, (lo, hi) in enumerate(PERIODS):
-            if lo <= (y or 0) <= hi:
-                return pi
-        return None
 
     # cluster within each period
     period_papers = defaultdict(list)

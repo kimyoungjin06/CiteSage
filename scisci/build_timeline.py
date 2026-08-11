@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grounded research timeline: eras derived from citation STRUCTURE, not LLM guess.
+"""Research timeline whose era boundaries come from citation structure.
 
 Unlike an LLM-narrated era list, here the eras come from the SPC main-path
 (the backbone of knowledge flow): main-path papers are stage anchors, era
@@ -8,7 +8,9 @@ generated from that era's actual papers + the citation links by which it builds
 on the previous era — so each claim is anchored to [Wxxx] and verifiable.
 
 Input: data/viz/<flow>.json (from build_flow_graph.py, has main_path).
-Output: data/viz/<name>_timeline.json
+By default the narrative is structural-only: paper counts, SPC anchors, and
+cross-era citation counts. ``--llm-narratives`` is an explicit opt-in because
+generated scientific interpretation needs a separate source-support review.
 """
 import argparse
 import json
@@ -32,22 +34,32 @@ def llm(prompt, max_tokens=1600):
 
 
 def segment_eras(nodes, main_ids):
-    """Era boundaries from gaps between consecutive main-path anchor years."""
+    """Build contiguous era bounds from gaps between main-path anchor groups.
+
+    The old implementation emitted only anchor-year ranges. Years falling in
+    the gaps matched no era and ``era_of`` silently sent all of them to the last
+    era, inflating the final Sankey node. Midpoint cuts cover every year once.
+    """
     mp = sorted((n for n in nodes if n["id"] in main_ids), key=lambda n: n["year"])
-    bounds = []            # (start_year, end_year)
-    start = mp[0]["year"]
+    if not mp:
+        years = [n["year"] for n in nodes]
+        return [(min(years), max(years))]
+    groups = [[mp[0]]]
     for a, b in zip(mp, mp[1:]):
         if b["year"] - a["year"] > GAP:
-            bounds.append((start, a["year"]))
-            start = b["year"]
-    bounds.append((start, mp[-1]["year"]))
-    # last era extends to the newest node
-    ymax = max(n["year"] for n in nodes)
-    if bounds[-1][1] < ymax:
-        bounds[-1] = (bounds[-1][0], ymax)
-    # widen first era start to include earlier context nodes
+            groups.append([])
+        groups[-1].append(b)
     ymin = min(n["year"] for n in nodes)
-    bounds[0] = (ymin, bounds[0][1])
+    ymax = max(n["year"] for n in nodes)
+    cuts = [(left[-1]["year"] + right[0]["year"]) // 2
+            for left, right in zip(groups, groups[1:])]
+    bounds, start = [], ymin
+    for cut in cuts:
+        bounds.append((start, cut))
+        start = cut + 1
+    bounds.append((start, ymax))
+    assert bounds[0][0] == ymin and bounds[-1][1] == ymax
+    assert all(a[1] + 1 == b[0] for a, b in zip(bounds, bounds[1:]))
     return bounds
 
 
@@ -55,6 +67,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("flow_json")
     ap.add_argument("-o", "--out", default="timeline.json")
+    ap.add_argument("--llm-narratives", action="store_true",
+                    help="generate interpretive era prose; requires later source-support review")
     args = ap.parse_args()
 
     d = json.load((ROOT / "data" / "viz" / args.flow_json).open())
@@ -70,7 +84,7 @@ def main():
         for i, (lo, hi) in enumerate(bounds):
             if lo <= y <= hi:
                 return i
-        return len(bounds) - 1
+        raise ValueError(f"year {y} falls outside contiguous bounds {bounds}")
 
     eras = []
     for i, (lo, hi) in enumerate(bounds):
@@ -87,13 +101,30 @@ def main():
         eras.append({"idx": i, "start": lo, "end": hi, "members": members,
                      "anchors": anchors, "build_on": build_on})
 
-    # grounded narrative per era
+    # Structural narrative is the safe default. It reports only graph facts and
+    # cites the exact anchor papers; no scientific-development claim is inferred.
     for e in eras:
+        anchor_ids = [n["id"] for n in e["anchors"]]
+        cited_anchors = " ".join(f"[{wid}]" for wid in anchor_ids)
+        top = (e["anchors"] or e["members"][:1])
+        top_title = top[0]["title"] if top else f"{e['start']}–{e['end']}"
+        short_title = top_title if len(top_title) <= 54 else top_title[:53] + "…"
+        e["title"] = f"SPC 중심경로 · {short_title}" if anchor_ids else f"질의 관련 문헌 · {short_title}"
+        e["narrative"] = (
+            f"질의 조건부 서브그래프에서 이 구간에는 {len(e['members'])}편이 포함된다. "
+            + (f"SPC 중심경로는 이 구간에서 {cited_anchors}을 지난다. " if anchor_ids else
+               "이 구간에는 SPC 중심경로 논문이 없다. ")
+            + f"이 구간의 논문이 더 이른 구간 논문을 직접 인용한 연결은 {len(e['build_on'])}건이다."
+        )
+        if not args.llm_narratives:
+            print(f"[era {e['idx']}] {e['title']}", file=sys.stderr)
+            continue
         papers_txt = "\n".join(
             f"[{n['id']}] {n['title']} ({n['year']}, cited {n['cited']})" for n in e["members"][:8])
         prev = f"This era builds on {len(e['build_on'])} citations to earlier papers." if e["build_on"] else "This is the founding era."
         prompt = (
-            f"You are writing one era of a Science-of-Science research timeline. "
+            f"You are writing one era of a query-conditioned research timeline. "
+            f"Query: {d.get('query')}\n"
             f"Period {e['start']}–{e['end']}. Papers in this era (most-cited first):\n{papers_txt}\n\n"
             f"{prev}\n\n"
             f"Write: (1) a 4-6 word era TITLE naming this stage of the field; "
@@ -112,7 +143,9 @@ def main():
             e["title"], e["narrative"] = f"{e['start']}–{e['end']}", ""
         print(f"[era {e['idx']}] {e.get('title')}", file=sys.stderr)
 
-    out = {"query": d.get("query"), "eras": [{
+    out = {"query": d.get("query"),
+           "narrative_mode": "LLM_REVIEW_REQUIRED" if args.llm_narratives else "STRUCTURAL_ONLY",
+           "era_bounds": [list(bound) for bound in bounds], "eras": [{
         "start": e["start"], "end": e["end"], "title": e["title"],
         "narrative": e["narrative"],
         "anchors": [n["id"] for n in e["anchors"]],

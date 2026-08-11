@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Extract a temporal citation-lineage subgraph = the flow/evolution of an idea.
 
-Given a seed query, retrieve seed papers, then expand along DIRECTED citation
-edges (ancestors = what seeds build on; descendants = what builds on seeds),
-bounded to a readable size. Attach S2 citation intents so the viz can show
-where knowledge was EXTENDED vs DISPUTED. Emit JSON for the HTML artifact.
+Given a seed query, retrieve seed papers, then expand along directed citation
+edges (ancestors = what seeds cite; descendants = what cites the seeds),
+bounded to a readable size. Emit JSON for the HTML artifacts.
 
 Direction convention for the viz: edges point in the direction of knowledge
 FLOW (older cited paper -> newer citing paper).
@@ -13,8 +12,10 @@ Usage: uv run python build_flow_graph.py "team size disruption science" -o flow.
 """
 
 import argparse
+import heapq
 import json
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 import ask
@@ -24,6 +25,22 @@ CORPUS = ROOT / "data" / "corpus" / "openalex_scisci.jsonl"
 EDGE_INTENT = ROOT / "data" / "index" / "edge_intent.jsonl"
 MAX_NODES = 32
 MIN_CITED = 30       # keep the backbone readable
+
+
+class _PlainText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+
+def plain_text(value):
+    """Remove source markup such as ``<i>`` and ``<sub>`` from titles."""
+    parser = _PlainText()
+    parser.feed(value or "")
+    return "".join(parser.parts)
 
 
 def load_intents():
@@ -62,7 +79,22 @@ def main_path(node_list, edges):
     for u, v in E:
         out_e[u].append(v)
         in_e[v].append(u)
-    topo = sorted(nodes, key=lambda w: year[w])         # DAG order = time order
+    # Citation records published in the same calendar year still have a real
+    # direction, so year sorting alone is not a valid topological order. Kahn's
+    # algorithm preserves edge direction and uses year/id only as stable ties.
+    indegree = {w: len(in_e[w]) for w in nodes}
+    ready = [(year[w], w) for w in nodes if indegree[w] == 0]
+    heapq.heapify(ready)
+    topo = []
+    while ready:
+        _, w = heapq.heappop(ready)
+        topo.append(w)
+        for v in out_e[w]:
+            indegree[v] -= 1
+            if indegree[v] == 0:
+                heapq.heappush(ready, (year[v], v))
+    if len(topo) != len(nodes):
+        raise ValueError("citation subgraph contains a directed cycle")
 
     fwd = {w: (1 if not in_e[w] else 0) for w in nodes}  # paths from sources
     for w in topo:
@@ -136,14 +168,20 @@ def main():
 
     node_list = [{
         "id": w,
-        "title": corpus[w].get("title"),
+        "title": plain_text(corpus[w].get("title")),
         "year": corpus[w].get("year"),
         "cited": corpus[w].get("cited_by_count") or 0,
         "authors": (corpus[w].get("authors") or [])[:3],
         "venue": corpus[w].get("venue"),
         "topic": topic(w),
         "seed": w in seeds,
-    } for w in nodes if corpus[w].get("year")]
+        "source_set": corpus[w].get("source_set"),
+        "kriss": corpus[w].get("source_set") == "seed_authors",
+    } for w in sorted(nodes, key=lambda wid: (corpus[wid].get("year") or 9999, wid))
+    if corpus[w].get("year")]
+
+    if not node_list:
+        raise SystemExit("retrieval produced no dated papers for the flow graph")
 
     # edges: flow older(cited) -> newer(citing), only within node set
     edges = []
@@ -168,7 +206,6 @@ def main():
     outp = ROOT / "data" / "viz" / args.out
     outp.parent.mkdir(parents=True, exist_ok=True)
     outp.write_text(json.dumps(out, ensure_ascii=False, indent=1))
-    disputes = sum(1 for e in edges if e["rel"] == "extends")
     print(f"nodes={len(node_list)} edges={len(edges)} "
           f"years={min(n['year'] for n in node_list)}-{max(n['year'] for n in node_list)} "
           f"-> {outp}", file=sys.stderr)
