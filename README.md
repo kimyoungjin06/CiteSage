@@ -1,5 +1,42 @@
 # CiteSage 🧭
 
+## `kriss-chem` 브랜치: KRISS 화학·측정 쇼케이스
+
+이 브랜치의 현재 인스턴스는 **KRISS 연구자 시드 문헌 7,970편 + 계량·분석화학 배경 문헌
+10,882편 = 18,852편**을 OpenAlex 제목·초록 단위로 검색합니다. “KRISS 기관 전체 문헌”이나
+“PDF 본문 코퍼스”로 해석하면 안 됩니다.
+
+```mermaid
+flowchart LR
+    OA[OpenAlex 제목·초록<br/>KRISS 시드 7,970 + 배경 10,882] --> HYB[bge-m3 dense + BM25]
+    Q[질문] --> HYB
+    HYB --> RR[bge-reranker-v2-m3]
+    RR --> LLM[로컬/OpenAI 호환 LLM]
+    LLM --> A[인용 답변 W...]
+    A --> REVIEW[인용 ID 검사 + 출처 초록 지지 검토]
+```
+
+- 공개 정적 답변: `artifacts/demo_static.html` — 3건, 인용 ID 11개, 출처 초록 지지 검토 `PASS`
+- 검토 계약과 제외 5건: `experiments/kriss_chem_demo/review_manifest.json`
+- 코퍼스 전체 탐색: `artifacts/cluster_map.html`, `artifacts/theme_alluvial.html`,
+  `artifacts/knowledge_sankey.html` — 테마 지도·시기별 테마 연결·시기 간 직접 인용 집계
+- 질의 조건부 심화 탐색: `artifacts/knowledge_flow.html`, `artifacts/research_timeline.html`,
+  `artifacts/flow_dossier.html` — “중량법 표준가스 조제 불확도 흡착 안정성” 13편 서브그래프의
+  논문 흐름·연속 구간 타임라인·논문 dossier. 한국어 요약과 범위 메모는 로컬 OpenAlex 제목·초록
+  지지 범위를 검토한 `CURATED_ABSTRACT_REVIEW`, 인용 관계는 `STRUCTURAL_LINKS`
+- Colab 백업: `colab_run.ipynb` — `kriss-chem` 브랜치를 명시적으로 clone
+- 측정·화학 분야 전문가 검토: `NOT_RUN`
+
+Sankey의 왼쪽→오른쪽은 **인용된 선행 시기 → 인용한 후속 시기**라는 지식 흐름 방향이며,
+실제 인용 행위는 반대입니다. `data/viz/disruption_*`는 기본 프로젝트에서 이어진 역사적 파일명일 뿐,
+이 브랜치의 현재 내용은 위 KRISS 표준가스 질의 서브그래프입니다.
+
+아래 내용은 CiteSage **기본 Science-of-Science 프로젝트의 설계·평가 기록**을 보존한
+참고 문서입니다. 아래의 8.4k 논문, PDF 2,626편, 평가 점수는 이 KRISS 인스턴스의 현황이
+아닙니다.
+
+## 기본 프로젝트 참고 문서
+
 **인용에 근거한(citation-grounded) 개인 연구비서** — 최소 비용, 최소 크기, 최대 구조.
 
 *A citation-grounded personal research assistant for the Science of Science: hybrid RAG
@@ -104,8 +141,8 @@ flowchart LR
 
 ## 지식 시각화 (6종, `artifacts/`)
 
-같은 인용 데이터를 거시→미시로, 전부 인용 기록에 근거(환각 0 검증). 자체완결 HTML —
-브라우저로 열면 끝, 서버·CDN 불필요:
+같은 인용 데이터를 거시→미시로 표현한 자체완결 HTML입니다. 인용 ID의 데이터 존재는 검사하지만,
+생성 서사의 주장 지지는 별도 검토 대상입니다. 브라우저로 열면 끝이며 서버·CDN은 불필요합니다.
 
 | 아티팩트 | 내용 |
 |---|---|
@@ -148,9 +185,9 @@ build_flow_graph.py "질의" → build_timeline.py / build_dossiers.py    # 시�
 
 이 레포의 절반은 "안 되는 걸 확인한 기록"이고, 그게 최종 설계를 만들었습니다:
 
-- [`docs/JOURNEY.md`](docs/JOURNEY.md) — 만들어진 과정 (질문→검증→기각/채택의 결정 저널, 8 Phase)
-- [`docs/LESSONS.md`](docs/LESSONS.md) — **실패에서 배운 것들**: 기각된 기법 10개(가설→실측→메커니즘),
-  데이터 함정 5개(동명이인·인용지연 등), 엔지니어링 함정 8개
+- [`docs/JOURNEY.md`](docs/JOURNEY.md) — 만들어진 과정 (질문→검증→기각/채택의 결정 저널, 9 Phase)
+- [`docs/LESSONS.md`](docs/LESSONS.md) — **실패에서 배운 것들**: 기각된 기법(가설→실측→메커니즘),
+  데이터·검토·엔지니어링 함정
 - `experiments/` — 기각을 뒷받침하는 일회성 probe·음성결과 (결론은 `experiments/README.md`)
 
 ## 저장소 구조
