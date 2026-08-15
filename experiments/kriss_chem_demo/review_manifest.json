@@ -1,13 +1,23 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "reviewed_on": "2026-08-11",
   "corpus": {
     "total": 18852,
     "kriss": 7970,
     "background": 10882,
-    "description": "KRISS 소속 논문(초록 보유)과 Metrologia, ACQUAL, 분석화학, 측정불확도 배경 문헌"
+    "description": "KRISS 소속 논문(초록 보유)과 Metrologia, ACQUAL, 분석화학, 측정불확도 배경 문헌",
+    "snapshot_status": "PENDING",
+    "source_identity_status": "FAIL",
+    "clean_rebuild_status": "NOT_RUN",
+    "known_issue": {
+      "id": "OPENALEX_METRO_METROLOGIA_SOURCE_MISMATCH",
+      "example_work": "W591077760",
+      "detected_on": "2026-08-12",
+      "method_document": "docs/KRISS_METHOD_AND_MONITORING.md"
+    }
   },
   "validation_contract": {
+    "source_identity": "개별 work의 source ID·ISSN·권호·DOI를 서지 원문과 대조하는 코퍼스 단계. 현재 전체 검토는 FAIL이며 clean rebuild 전까지 코퍼스 전체 결과를 승격하지 않음",
     "citation_id": "빌드 시 답변에 표시된 모든 OpenAlex W ID가 코퍼스에 존재하는지 자동 검사",
     "source_support": "답변 문장을 인용 논문의 코퍼스 수록 초록과 대조한 검토 상태",
     "domain_expert": "KRISS 분야 전문가의 별도 내용 검토 상태. 이번 빌드에서는 수행하지 않음"

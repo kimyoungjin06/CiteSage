@@ -6,6 +6,12 @@
 10,882편 = 18,852편**을 OpenAlex 제목·초록 단위로 검색합니다. “KRISS 기관 전체 문헌”이나
 “PDF 본문 코퍼스”로 해석하면 안 됩니다.
 
+> **데이터 품질 상태 · 2026-08-12:** OpenAlex에서 《Metro》 교통 잡지 문헌 일부가
+> 《Metrologia》로 연결된 source identity 오류를 확인했습니다. 따라서 18,852편과 이를 사용한
+> 코퍼스 전체 시각화는 현재 `SOURCE_IDENTITY=FAIL`, `CLEAN_REBUILD=NOT_RUN`이며, 확정된
+> KRISS 연구 지도로 해석하면 안 됩니다. 수집·검증 계층·모니터링 지표·릴리스 규칙은
+> [`docs/KRISS_METHOD_AND_MONITORING.md`](docs/KRISS_METHOD_AND_MONITORING.md)에 공개합니다.
+
 ```mermaid
 flowchart LR
     OA[OpenAlex 제목·초록<br/>KRISS 시드 7,970 + 배경 10,882] --> HYB[bge-m3 dense + BM25]
@@ -18,17 +24,34 @@ flowchart LR
 
 - 공개 정적 답변: `artifacts/demo_static.html` — 3건, 인용 ID 11개, 출처 초록 지지 검토 `PASS`
 - 검토 계약과 제외 5건: `experiments/kriss_chem_demo/review_manifest.json`
+- 코퍼스 방법론·알려진 오류·모니터링 계약: `docs/KRISS_METHOD_AND_MONITORING.md`
+- 공개 화면 문구 원칙: `docs/KRISS_PUBLIC_WRITING_GUIDE.md`
 - 코퍼스 전체 탐색: `artifacts/cluster_map.html`, `artifacts/theme_alluvial.html`,
-  `artifacts/knowledge_sankey.html` — 테마 지도·시기별 테마 연결·시기 간 직접 인용 집계
+  `artifacts/knowledge_sankey.html` — 테마 지도·시기별 상위 주제와 세부 군집·후속 시기별 선행 인용 구성
 - 질의 조건부 심화 탐색: `artifacts/knowledge_flow.html`, `artifacts/research_timeline.html`,
   `artifacts/flow_dossier.html` — “중량법 표준가스 조제 불확도 흡착 안정성” 13편 서브그래프의
   논문 흐름·연속 구간 타임라인·논문 dossier. 한국어 요약과 범위 메모는 로컬 OpenAlex 제목·초록
   지지 범위를 검토한 `CURATED_ABSTRACT_REVIEW`, 인용 관계는 `STRUCTURAL_LINKS`
 - Colab 백업: `colab_run.ipynb` — `kriss-chem` 브랜치를 명시적으로 clone
-- 측정·화학 분야 전문가 검토: `NOT_RUN`
+- source identity 검토: `FAIL` · clean rebuild: `NOT_RUN` · 측정·화학 분야 전문가 검토: `NOT_RUN`
 
-Sankey의 왼쪽→오른쪽은 **인용된 선행 시기 → 인용한 후속 시기**라는 지식 흐름 방향이며,
-실제 인용 행위는 반대입니다. `data/viz/disruption_*`는 기본 프로젝트에서 이어진 역사적 파일명일 뿐,
+통합 정적 검토 화면은 저장소 루트 `index.html`에서 7개 결과와 방법론을 함께 보여줍니다.
+각 생성기는 공통 HTML·글꼴 계약을 적용하며, 재생성 뒤 아래 검사를 통과해야 합니다.
+
+```bash
+make verify-artifacts
+make preview                 # 내부망 포함 http://<host>:8767/
+```
+
+행사 공개 저장소에는 `scripts/export_event_demo.py --destination <repo>/demo --write`로
+정본을 내보냅니다. 이어서 같은 명령의 `--check`로 20개 파일과 기존 딥링크의 동기화를 확인합니다.
+
+선행 시기 인용 구성의 기본 막대는 후속 시기별 유효한 문헌 집합 내부 시기 간 인용을 100%로 놓습니다.
+시기별 상위 주제 화면의 블록 막대는 각 열의 총논문을 100%로 둔 시기 내 구성비이며,
+서로 길이가 다른 시기의 절대 연구량 증감을 뜻하지 않습니다. 블록을 선택하면 그 블록에 직접
+닿은 인접 시기 경로와 방향별 표시용 인용 구성을 정렬 막대로 확인합니다.
+보조 원시 흐름의 왼쪽→오른쪽은 **인용된 선행 시기 → 인용한 후속 시기**이며 실제 인용 행위는 반대입니다.
+`data/viz/disruption_*`는 기본 프로젝트에서 이어진 역사적 파일명일 뿐,
 이 브랜치의 현재 내용은 위 KRISS 표준가스 질의 서브그래프입니다.
 
 아래 내용은 CiteSage **기본 Science-of-Science 프로젝트의 설계·평가 기록**을 보존한
@@ -147,8 +170,8 @@ flowchart LR
 | 아티팩트 | 내용 |
 |---|---|
 | `cluster_map.html` 🗺️ | 40 micro-cluster 주제 지도 (주제/시간축/임팩트 토글) |
-| `theme_alluvial.html` 🌿 | 시기별 클러스터를 인용 계보로 이은 alluvial (해상도 토글) |
-| `knowledge_sankey.html` 🌊 | 시대 간 인용 흐름 (띠 폭=인용수) |
+| `theme_alluvial.html` 🌿 | 상위 주제군 7개 개요와 98/148개 세부 군집 탐색 |
+| `knowledge_sankey.html` 🌊 | 후속 시기별 선행 인용 구성비와 10개 원시 시기쌍 흐름 |
 | `research_timeline.html` 🕰️ | SPC 중심경로 기반 시대 서사 |
 | `knowledge_flow.html` 🧬 | 논문 단위 인용 계보 |
 | `flow_dossier.html` 📖 | 논문 클릭 → 근거 기반 dossier |

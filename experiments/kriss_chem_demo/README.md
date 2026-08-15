@@ -4,6 +4,13 @@
 KRISS 연구자 시드 문헌 7,970편과 계량·분석화학 배경 문헌 10,882편의 혼합입니다.
 현재 검색·검토 단위는 OpenAlex 제목·초록입니다.
 
+> **코퍼스 상태 분리:** 2026-08-12 확인된 Metro/Metrologia source identity 오류로 전체
+> 스냅샷은 `SOURCE_IDENTITY=FAIL`, clean rebuild는 `NOT_RUN`입니다. 아래 3건의
+> `SOURCE_SUPPORT=PASS`는 각 답변과 사용된 초록의 범위에만 적용되며 코퍼스 전체 품질을
+> 승인하지 않습니다. 방법론과 모니터링 계약은
+> [`../../docs/KRISS_METHOD_AND_MONITORING.md`](../../docs/KRISS_METHOD_AND_MONITORING.md)를
+> 참조하세요.
+
 ## 공개 선별본
 
 | 파일 | 질문 | 상태 |

@@ -1,5 +1,12 @@
-<!doctype html><meta charset="utf-8">
-<title>중량법 표준가스 — 연구 계보 타임라인</title>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <meta name="citesage-artifact-contract" content="citesage-artifact-v1">
+  <link rel="stylesheet" href="../assets/citesage-base.css">
+<title>중량법 표준가스 — 관련 문헌 타임라인</title>
 <style>
   :root{
     --paper:#FBFAF7;--ink:#1B2530;--ink2:#5A6675;--muted:#8B96A3;
@@ -72,25 +79,26 @@
   a{color:var(--link)}
   :focus-visible{outline:2px solid var(--spine);outline-offset:2px}
 </style>
-
+</head>
+<body>
 <div class="wrap">
-  <div class="eyebrow">KRISS focus view · Curated abstract review timeline</div>
-  <h1>중량법 표준가스 관련 문헌은 시간축에서 어떻게 연결되는가</h1>
-  <p class="lede"><b>“중량법 표준가스 조제 불확도 흡착 안정성”</b> 질의 서브그래프의 13편을
-  겹치거나 빠지는 연도 없이 4개 구간에 한 번씩 배치했습니다. 구간 제목과 요약은 로컬 OpenAlex
-  제목·초록의 지지 범위를 검토했으며, <span class="cite">[W]</span> 칩은 근거 레코드로 연결됩니다.</p>
-  <div class="contract"><span class="badge">SOURCE_SUPPORT_REVIEW PASS</span>
-    <span class="badge">DOMAIN_EXPERT_REVIEW NOT_RUN</span>
-    <span class="badge">13 PAPERS · 12 DIRECT EDGES</span></div>
+  <div class="eyebrow">질문으로 추린 문헌 · 제목과 초록 검토</div>
+  <h1>중량법 표준가스 관련 문헌의 시기별 흐름</h1>
+  <p class="lede"><b>“중량법 표준가스 조제 불확도 흡착 안정성”</b> 질문으로 추린 문헌 13편을
+  각 논문이 한 시기 구간에만 포함되도록 4개 구간에 배치했습니다. 구간 제목과 요약은 로컬 OpenAlex
+  제목·초록의 지지 범위를 검토했으며, <span class="cite">[W]</span> 인용 표시는 근거 논문 정보로 연결됩니다.</p>
+  <div class="contract"><span class="badge">출처 지지 범위 검토 완료</span>
+    <span class="badge">분야 전문가 검토 전</span>
+    <span class="badge">문헌 13편 · 직접 인용 12건</span></div>
   <p class="method">구간 사이 막대는 해당 구간 논문이 <b>모든 더 이른 구간</b>의 논문을 직접 인용한
   연결 수를 나타냅니다. 요약은 초록 검토 내용이고 연결선은 구조 정보이므로, 과학적 단계나 인과적 발전으로
   합쳐 해석하지 않습니다.</p>
 
   <div class="timeline" id="tl"></div>
 
-  <p class="foot">데이터: KRISS 혼합 코퍼스에서 질의로 추출한 13편·코퍼스 내부 직접 인용 12건.
-  내용은 CURATED_ABSTRACT_REVIEW, 연결은 STRUCTURAL_LINKS입니다. 측정·화학 분야 전문가 검토는 아직 수행하지
-  않았으며, SPC 중심경로와 구간은 이 작은 질의 서브그래프에 상대적입니다. 분야 전체의 시대 구분·영향력·인과를 뜻하지 않습니다.</p>
+  <p class="foot">데이터: KRISS 분석 문헌 집합에서 질문으로 추린 13편·문헌 집합 내부 직접 인용 12건.
+  내용 요약은 제목·초록의 지지 범위를 검토했고, 연결은 관측된 직접 인용만 사용했습니다. 측정·화학 분야 전문가 검토는 아직 수행하지
+  않았으며, 인용망 중심 경로(SPC)와 구간은 이 작은 문헌 집합 안에서만 계산했습니다. 분야 전체의 시대 구분·영향력·인과를 뜻하지 않습니다.</p>
 </div>
 
 <div class="tip" id="tip"></div>
@@ -160,3 +168,5 @@ function linkCites(txt){
 function trunc(s,n){s=s||'';return s.length>n?s.slice(0,n-1)+'…':s;}
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 </script>
+</body>
+</html>

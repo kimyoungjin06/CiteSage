@@ -4,6 +4,11 @@ import json
 import html
 from pathlib import Path
 
+try:
+    from scisci.artifact_html import write_artifact
+except ModuleNotFoundError:  # direct: python scisci/build_flow_dossier_artifact.py
+    from artifact_html import write_artifact
+
 ROOT = Path(__file__).resolve().parent.parent
 FLOW = json.load((ROOT / "data" / "viz" / "disruption_flow.json").open())
 DOSS = json.load((ROOT / "data" / "viz" / "dossiers.json").open())
@@ -39,8 +44,7 @@ payload = json.dumps({"nodes": nodes, "edges": edges, "dossiers": dossiers, "met
                      ensure_ascii=False)
 stats = {"papers": len(nodes), "edges": len(edges)}
 
-HTML = r"""<!doctype html><meta charset="utf-8">
-<title>중량법 표준가스 — 초록 검토·인용 구조 dossier</title>
+HTML = r"""<title>중량법 표준가스 — 논문별 근거와 인용 관계</title>
 <style>
   :root{--paper:#FBFAF7;--ink:#1B2530;--ink2:#5A6675;--muted:#8B96A3;--line:#E4E0D8;
     --panel:#F3F0EA;--panel-br:#E0DBD1;--spine:#C8792E;--spine-soft:#E7B788;--node-off:#9AA6B2;--kriss:#2F7183;
@@ -109,19 +113,19 @@ HTML = r"""<!doctype html><meta charset="utf-8">
   :focus-visible{outline:2px solid var(--spine);outline-offset:2px}
 </style>
 <div class="wrap">
-  <div class="eyebrow">KRISS focus view · Reviewed abstract + structural citation dossier</div>
-  <h1>한 논문의 내용과 앞뒤 인용 관계를 함께 읽는다</h1>
-  <p class="lede"><b>“__QUERY__”</b> 질의 서브그래프에서 논문을 클릭하면,
-  오른쪽에 제목·초록을 검토한 한국어 요약과 범위, OpenAlex 초록, 관측된 코퍼스 내부 부모·자식 인용 관계가
-  차례로 열립니다. 내용 요약과 인용 구조를 분리해 보여주며 과학적 기여를 자동 생성하지 않습니다.</p>
-  <p class="reviewline">CONTENT SOURCE_SUPPORT_REVIEW PASS · DOMAIN_EXPERT_REVIEW NOT_RUN</p>
+  <div class="eyebrow">질문으로 추린 문헌 · 논문별 근거 검토</div>
+  <h1>논문의 내용과 직접 인용 관계를 함께 확인합니다</h1>
+  <p class="lede"><b>“__QUERY__”</b> 질문으로 추린 문헌 중 하나를 선택하면,
+  오른쪽에 제목·초록을 검토한 한국어 요약과 적용 범위, OpenAlex 초록, 이 논문이 인용한 문헌과 이 논문을 인용한 문헌이
+  차례로 열립니다. 내용 요약과 인용 구조를 나누어 보여주며, 인용 관계만으로 과학적 기여를 추정하지 않습니다.</p>
+  <p class="reviewline">출처 지지 범위 검토 완료 · 분야 전문가 검토 전</p>
   <div class="layout">
     <div class="canvas-wrap"><svg id="viz"></svg></div>
-    <div class="dossier" id="dossier"><p class="empty">← 논문 노드를 클릭하면 검토 요약과 인용 구조가 표시됩니다.</p></div>
+    <div class="dossier" id="dossier"><p class="empty">← 논문을 선택하면 검토 요약과 인용 구조가 표시됩니다.</p></div>
   </div>
-  <p class="foot">범위: 질의 조건부 __NPAPERS__편·직접 인용 __NEDGES__건 서브그래프. 내용은 CURATED_ABSTRACT_REVIEW,
-  관계는 STRUCTURAL_LINKS입니다. 부모는 해당 논문이 인용한
-  코퍼스 내부 선행 레코드, 자식은 해당 논문을 인용한 후속 레코드입니다. 목록은 피인용수 기준 각 5편까지
+  <p class="foot">범위: 질문으로 추린 문헌 __NPAPERS__편과 코퍼스 내부 직접 인용 __NEDGES__건입니다.
+  내용 요약은 제목·초록의 지지 범위를 검토했고, 연결은 관측된 직접 인용만 사용했습니다. 선행 문헌은 해당 논문이 인용한
+  문헌 집합 내부 논문, 후속 문헌은 해당 논문을 인용한 논문입니다. 목록은 다른 논문에 인용된 횟수 기준 각 5편까지
   표시하며 전체 수는 별도로 보존합니다. 측정·화학 분야 전문가 검토는 아직 수행하지 않았고, 인용 관계는
   영향력·계승·인과 또는 내용상 동의를 뜻하지 않습니다.</p>
 </div>
@@ -149,7 +153,7 @@ for(let it=0;it<80;it++){
       if(Math.abs(dy)<need){const p=(need-Math.abs(dy))/2*(dy<0?-1:1);A._y+=p;B._y-=p;}}}
 }
 svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
-svg.setAttribute('role','img');svg.setAttribute('aria-label','중량법 표준가스 질의 서브그래프; 노드 클릭 시 초록 검토 요약과 인용 구조 표시');
+svg.setAttribute('role','img');svg.setAttribute('aria-label','중량법 표준가스 질문으로 추린 문헌; 노드를 선택하면 초록 검토 요약과 직접 인용 관계 표시');
 for(let y=Math.ceil(yMin/3)*3;y<=yMax;y+=3){const x=xOf(y);
   const t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',H-padB+20);
   t.setAttribute('text-anchor','middle');t.setAttribute('class','yr');t.textContent="'"+String(y).slice(2);
@@ -175,9 +179,9 @@ function select(id){
   if(gmap[id])gmap[id].classList.add('sel');
   const d=DOSS[id], m=meta[id]||{}, c=D.content[id];
   if(!d){ // paper outside dossier set → offer OpenAlex
-    dossier.innerHTML=`<h2>${esc(m.t||id)}</h2><div class="dmeta">${m.y||''} · 이 논문은 상세 dossier 범위 밖입니다.</div>`+
+    dossier.innerHTML=`<h2>${esc(m.t||id)}</h2><div class="dmeta">${m.y||''} · 이 논문은 상세 검토 범위 밖입니다.</div>`+
       `<a class="cite" href="https://openalex.org/${id}" target="_blank">OpenAlex에서 열기 ↗</a>`;return;}
-  const roles=[d.kriss?'KRISS':'BACKGROUND','SOURCE SUPPORT PASS',...(d.role||[])]
+  const roles=[d.kriss?'KRISS 연구자 시드':'배경 문헌','출처 지지 범위 검토 완료',...(d.role||[])]
     .map(r=>`<span class="role">${esc(r)}</span>`).join('');
   const refRow=(p)=>`<div class="ref" data-id="${p.id}"><span>${esc(trunc(p.t,52))}</span>`+
     `<span style="display:flex;gap:6px"><span class="y">${p.y||''}</span>`+
@@ -185,14 +189,14 @@ function select(id){
   dossier.innerHTML=
     `<div>${roles}</div>`+
     `<h2>${esc(m.t||id)}</h2>`+
-    `<div class="dmeta">${esc((m.a||[]).join(', '))} ${m.y?'· '+m.y:''} · 피인용 ${(m.c||0).toLocaleString()} · `+
-      `부모 ${d.n_parents} / 자식 ${d.n_children}</div>`+
+    `<div class="dmeta">${esc((m.a||[]).join(', '))} ${m.y?'· '+m.y:''} · 인용된 횟수 ${(m.c||0).toLocaleString()} · `+
+      `선행 ${d.n_parents} / 후속 ${d.n_children}</div>`+
     `<p class="content-label">${esc(c.label)}</p><p class="narr">${esc(c.summary)}</p>`+
     `<p class="scope">범위: ${esc(c.scope_note)}</p>`+
     `<p class="struct">인용 구조: ${linkCites(d.narrative)}</p>`+
     (d.abstract?`<details class="abstract"><summary>OpenAlex 초록 보기</summary><p>${esc(d.abstract)}</p></details>`:'')+
-    (d.parents.length?`<div class="lin"><div class="h">↑ 이 논문이 인용한 선행 레코드 (상위 표시)</div>${d.parents.map(refRow).join('')}</div>`:'')+
-    (d.children.length?`<div class="lin"><div class="h">↓ 이 논문을 인용한 후속 레코드 (상위 표시)</div>${d.children.map(refRow).join('')}</div>`:'')+
+    (d.parents.length?`<div class="lin"><div class="h">↑ 이 논문이 인용한 문헌 (상위 표시)</div>${d.parents.map(refRow).join('')}</div>`:'')+
+    (d.children.length?`<div class="lin"><div class="h">↓ 이 논문을 인용한 문헌 (상위 표시)</div>${d.children.map(refRow).join('')}</div>`:'')+
     `<a class="cite" href="https://openalex.org/${id}" target="_blank">OpenAlex 레코드 ↗</a>`;
   dossier.querySelectorAll('.ref').forEach(r=>r.addEventListener('click',()=>nav(r.dataset.id)));
   dossier.querySelectorAll('.cite[data-id]').forEach(c=>c.addEventListener('click',()=>nav(c.dataset.id)));
@@ -208,8 +212,9 @@ select((D.nodes.find(n=>n.main)||D.nodes[0]).id);
 </script>
 """
 OUT.parent.mkdir(parents=True, exist_ok=True)
-OUT.write_text(HTML.replace("__DATA__", payload)
-               .replace("__QUERY__", html.escape(FLOW.get("query", "")))
-               .replace("__NPAPERS__", str(stats["papers"]))
-               .replace("__NEDGES__", str(stats["edges"])))
+fragment = (HTML.replace("__DATA__", payload)
+            .replace("__QUERY__", html.escape(FLOW.get("query", "")))
+            .replace("__NPAPERS__", str(stats["papers"]))
+            .replace("__NEDGES__", str(stats["edges"])))
+write_artifact(OUT, fragment)
 print(f"wrote {OUT}: {len(nodes)} nodes, {len(DOSS)} dossiers")

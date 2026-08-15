@@ -19,10 +19,15 @@ Out:  artifacts/demo_static.html
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
+sys.path.insert(0, str(ROOT))
+
+from scisci.artifact_html import write_artifact  # noqa: E402
+
 OUT = ROOT / "artifacts" / "demo_static.html"
 MANIFEST = HERE / "review_manifest.json"
 CORPUS = ROOT / "data" / "corpus" / "openalex_scisci.jsonl"
@@ -158,8 +163,7 @@ meta = {
 }
 payload = json.dumps({"meta": meta, "queries": data}, ensure_ascii=False)
 
-HTML = r"""<!doctype html><meta charset="utf-8">
-<title>CiteSage 화학본부판 — 근거 범위를 검토한 질의 데모</title>
+HTML = r"""<title>CiteSage × KRISS — 출처와 함께 검토한 답변</title>
 <style>
   :root{--paper:#FBFAF7;--ink:#1B2530;--ink2:#5A6675;--muted:#8B96A3;--line:#E4E0D8;
     --panel:#F3F0EA;--panel-br:#E0DBD1;--spine:#C8792E;--chip:#EFEAE1;--chip-br:#DED7CB}
@@ -203,25 +207,25 @@ HTML = r"""<!doctype html><meta charset="utf-8">
   .foot{margin-top:22px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;max-width:82ch}
 </style>
 <div class="wrap">
-  <div class="eyebrow">KRISS 7,970편 + 배경 문헌 10,882편 · citation-grounded assistant</div>
-  <h1>CiteSage 화학본부판 — 인용에 근거한 답변</h1>
-  <p class="lede">혼합 코퍼스에서 생성한 답변 가운데 <b>출처 초록과 주장 범위를 대조한 __NQ__건</b>을
-  선별했습니다. 답변 속 <span class="chip">W…</span> 칩을 클릭하면 검토에 사용한 출처 카드가 열리고,
+  <div class="eyebrow">KRISS 연구자 시드 문헌 7,970편 + 배경 문헌 10,882편 · 검토 답변</div>
+  <h1>출처와 함께 검토한 답변</h1>
+  <p class="lede">분석 문헌 집합에서 생성한 답변 가운데 <b>출처 초록과 주장 범위를 대조한 __NQ__건</b>을
+  선별했습니다. 답변 속 <span class="chip">W…</span> 인용 표시를 선택하면 검토에 사용한 출처가 열리고,
   온라인에서는 OpenAlex 레코드로 이동합니다.</p>
   <div class="contract">
-    <span class="badge pass">CITATION_ID PASS · __NC__건</span>
-    <span class="badge pass">SOURCE_SUPPORT_REVIEW PASS</span>
-    <span class="badge">DOMAIN_EXPERT_REVIEW NOT_RUN</span>
+    <span class="badge pass">인용 식별자 확인 · __NC__건</span>
+    <span class="badge pass">출처 지지 범위 검토 완료</span>
+    <span class="badge">분야 전문가 검토 전</span>
   </div>
   <div class="qs" id="qs"></div>
   <div class="layout">
     <div class="card"><h2 id="qtitle"></h2><div class="answer" id="answer"></div></div>
-    <div class="panel" id="panel"><p class="empty">← 답변의 인용 칩을 클릭하면 근거 논문이 여기 열립니다.</p></div>
+    <div class="panel" id="panel"><p class="empty">← 답변의 인용 표시를 선택하면 근거 논문이 여기 열립니다.</p></div>
   </div>
-  <p class="foot">코퍼스는 KRISS 연구자 시드 7,970편과 계량·분석화학 배경 문헌 10,882편의 혼합입니다.
-  초기 답변은 bge-m3 + BM25 + 리랭커 검색과 로컬/OpenAI 호환 LLM으로 생성했고, 공개본의 인용 ID와
+  <p class="foot">분석 문헌 집합은 KRISS 연구자 시드 문헌 7,970편과 계량·분석화학 배경 문헌 10,882편으로 구성했습니다.
+  초기 답변은 의미 기반 검색(bge-m3)과 키워드 검색(BM25)을 결합해 결과를 재정렬한 뒤 언어 모델로 생성했고, 공개본의 인용 ID와
   출처 초록의 지지 범위를 다시 검토했습니다. 측정·화학 분야 전문가 검토는 아직 수행하지 않았습니다.
-  이 페이지는 사전 실행 결과를 구운 정적 데모입니다.</p>
+  이 페이지는 사전에 생성하고 검토한 답변을 보여주는 정적 예시입니다.</p>
 </div>
 <script>
 const PAYLOAD=__DATA__,D=PAYLOAD.queries;
@@ -250,8 +254,9 @@ render(fromHash());
 </script>
 """
 
-OUT.write_text(HTML.replace("__DATA__", payload)
-               .replace("__NQ__", str(len(data)))
-               .replace("__NC__", str(meta["citation_count"])))
+fragment = (HTML.replace("__DATA__", payload)
+            .replace("__NQ__", str(len(data)))
+            .replace("__NC__", str(meta["citation_count"])))
+write_artifact(OUT, fragment)
 print(f"wrote {OUT} ({len(data)} queries, "
       f"{meta['citation_count']} corpus-checked citations; source-support review PASS)")

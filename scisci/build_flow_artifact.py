@@ -5,6 +5,11 @@ import html
 import json
 from pathlib import Path
 
+try:
+    from scisci.artifact_html import write_artifact
+except ModuleNotFoundError:  # direct: python scisci/build_flow_artifact.py
+    from artifact_html import write_artifact
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "viz" / "disruption_flow.json"  # historical filename
 CONTENT = ROOT / "data" / "viz" / "kriss_focus_content.json"
@@ -47,8 +52,7 @@ payload = json.dumps({"query": flow.get("query", ""), "nodes": nodes, "edges": e
                       "content": content["papers"], "content_scope": content["scope"]},
                      ensure_ascii=False)
 
-HTML = r"""<!doctype html><meta charset="utf-8">
-<title>중량법 표준가스 — 논문 단위 인용 흐름</title>
+HTML = r"""<title>중량법 표준가스 — 논문 단위 인용 흐름</title>
 <style>
   :root{--paper:#FBFAF7;--ink:#1B2530;--ink2:#5A6675;--muted:#8B96A3;
     --line:#E4E0D8;--panel:#F3F0EA;--panel-br:#E0DBD1;--spine:#C8792E;
@@ -86,26 +90,26 @@ HTML = r"""<!doctype html><meta charset="utf-8">
     border-top:1px solid var(--line);padding-top:16px}:focus-visible{outline:2px solid var(--spine);outline-offset:2px}
 </style>
 <div class="wrap">
-  <div class="eyebrow">KRISS focus view · Query-conditioned citation subgraph</div>
-  <h1>중량법 표준가스 연구는 어떤 인용 경로로 이어졌는가</h1>
-  <p class="thesis"><b>“__QUERY__”</b> 질의로 선택된 논문과 그 코퍼스 내부 직접 인용을 시간축에 놓았습니다.
+  <div class="eyebrow">질문으로 추린 문헌 · 논문 간 직접 인용</div>
+  <h1>질문으로 추린 문헌들은 서로 어떻게 인용하는가</h1>
+  <p class="thesis"><b>“__QUERY__”</b> 질문으로 추린 논문과 그 문헌 집합 내부 직접 인용을 시간축에 놓았습니다.
   왼쪽→오른쪽은 <b>인용된 선행 논문 → 인용한 후속 논문</b>이라는 지식 흐름 방향이며, 실제 인용 행위는 반대입니다.</p>
-  <div class="contract"><span class="badge">QUERY_SUBGRAPH __NNODES__ PAPERS</span><span class="badge">DIRECT_EDGES __NEDGES__</span>
-    <span class="badge">KRISS __NKRISS__ · BACKGROUND __NBG__</span><span class="badge">SPC_MAIN_PATH __NMAIN__</span></div>
-  <p class="reviewline">CONTENT SOURCE_SUPPORT_REVIEW PASS · DOMAIN_EXPERT_REVIEW NOT_RUN</p>
+  <div class="contract"><span class="badge">관련 문헌 __NNODES__편</span><span class="badge">직접 인용 __NEDGES__건</span>
+    <span class="badge">KRISS 연구자 시드 __NKRISS__편 · 배경 문헌 __NBG__편</span><span class="badge">인용망 중심 경로(SPC) __NMAIN__편</span></div>
+  <p class="reviewline">출처 지지 범위 검토 완료 · 분야 전문가 검토 전</p>
   <div class="legend">
-    <span class="item"><span class="sw" style="border-top-color:var(--spine)"></span>SPC 중심경로 연결</span>
+    <span class="item"><span class="sw" style="border-top-color:var(--spine)"></span>인용망 중심 경로(SPC)의 직접 인용</span>
     <span class="item"><span class="sw" style="border-top-color:var(--background);border-top-width:1px"></span>그 밖의 직접 인용</span>
-    <span class="item"><span class="dot" style="background:var(--kriss)"></span>KRISS 논문</span>
+    <span class="item"><span class="dot" style="background:var(--kriss)"></span>KRISS 시드 문헌</span>
     <span class="item"><span class="dot" style="background:var(--background)"></span>배경 문헌</span>
-    <span class="item"><span class="dot ring"></span>SPC 중심경로 노드</span>
-    <span class="item hint">원 크기 = OpenAlex 피인용수 · 점선 테두리 = 질의 시드 · 클릭 = OpenAlex 레코드</span>
+    <span class="item"><span class="dot ring"></span>인용망 중심 경로(SPC) 문헌</span>
+    <span class="item hint">원 크기는 다른 논문에 인용된 횟수, 점선 테두리는 질문 기준 문헌을 나타냅니다. 논문을 선택하면 OpenAlex 논문 정보가 열립니다.</span>
   </div>
   <div class="canvas-wrap"><svg id="viz"></svg></div>
-  <div class="panel" id="panel"><div class="role">노드에 마우스를 올리거나 포커스하세요</div>
-    <h3>질의 조건부 인용 흐름</h3><div class="meta">노드를 가리키면 제목·초록 검토 요약과 범위가 열립니다.</div></div>
-  <p class="foot">데이터: KRISS 7,970편과 배경 문헌 10,882편의 혼합 코퍼스에서 추출한 __NNODES__편.
-  중심경로는 이 서브그래프에서 계산한 Search Path Count(SPC) 결과이므로 분야 전체의 유일한 발전 경로나
+  <div class="panel" id="panel"><div class="role">논문에 마우스를 올리거나 Tab 키로 선택하세요</div>
+    <h3>질문으로 추린 문헌의 인용 흐름</h3><div class="meta">논문을 가리키면 제목·초록 검토 요약과 적용 범위가 열립니다.</div></div>
+  <p class="foot">데이터: KRISS 연구자 시드 문헌 7,970편과 배경 문헌 10,882편의 분석 문헌 집합에서 추출한 __NNODES__편.
+  중심 경로는 이 인용망에서 계산한 Search Path Count(SPC) 결과이므로 분야 전체의 유일한 발전 경로나
   영향력·계승·인과를 뜻하지 않습니다. 논문 요약은 로컬 OpenAlex 제목·초록의 지지 범위를
   검토했으며, 측정·화학 분야 전문가 검토는 아직 수행하지 않았습니다.</p>
 </div>
@@ -128,7 +132,7 @@ const mainOrder=[...DATA.nodes].filter(n=>n.main).sort((a,b)=>a.y-b.y||a._y-b._y
 mainOrder.forEach((n,i)=>n._labelAbove=i%2===1);
 const edgePath=e=>{const a=id2n.get(e.s),b=id2n.get(e.d),mx=(a._x+b._x)/2;return `M${a._x},${a._y} C${mx},${a._y} ${mx},${b._y} ${b._x},${b._y}`;};
 svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('role','img');
-svg.setAttribute('aria-label','중량법 표준가스 질의 서브그래프의 시간축 직접 인용 흐름');
+svg.setAttribute('aria-label','중량법 표준가스 질문으로 추린 문헌의 시간축 직접 인용 흐름');
 for(let y=Math.ceil(yMin/2)*2;y<=yMax;y+=2){const x=xOf(y),ln=document.createElementNS(NS,'line');
   ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.setAttribute('y1',padT-8);ln.setAttribute('y2',H-padB+6);ln.setAttribute('stroke','var(--grid)');svg.appendChild(ln);
   const tx=document.createElementNS(NS,'text');tx.setAttribute('x',x);tx.setAttribute('y',H-padB+22);tx.setAttribute('text-anchor','middle');tx.setAttribute('class','yr');tx.textContent="'"+String(y).slice(2);svg.appendChild(tx);}
@@ -140,9 +144,9 @@ DATA.nodes.forEach(n=>{const g=document.createElementNS(NS,'g');g.setAttribute('
     t.textContent=n.label.length>20?n.label.slice(0,19)+'…':n.label;g.appendChild(t);}
   const show=()=>render(n);g.addEventListener('mouseenter',show);g.addEventListener('focus',show);g.addEventListener('click',()=>window.open('https://openalex.org/'+n.id,'_blank'));
   g.addEventListener('keydown',ev=>{if(ev.key==='Enter')window.open('https://openalex.org/'+n.id,'_blank');});svg.appendChild(g);});
-function render(n){const labels=[n.kriss?'KRISS':'BACKGROUND'];if(n.main)labels.push('SPC MAIN PATH');if(n.seed)labels.push('QUERY SEED');const c=DATA.content[n.id];
+function render(n){const labels=[n.kriss?'KRISS 연구자 시드':'배경 문헌'];if(n.main)labels.push('인용망 중심 경로(SPC)');if(n.seed)labels.push('질문 기준 문헌');const c=DATA.content[n.id];
   panel.innerHTML=`<div class="role">${labels.join(' · ')}</div><h3>${esc(n.t)}</h3>`+
-    `<div class="meta">${esc((n.a||[]).join(', '))} · ${n.y} · ${esc(n.v||'')} · 피인용 ${n.c.toLocaleString()}</div>`+
+    `<div class="meta">${esc((n.a||[]).join(', '))} · ${n.y} · ${esc(n.v||'')} · 인용된 횟수 ${n.c.toLocaleString()}</div>`+
     `<p class="summary"><b>${esc(c.label)}</b><br>${esc(c.summary)}</p><p class="scope">범위: ${esc(c.scope_note)}</p>`+
     `<a href="https://openalex.org/${n.id}" target="_blank" rel="noopener">OpenAlex 레코드 열기 ↗</a>`;}
 function esc(s){return String(s||'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));}
@@ -157,6 +161,6 @@ rendered = (HTML.replace("__DATA__", payload)
             .replace("__NBG__", str(stats["nodes"] - stats["kriss"]))
             .replace("__NMAIN__", str(stats["main"])))
 OUT.parent.mkdir(parents=True, exist_ok=True)
-OUT.write_text(rendered)
+write_artifact(OUT, rendered)
 print(f"wrote {OUT}: {stats['nodes']} nodes, {stats['edges']} edges, "
       f"{stats['kriss']} KRISS")
