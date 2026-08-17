@@ -33,9 +33,12 @@ KRISS 연구자 시드 문헌 7,970편과 계량·분석화학 배경 문헌 10,
 ## 재생성
 
 ```bash
-uv run python experiments/kriss_chem_demo/build_static_demo.py
+make refresh-reviewed-demo-data  # 로컬 코퍼스와 인용 ID를 다시 대조해 추적 JSON 갱신
+make build-public-artifacts      # 추적 JSON에서 공개 HTML 재렌더링
 ```
 
-빌더는 잘린 답변, `source_support_status != PASS`, 무인용 답변, 코퍼스에 없는 ID,
-본문에 없는 출처 카드, 출처 카드가 없는 본문 인용을 fail-closed로 거부합니다.
+데이터 갱신 단계는 잘린 답변, `source_support_status != PASS`, 무인용 답변, 코퍼스에 없는 ID,
+본문에 없는 출처 카드, 출처 카드가 없는 본문 인용을 fail-closed로 거부하고
+`data/viz/reviewed_demo.json`에 검증 영수증을 남깁니다. 공개 렌더 단계는 이 추적 계약을 사용하므로
+원 코퍼스가 없는 clean checkout에서도 같은 HTML을 만들 수 있습니다.
 상세 결정 기록은 `docs/JOURNEY.md` Phase 9와 `docs/LESSONS.md`를 참조하세요.

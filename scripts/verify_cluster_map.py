@@ -54,6 +54,11 @@ def main() -> int:
         "panel.hidden=true",
         "서지 출처 오류가 발견된 군집",
         "선택한 군집에 직접 닿은 표시용 인용",
+        'id="theme-picker"',
+        "min-height:48px",
+        "출처 오류가 발견된 테마를 먼저 표시합니다",
+        "pickerClusters=[...CL].sort",
+        "themePicker.value=String(c)",
     )
     for marker in required:
         if marker not in html:

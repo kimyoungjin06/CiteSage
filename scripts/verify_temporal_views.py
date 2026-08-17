@@ -4,10 +4,70 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
+ATOMIC_REFERENCE_PARTITIONS = (
+    "cross_period_past_year",
+    "same_period_past_year",
+    "same_year",
+    "outside_corpus",
+    "future_same_period",
+    "future_later_period",
+    "missing_cited_year",
+)
+
+
+def recompute_reference_partitions(citation: dict) -> Counter:
+    """Independently reproduce the exact-year partition when the corpus is present."""
+    corpus = ROOT / "data/corpus/openalex_scisci.jsonl"
+    if not corpus.exists():
+        return Counter()
+    papers = {}
+    with corpus.open(encoding="utf-8") as handle:
+        for line in handle:
+            record = json.loads(line)
+            papers[record["id"]] = record
+    periods = citation["meta"]["period_contract"]
+
+    def period_of(year):
+        if year is None:
+            return None
+        for index, (start, end) in enumerate(periods):
+            if start <= year <= end:
+                return index
+        return None
+
+    observed = Counter()
+    for citing in papers.values():
+        citing_year = citing.get("year")
+        citing_period = period_of(citing_year)
+        if citing_period is None:
+            continue
+        for cited_id in citing.get("referenced_works") or []:
+            cited = papers.get(cited_id)
+            if cited is None:
+                observed["outside_corpus"] += 1
+                continue
+            cited_year = cited.get("year")
+            cited_period = period_of(cited_year)
+            if cited_period is None:
+                observed["missing_cited_year"] += 1
+            elif cited_year > citing_year:
+                observed[
+                    "future_same_period" if cited_period == citing_period else "future_later_period"
+                ] += 1
+            elif cited_year == citing_year:
+                observed["same_year"] += 1
+            elif cited_period < citing_period:
+                observed["cross_period_past_year"] += 1
+            elif cited_period == citing_period:
+                observed["same_period_past_year"] += 1
+            else:
+                raise AssertionError("exact-year and period relations are inconsistent")
+    return observed
 
 
 def main() -> int:
@@ -79,7 +139,7 @@ def main() -> int:
     citation = json.loads(
         (ROOT / "data/viz/period_citation_composition.json").read_text(encoding="utf-8")
     )
-    if citation.get("contract") != "citesage-period-citation-v2":
+    if citation.get("contract") != "citesage-period-citation-v3":
         failures.append("period citation contract version mismatch")
     if len(citation.get("composition", [])) != 4:
         failures.append("period citation composition must have four later-period rows")
@@ -91,20 +151,54 @@ def main() -> int:
     if len(citation.get("links", [])) != 10:
         failures.append(f"raw period flow must preserve all 10 pairs, got {len(citation.get('links', []))}")
     meta = citation["meta"]
-    if sum(link["v"] for link in citation["links"]) != meta["cross_period"]:
+    expected_reference_meta = {
+        "cross_period_past_year": 24_377,
+        "same_period_past_year": 14_779,
+        "same_year": 2_596,
+        "chronological_same_period": 17_375,
+        "outside_corpus": 498_612,
+        "future_same_period": 126,
+        "future_later_period": 139,
+        "future_year_anomaly": 265,
+        "missing_cited_year": 0,
+        "recorded_reference_ids": 540_629,
+        "chronological_internal": 41_752,
+    }
+    for key, expected in expected_reference_meta.items():
+        if meta.get(key) != expected:
+            failures.append(f"period citation meta {key} must be {expected:,}, got {meta.get(key)!r}")
+    if sum(link["v"] for link in citation["links"]) != meta["cross_period_past_year"]:
         failures.append("raw period links do not match cross-period total")
-    partition_total = sum(
-        meta[key]
-        for key in (
-            "cross_period",
-            "same_period",
-            "outside_corpus",
-            "future_year_anomaly",
-            "missing_cited_year",
-        )
-    )
+    partition_total = sum(meta[key] for key in ATOMIC_REFERENCE_PARTITIONS)
     if partition_total != meta["recorded_reference_ids"]:
         failures.append("reference-scope partitions do not reconcile to the observed denominator")
+    if meta["future_same_period"] + meta["future_later_period"] != meta["future_year_anomaly"]:
+        failures.append("future-year subpartitions do not reconcile to the anomaly total")
+    if meta["same_period_past_year"] + meta["same_year"] != meta["chronological_same_period"]:
+        failures.append("same-period exact-year subpartitions do not reconcile")
+    if meta["cross_period_past_year"] + meta["chronological_same_period"] != meta["chronological_internal"]:
+        failures.append("chronological internal partitions do not reconcile")
+    expected_share = meta["chronological_internal"] / meta["recorded_reference_ids"]
+    if abs(meta["chronological_internal_share"] - expected_share) > 1e-12:
+        failures.append("chronological internal share does not match its disclosed denominator")
+    by_period = citation.get("partitions_by_citing_period", [])
+    if len(by_period) != 5:
+        failures.append(f"expected five citing-period partition rows, got {len(by_period)}")
+    for key in ATOMIC_REFERENCE_PARTITIONS:
+        if sum(row.get(key, 0) for row in by_period) != meta[key]:
+            failures.append(f"citing-period rows do not reconcile for {key}")
+    if meta.get("exact_year_relation") != "cited_year <, =, or > citing_year":
+        failures.append("exact-year relation contract is missing")
+    if meta.get("period_relation") != "cited_period <, =, or > citing_period":
+        failures.append("period relation contract is missing")
+    recomputed = recompute_reference_partitions(citation)
+    if recomputed:
+        for key in ATOMIC_REFERENCE_PARTITIONS:
+            if recomputed[key] != meta[key]:
+                failures.append(
+                    f"raw corpus recomputation mismatch for {key}: "
+                    f"expected {meta[key]:,}, got {recomputed[key]:,}"
+                )
 
     alluvial_html = (ROOT / "artifacts/theme_alluvial.html").read_text(encoding="utf-8")
     for token in (
@@ -145,11 +239,25 @@ def main() -> int:
         "시기 막대 왼쪽 = 앞 시기에서 받음",
         "전체 시기 공통 선형 눈금",
         "scaleValue=1000",
+        "41,752",
+        "17,375",
+        "미래 연도 265건 = 같은 시기 126건 + 뒤 시기 139건",
     ):
         if token not in citation_html:
             failures.append(f"period citation view is missing public marker {token!r}")
     if "인접 시기만 보기" in citation_html:
         failures.append("period citation view must not hide non-adjacent pairs in its default question")
+
+    cluster_html = (ROOT / "artifacts/cluster_map.html").read_text(encoding="utf-8")
+    for token in (
+        "출판연도 순서를 보정하지 않은 기록된 직접 인용 집계",
+        "인용된 문헌의 군집 → 인용한 문헌의 군집",
+    ):
+        if token not in cluster_html:
+            failures.append(f"cluster map is missing citation-direction caveat {token!r}")
+    for stale in ("인용된 쪽(과거)", "인용한 쪽(현재)", "인용된 선행 군집 → 인용한 후속 군집"):
+        if stale in cluster_html:
+            failures.append(f"cluster map retained unsupported chronology wording {stale!r}")
 
     if failures:
         print("TEMPORAL_VIEW_CONTRACT=FAIL")

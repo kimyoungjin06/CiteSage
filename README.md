@@ -8,7 +8,7 @@
 
 > **데이터 품질 상태 · 2026-08-12:** OpenAlex에서 《Metro》 교통 잡지 문헌 일부가
 > 《Metrologia》로 연결된 source identity 오류를 확인했습니다. 따라서 18,852편과 이를 사용한
-> 코퍼스 전체 시각화는 현재 `SOURCE_IDENTITY=FAIL`, `CLEAN_REBUILD=NOT_RUN`이며, 확정된
+> 코퍼스 전체 시각화는 현재 `SOURCE_IDENTITY=FAIL`, `CLEAN_DATA_REBUILD=NOT_RUN`이며, 확정된
 > KRISS 연구 지도로 해석하면 안 됩니다. 수집·검증 계층·모니터링 지표·릴리스 규칙은
 > [`docs/KRISS_METHOD_AND_MONITORING.md`](docs/KRISS_METHOD_AND_MONITORING.md)에 공개합니다.
 
@@ -33,18 +33,24 @@ flowchart LR
   논문 흐름·연속 구간 타임라인·논문 dossier. 한국어 요약과 범위 메모는 로컬 OpenAlex 제목·초록
   지지 범위를 검토한 `CURATED_ABSTRACT_REVIEW`, 인용 관계는 `STRUCTURAL_LINKS`
 - Colab 백업: `colab_run.ipynb` — `kriss-chem` 브랜치를 명시적으로 clone
-- source identity 검토: `FAIL` · clean rebuild: `NOT_RUN` · 측정·화학 분야 전문가 검토: `NOT_RUN`
+- source identity 검토: `FAIL` · data clean rebuild: `NOT_RUN` · public render: `PASS` · 측정·화학 분야 전문가 검토: `NOT_RUN`
 
 통합 정적 검토 화면은 저장소 루트 `index.html`에서 7개 결과와 방법론을 함께 보여줍니다.
 각 생성기는 공통 HTML·글꼴 계약을 적용하며, 재생성 뒤 아래 검사를 통과해야 합니다.
 
 ```bash
+make build-public-artifacts  # 추적 JSON에서 공개 HTML 7개 재렌더링
 make verify-artifacts
 make preview                 # 내부망 포함 http://<host>:8767/
 ```
 
+public render는 현재 검토 스냅샷의 표시를 재현하는 단계입니다. OpenAlex 수집부터 다시 수행하는
+데이터 clean rebuild나 `SOURCE_IDENTITY` 승격을 뜻하지 않습니다.
+
 행사 공개 저장소에는 `scripts/export_event_demo.py --destination <repo>/demo --write`로
 정본을 내보냅니다. 이어서 같은 명령의 `--check`로 20개 파일과 기존 딥링크의 동기화를 확인합니다.
+manifest는 정본 커밋·worktree 상태와 각 빌더·추적 입력 SHA-256을 기록하며, 허용 목록 밖 파일도
+오래된 공개본으로 간주해 실패시킵니다.
 
 선행 시기 인용 구성의 기본 막대는 후속 시기별 유효한 문헌 집합 내부 시기 간 인용을 100%로 놓습니다.
 시기별 상위 주제 화면의 블록 막대는 각 열의 총논문을 100%로 둔 시기 내 구성비이며,

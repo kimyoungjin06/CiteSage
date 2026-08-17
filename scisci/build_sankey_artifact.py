@@ -4,149 +4,47 @@
 The public question is comparative: for each later period, what share of valid
 in-corpus cross-period citations points to each earlier period?  Raw citation
 counts remain available in a secondary all-pairs flow and table.  Same-period,
-outside-corpus, and year-anomaly references are separate denominators.
+outside-corpus, and exact-year relations are separate denominators.
 """
 
 from __future__ import annotations
 
 import json
-from collections import Counter, defaultdict
 from pathlib import Path
 
 try:
     from scisci.artifact_html import write_artifact
 except ModuleNotFoundError:  # direct: python scisci/build_sankey_artifact.py
     from artifact_html import write_artifact
-from viz_periods import PERIOD_LABELS, PERIODS, period_of
 
 
 ROOT = Path(__file__).resolve().parent.parent
-CORPUS = ROOT / "data/corpus/openalex_scisci.jsonl"
 OUT = ROOT / "artifacts/knowledge_sankey.html"
-DATA_OUT = ROOT / "data/viz/period_citation_composition.json"
+DATA_IN = ROOT / "data/viz/period_citation_composition.json"
 LEGACY_OUT = ROOT / "data/viz/sankey_plotly.html"
 
-papers = {}
-for line in CORPUS.open():
-    record = json.loads(line)
-    papers[record["id"]] = record
-
-paper_counts = Counter()
-for record in papers.values():
-    period = period_of(record.get("year"))
-    if period is not None:
-        paper_counts[period] += 1
-
-flows: Counter[tuple[int, int]] = Counter()
-examples: dict[tuple[int, int], list[dict]] = defaultdict(list)
-same_by_citing = Counter()
-outside_by_citing = Counter()
-future_by_citing = Counter()
-missing_year_by_citing = Counter()
-
-for citing_id, citing in papers.items():
-    citing_period = period_of(citing.get("year"))
-    if citing_period is None:
-        continue
-    for cited_id in citing.get("referenced_works") or []:
-        cited = papers.get(cited_id)
-        if cited is None:
-            outside_by_citing[citing_period] += 1
-            continue
-        cited_period = period_of(cited.get("year"))
-        if cited_period is None:
-            missing_year_by_citing[citing_period] += 1
-            continue
-        if cited_period < citing_period:
-            flows[(cited_period, citing_period)] += 1
-            if len(examples[(cited_period, citing_period)]) < 5:
-                examples[(cited_period, citing_period)].append(
-                    {
-                        "citing_id": citing_id,
-                        "citing_title": citing.get("title") or citing_id,
-                        "citing_year": citing.get("year"),
-                        "cited_id": cited_id,
-                        "cited_title": cited.get("title") or cited_id,
-                        "cited_year": cited.get("year"),
-                    }
-                )
-        elif cited_period == citing_period:
-            same_by_citing[citing_period] += 1
-        else:
-            future_by_citing[citing_period] += 1
-
-links = [
-    {"s": source, "t": target, "v": value, "examples": examples[(source, target)]}
-    for (source, target), value in sorted(flows.items())
-]
-
-composition = []
-for target in range(1, len(PERIODS)):
-    total = sum(flows[(source, target)] for source in range(target))
-    segments = [
-        {
-            "s": source,
-            "t": target,
-            "v": flows[(source, target)],
-            "share": flows[(source, target)] / total if total else 0,
-        }
-        for source in range(target)
-        if flows[(source, target)]
-    ]
-    composition.append({"period": target, "total": total, "segments": segments})
-
-cross_period = sum(flows.values())
-same_period = sum(same_by_citing.values())
-outside_corpus = sum(outside_by_citing.values())
-future_year_anomaly = sum(future_by_citing.values())
-missing_cited_year = sum(missing_year_by_citing.values())
-recorded_reference_ids = (
-    cross_period + same_period + outside_corpus + future_year_anomaly + missing_cited_year
-)
-interpretable_internal = cross_period + same_period
-
-data = {
-    "contract": "citesage-period-citation-v2",
-    "periods": [
-        {
-            "i": index,
-            "label": label,
-            "start": PERIODS[index][0],
-            "end": PERIODS[index][1],
-            "papers": paper_counts[index],
-        }
-        for index, label in enumerate(PERIOD_LABELS)
-    ],
-    "composition": composition,
-    "links": links,
-    "partitions_by_citing_period": [
-        {
-            "period": period,
-            "cross_period": sum(value for (source, target), value in flows.items() if target == period),
-            "same_period": same_by_citing[period],
-            "outside_corpus": outside_by_citing[period],
-            "future_year_anomaly": future_by_citing[period],
-            "missing_cited_year": missing_year_by_citing[period],
-        }
-        for period in range(len(PERIODS))
-    ],
-    "meta": {
-        "papers": len(papers),
-        "cross_period": cross_period,
-        "same_period": same_period,
-        "outside_corpus": outside_corpus,
-        "future_year_anomaly": future_year_anomaly,
-        "missing_cited_year": missing_cited_year,
-        "recorded_reference_ids": recorded_reference_ids,
-        "interpretable_internal": interpretable_internal,
-        "interpretable_internal_share": (
-            interpretable_internal / recorded_reference_ids if recorded_reference_ids else 0
-        ),
-        "period_contract": [list(period) for period in PERIODS],
-        "composition_denominator": "valid in-corpus cross-period direct citations by citing period",
-    },
-}
-DATA_OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+if not DATA_IN.is_file():
+    raise FileNotFoundError(
+        "missing tracked period citation contract; run scisci/build_period_citation_data.py "
+        "only when the local source corpus is available"
+    )
+data = json.loads(DATA_IN.read_text(encoding="utf-8"))
+if data.get("contract") != "citesage-period-citation-v3":
+    raise ValueError("period citation renderer requires citesage-period-citation-v3")
+meta = data["meta"]
+composition = data["composition"]
+links = data["links"]
+cross_period_past_year = meta["cross_period_past_year"]
+same_period_past_year = meta["same_period_past_year"]
+same_year = meta["same_year"]
+chronological_same_period = meta["chronological_same_period"]
+outside_corpus = meta["outside_corpus"]
+future_same_period = meta["future_same_period"]
+future_later_period = meta["future_later_period"]
+future_year_anomaly = meta["future_year_anomaly"]
+missing_cited_year = meta["missing_cited_year"]
+recorded_reference_ids = meta["recorded_reference_ids"]
+chronological_internal = meta["chronological_internal"]
 payload = json.dumps(data, ensure_ascii=False)
 
 HTML = r"""<title>후속 시기별 선행 문헌 인용 구성</title>
@@ -167,6 +65,7 @@ HTML = r"""<title>후속 시기별 선행 문헌 인용 구성</title>
   .scope>div{padding:13px 15px;border-left:1px solid var(--line)}.scope>div:first-child{border-left:0}
   .scope b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.scope span{font-size:11.5px;color:var(--muted)}
   .scope .coverage{background:var(--panel)}
+  .scope-note{margin:-13px 2px 24px;font-size:11.5px;color:var(--muted)}
   .section-head{display:flex;justify-content:space-between;gap:18px;align-items:end;margin-bottom:13px}
   .section-head h2{font-size:19px;margin:0}.section-head p{font-size:12.5px;color:var(--muted);margin:0;max-width:60ch}
   .composition{display:grid;gap:15px;min-width:0}.citation-row{min-width:0;max-width:100%}
@@ -211,12 +110,14 @@ HTML = r"""<title>후속 시기별 선행 문헌 인용 구성</title>
   인용된 선행 시기의 구성비를 비교합니다. 같은 시기 인용과 문헌 집합 밖 참고문헌은 이 구성비에 섞지 않고
   아래 범위에서 별도로 공개합니다.</p>
   <section class="scope" aria-label="인용 데이터 범위">
-    <div class="coverage"><b>__COVERAGE__%</b><span>전체 참고문헌 연결 중 연도 순서가 정상인 문헌 집합 내부 인용</span></div>
+    <div class="coverage"><b>__COVERAGE__%</b><span>정확한 연도 순서가 정상인 문헌 집합 내부 인용 __NCHRON__건 / 전체 참고문헌 연결 __NREC__건</span></div>
     <div><b>__NCROSS__</b><span>시기 간 직접 인용</span></div>
-    <div><b>__NSAME__</b><span>같은 시기 직접 인용</span></div>
+    <div><b>__NSAME__</b><span>같은 시기·연도 순서 정상 직접 인용</span></div>
     <div><b>__NOUT__</b><span>분석 문헌 집합 밖 참고문헌 연결</span></div>
-    <div><b>__NANOM__</b><span>미래 연도로 기록된 인용·연도 누락</span></div>
+    <div><b>__NANOM__</b><span>미래 연도로 기록된 직접 인용</span></div>
   </section>
+  <p class="scope-note">같은 시기 정상 __NSAME__건 = 과거 연도 __NSAMEPAST__건 + 같은 연도 __NSAMEYEAR__건.
+  미래 연도 __NANOM__건 = 같은 시기 __NFUTURESAME__건 + 뒤 시기 __NFUTURELATER__건. 연도 누락 __NMISSING__건.</p>
   <div class="section-head"><h2>후속 시기별 선행 인용 구성</h2>
     <p>막대 안의 비율은 각 행 안에서만 비교합니다. 행 오른쪽에는 구성비의 분모인 시기 간 직접 인용 건수를 표시합니다.</p></div>
   <div class="composition" id="composition"></div>
@@ -268,17 +169,24 @@ document.getElementById('table').innerHTML=`<table><thead><tr><th>인용된 선�
 
 rendered = (
     HTML.replace("__DATA__", payload)
-    .replace("__COVERAGE__", f"{data['meta']['interpretable_internal_share'] * 100:.1f}")
-    .replace("__NCROSS__", f"{cross_period:,}")
-    .replace("__NSAME__", f"{same_period:,}")
+    .replace("__COVERAGE__", f"{data['meta']['chronological_internal_share'] * 100:.1f}")
+    .replace("__NCHRON__", f"{chronological_internal:,}")
+    .replace("__NREC__", f"{recorded_reference_ids:,}")
+    .replace("__NCROSS__", f"{cross_period_past_year:,}")
+    .replace("__NSAMEPAST__", f"{same_period_past_year:,}")
+    .replace("__NSAMEYEAR__", f"{same_year:,}")
+    .replace("__NSAME__", f"{chronological_same_period:,}")
     .replace("__NOUT__", f"{outside_corpus:,}")
-    .replace("__NANOM__", f"{future_year_anomaly + missing_cited_year:,}")
+    .replace("__NFUTURESAME__", f"{future_same_period:,}")
+    .replace("__NFUTURELATER__", f"{future_later_period:,}")
+    .replace("__NMISSING__", f"{missing_cited_year:,}")
+    .replace("__NANOM__", f"{future_year_anomaly:,}")
 )
 OUT.parent.mkdir(parents=True, exist_ok=True)
 write_artifact(OUT, rendered)
 write_artifact(LEGACY_OUT, rendered, stylesheet_href="../../assets/citesage-base.css")
 print(
     f"wrote {OUT}: composition_rows={len(composition)}, raw_links={len(links)}, "
-    f"cross_period={cross_period:,}, interpretable_internal_share="
-    f"{data['meta']['interpretable_internal_share']:.3%}"
+    f"cross_period_past_year={cross_period_past_year:,}, chronological_internal_share="
+    f"{data['meta']['chronological_internal_share']:.3%}"
 )

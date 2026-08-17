@@ -152,6 +152,11 @@ HTML = r"""<title>KRISS 연구자 시드 문헌과 배경 문헌의 연구 테�
   .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:baseline}
   .mapcol{display:flex;flex-direction:column;min-width:0}
   .canvas-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .mobile-theme-picker{display:none}
+  .mobile-theme-picker label{font-size:13px;font-weight:700;color:var(--ink)}
+  .mobile-theme-picker select{width:100%;min-height:48px;border:1px solid var(--panel-br);
+    border-radius:9px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;padding:9px 36px 9px 12px}
+  .picker-note{font-size:12px;color:var(--ink2);margin:0}
   svg{display:block;width:100%;height:auto}
   /* halo: labels sit over saturated fills once color encodes a category, so give
      each one a surface-colored outline instead of tinting the text itself */
@@ -177,7 +182,10 @@ HTML = r"""<title>KRISS 연구자 시드 문헌과 배경 문헌의 연구 테�
     column-gap:28px;align-items:start}
   .panel .panel-head{grid-column:1}
   .panel .panel-body{grid-column:2;grid-row:1}
-  @media (max-width:780px){.panel{grid-template-columns:1fr}.panel .panel-head,.panel .panel-body{grid-column:1;grid-row:auto}}
+  @media (max-width:780px){
+    .mobile-theme-picker{display:grid;gap:6px;margin:0 0 10px}
+    .panel{grid-template-columns:1fr}.panel .panel-head,.panel .panel-body{grid-column:1;grid-row:auto}
+  }
   .plabel{font-size:19px;font-weight:720;line-height:1.2;margin:.1em 0 .3em}
   .pmeta{font-family:inherit;font-size:11.5px;color:var(--muted);margin-bottom:10px}
   .pdesc{font-size:14px;color:var(--ink);margin:0 0 14px}
@@ -254,6 +262,13 @@ HTML = r"""<title>KRISS 연구자 시드 문헌과 배경 문헌의 연구 테�
   </details>
   <div class="legend" id="legend"></div>
   <div class="mapcol">
+    <div class="mobile-theme-picker">
+      <label for="theme-picker">연구 테마 선택</label>
+      <select id="theme-picker" aria-describedby="theme-picker-note">
+        <option value="">40개 테마에서 선택하세요</option>
+      </select>
+      <p class="picker-note" id="theme-picker-note">출처 오류가 발견된 테마를 먼저 표시합니다. 선택하면 지도 아래에 연결과 대표 논문이 열립니다.</p>
+    </div>
     <div class="canvas-wrap"><svg id="viz"></svg></div>
     <section class="panel" id="panel" hidden aria-live="polite"></section>
     <details class="matrix-view">
@@ -271,9 +286,10 @@ HTML = r"""<title>KRISS 연구자 시드 문헌과 배경 문헌의 연구 테�
   </details>
   <p class="foot">방법: bge-m3 임베딩 기반 k-means로 __NCLUSTERS__개 세부 주제 군집을 구성했습니다.
   분야·이름·설명은 대표 논문을 바탕으로 언어 모델(LLM)이 만든 탐색용 분류입니다. 처음에는 논문 수
-  상위 12개와 출처 오류 군집의 이름만 표시합니다. 화살표는 인용된 선행 군집에서 인용한 후속 군집으로
+  상위 12개와 출처 오류 군집의 이름만 표시합니다. 화살표는 인용된 문헌의 군집에서 인용한 문헌의 군집으로
   향하며, 군집을 선택한 뒤에만 그 군집에 직접 닿은 표시용 연결을 보여줍니다. 이는 전체 군집 간 연결을
-  모두 뜻하지 않습니다. 논문을 선택하면 OpenAlex 레코드가 열립니다.</p>
+  모두 뜻하지 않으며 출판연도 순서를 보정하지 않은 기록된 직접 인용 집계입니다. 논문을 선택하면
+  OpenAlex 레코드가 열립니다.</p>
 </div>
 <script>
 const D=__DATA__; const NS='http://www.w3.org/2000/svg';
@@ -314,6 +330,17 @@ function fillOf(c){
   return `var(${BRAMP[binOf(c.kriss_share||0,krissCuts)]})`;
 }
 const pct=v=>Math.round((v||0)*100)+'%';
+const themePicker=document.getElementById('theme-picker');
+const pickerClusters=[...CL].sort((a,b)=>
+  Number(isSourceError(b))-Number(isSourceError(a))||b.size-a.size||a.label.localeCompare(b.label));
+themePicker.innerHTML='<option value="">40개 테마에서 선택하세요</option>'+pickerClusters.map(c=>
+  `<option value="${c.c}">${isSourceError(c)?'출처 오류 · ':''}${esc(c.label)} · 논문 ${c.size.toLocaleString()}편</option>`
+).join('');
+themePicker.addEventListener('change',()=>{
+  if(themePicker.value===''){clearSel();return;}
+  selectCluster(+themePicker.value);
+  panel.scrollIntoView({block:'nearest'});
+});
 
 // ---- three layouts: normalized (nx,ny) in [0,1] per cluster ----
 function norm(vals){const lo=Math.min(...vals),hi=Math.max(...vals);return v=>(v-lo)/(hi-lo+1e-9);}
@@ -628,7 +655,7 @@ document.getElementById('ztoggle').addEventListener('click',ev=>{
   if(b.dataset.z==='reset'){clearSel();zoomReset();}
   else zoomAt(W/2,H/2,b.dataset.z==='in'?1.4:1/1.4);
 });
-function clearSel(){SEL=null;NBRS=new Map();applyEmphasis();applyEdgeStyle();placeLabels();
+function clearSel(){SEL=null;NBRS=new Map();themePicker.value='';applyEmphasis();applyEdgeStyle();placeLabels();
   panel.hidden=true;panel.innerHTML='';}
 svg.addEventListener('click',ev=>{if(!ev.target.classList.contains('cnode')&&SEL!=null&&!drag)clearSel();});
 // ---- domain flow matrix: the 4x4 story the arrows can't tell at a glance ----
@@ -647,7 +674,8 @@ function renderMatrix(){
     `<table class="flow"><thead>${head}</thead><tbody>${rows}</tbody></table>`;
   const ch=M['화학·분석']['측정표준·물리']+M['측정표준·물리']['화학·분석'];
   document.getElementById('matnote').innerHTML=
-    `행 = 인용된 쪽(과거), 열 = 인용한 쪽(현재). 대각선이 같은 분야 내부 흐름입니다 — `
+    `행 = 인용된 문헌의 군집, 열 = 인용한 문헌의 군집. 출판연도 순서를 보정하지 않은 기록된 직접 인용 집계입니다. `
+    +`대각선이 같은 분야 내부 흐름입니다 — `
     +`전체의 <b>${meta.intraPct}%</b>. 특히 <b>화학·분석 ↔ 측정표준·물리</b>는 양방향 합쳐 `
     +`${ch.toLocaleString()}회이며, 전체 군집 간 인용량의 <b>${(100*ch/meta.total).toFixed(1)}%</b>입니다. `
     +`이는 이 분석 문헌 집합과 언어 모델(LLM) 기반 분야 분류 안의 기술통계이며, 두 분야 논문의 상호 인용률을 뜻하지 않습니다. `
@@ -671,6 +699,7 @@ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(()=>{
 function selectCluster(c){
   Object.values(nodeEls).forEach(n=>n.classList.remove('sel'));
   nodeEls[c].classList.add('sel');
+  themePicker.value=String(c);
   SEL=c;NBRS=neighbours(c);applyEmphasis();applyEdgeStyle();placeLabels();
   const cl=cById[c];
   // strongest links of this cluster, as numbers (readable without the colors)
@@ -680,7 +709,7 @@ function selectCluster(c){
   const connHtml=`<div class="ph">이 테마 <span class="zoomto" id="zt">확대해서 보기 →</span></div>`
     +(conn.length?
     `<div class="ph">인용이 많은 직접 연결 5개</div>`+
-    `<p class="pmeta">표시 방향은 인용된 선행 군집 → 인용한 후속 군집입니다.</p>`+
+    `<p class="pmeta">표시 방향은 인용된 문헌의 군집 → 인용한 문헌의 군집입니다.</p>`+
     conn.map(x=>`<div class="conn" data-go="${x.id}">`
       +`<span>${x.dir} ${esc(x.label)}</span><span class="y">${x.v}</span></div>`).join('')
     :'<p class="pmeta">이 지도용 연결 데이터에는 이 군집에 직접 닿은 인용 연결이 없습니다.</p>');
