@@ -588,7 +588,7 @@ document.getElementById('etoggle').addEventListener('click',ev=>{
 function renderMatrix(){
   const M=D.matrix, O=D.domOrder, meta=D.matMeta;
   const vals=O.flatMap(a=>O.map(b=>M[a][b]));
-  const mx=Math.max(...vals);
+  const mx=Math.max(1,...vals);
   const cell=v=>{ // one-hue sequential; the number is printed, so never color-only
     const k=Math.min(RAMP.length-1,Math.floor(Math.sqrt(v/mx)*RAMP.length));
     return `background:var(${RAMP[k]});color:${k>=3?'#fff':'var(--ink)'}`;};
@@ -598,13 +598,15 @@ function renderMatrix(){
     ).join('')+`</tr>`).join('');
   document.getElementById('mat').innerHTML=
     `<table class="flow"><thead>${head}</thead><tbody>${rows}</tbody></table>`;
-  const ch=M['화학·분석']['측정표준·물리']+M['측정표준·물리']['화학·분석'];
+  const total=vals.reduce((sum,v)=>sum+v,0);
+  const intra=O.reduce((sum,a)=>sum+M[a][a],0);
+  const shares=total
+    ? `같은 분야 <b>${(100*intra/total).toFixed(2)}%</b>, 다른 분야 <b>${(100*(total-intra)/total).toFixed(2)}%</b>.`
+    : '이 매트릭스에 집계된 인용이 없습니다.';
   document.getElementById('matnote').innerHTML=
-    `행 = 인용된 쪽(과거), 열 = 인용한 쪽(현재). 대각선이 같은 분야 내부 흐름입니다 — `
-    +`전체의 <b>${meta.intraPct}%</b>. 특히 <b>화학·분석 ↔ 측정표준·물리</b>는 양방향 합쳐 `
-    +`${ch.toLocaleString()}회로 전체의 <b>${(100*ch/meta.total).toFixed(1)}%</b>뿐입니다 — `
-    +`이 코퍼스 안에서 두 영역은 거의 별개의 인용 세계입니다. `
-    +`(클러스터 간 링크 ${meta.nLinks}개 전체 기준. 지도에는 읽기 좋게 가지치기한 일부만 그려집니다.)`;
+    `행 = 인용된 쪽(과거), 열 = 인용한 쪽(현재). 대각선이 같은 분야 내부 흐름입니다. `
+    +shares+` (클러스터 간 링크 ${meta.nLinks.toLocaleString()}개, 인용 횟수 ${total.toLocaleString()}회 전체 기준. `
+    +`기타 포함. 지도에는 읽기 좋게 가지치기한 일부만 그려집니다.)`;
 }
 document.querySelectorAll('#ctoggle button').forEach(b=>
   b.classList.toggle('on',b.dataset.cmode===CMODE));

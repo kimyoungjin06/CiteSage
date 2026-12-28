@@ -13,6 +13,7 @@ Output: docs/index.html, docs/scisci/*.html, docs/kriss/*.html
 Then: commit, push, and point Pages at branch main / folder /docs.
 """
 import argparse
+import json
 import shutil
 from pathlib import Path
 
@@ -93,6 +94,52 @@ def inject(src, dst, set_key):
     dst.write_text(html)
 
 
+def read_map_payload(src):
+    """Read the exact data embedded in the supplied map artifact."""
+    html = src.read_text(encoding="utf-8")
+    marker = "const D="
+    if marker not in html:
+        raise ValueError(f"{src}: no embedded map payload")
+    data, _ = json.JSONDecoder().raw_decode(html.split(marker, 1)[1].lstrip())
+    return data
+
+
+def read_matrix(src):
+    data = read_map_payload(src)
+    matrix, order = data["matrix"], data["domOrder"]
+    total = sum(matrix[a][b] for a in order for b in order)
+    intra = sum(matrix[a][a] for a in order)
+    if not total or total != data["matMeta"]["total"]:
+        raise ValueError(f"{src}: empty matrix or inconsistent total")
+    return matrix, total, total - intra
+
+
+def kriss_snapshot_caveat(src):
+    """Disclose the reviewed source-identity error only for its exact anchor."""
+    for c in read_map_payload(src).get("clusters", []):
+        if (c.get("c") == 0 and c.get("label") == "대중교통 시스템 개선"
+                and c.get("size") == 478
+                and any(p.get("id") == "W591077760" for p in c.get("top", []))):
+            return ('  <p class="lede">KRISS 수치는 출처 식별 오류가 확인된 정제 재구축 전 '
+                    '스냅샷입니다. <a href="https://github.com/kimyoungjin06/CiteSage/blob/kriss-chem/docs/KRISS_METHOD_AND_MONITORING.md">'
+                    '방법과 검증 상태</a>를 참고하세요.</p>')
+    return ""
+
+
+def landing_stats(srcs):
+    """Percentages from the same unpruned, citation-weighted data as the maps."""
+    _, sci_total, sci_cross = read_matrix(srcs["scisci"] / "cluster_map.html")
+    kriss, kriss_total, kriss_cross = read_matrix(srcs["kriss"] / "cluster_map.html")
+    chem, phys = "화학·분석", "측정표준·물리"
+    pair = kriss[chem][phys] + kriss[phys][chem]
+    return {
+        "scisci_pct": f"{100 * sci_cross / sci_total:.2f}",
+        "kriss_pct": f"{100 * kriss_cross / kriss_total:.2f}",
+        "kriss_pair_pct": f"{100 * pair / kriss_total:.2f}",
+        "kriss_caveat": kriss_snapshot_caveat(srcs["kriss"] / "cluster_map.html"),
+    }
+
+
 LANDING = """<!doctype html><meta charset="utf-8">
 <title>CiteSage — 인용에 근거한 연구 지도</title>
 <style>
@@ -123,8 +170,10 @@ LANDING = """<!doctype html><meta charset="utf-8">
   공개 산출물입니다. 두 코퍼스를 같은 파이프라인으로 만들었고, 위쪽 헤더에서 서로 전환할 수
   있습니다. 모든 화면은 인터넷 없이도 열리는 정적 페이지입니다.</p>
   <p class="lede">같은 방법으로 만든 두 지도가 서로 다른 구조를 보여줍니다 — 과학학 코퍼스는
-  분야 간 인용이 <b>31%</b>인데, 측정표준 코퍼스는 <b>24%</b>이고 그중 분석화학↔물리 측정표준은
-  3.8%뿐입니다. 각 지도 아래의 흐름 매트릭스에서 확인할 수 있습니다.</p>
+  분야 간 인용이 <b>{scisci_pct}%</b>인데, 측정표준 코퍼스는 <b>{kriss_pct}%</b>입니다.
+  측정표준 코퍼스 전체에서 분석화학↔물리 측정표준 양방향 인용은 <b>{kriss_pair_pct}%</b>입니다.
+  각 코퍼스의 전체 클러스터 간 링크에 집계된 인용 횟수(기타 포함)를 분모로 사용합니다. 각 지도 아래의 흐름 매트릭스에서 확인할 수 있습니다.</p>
+{kriss_caveat}
 {cards}
   <p class="foot">코퍼스는 <b>OpenAlex 공개 서지</b>에서 수집했고, 클러스터 라벨과 서술은
   각 클러스터의 실제 대표 논문에 근거해 LLM이 생성한 것입니다 — 해석은 이 코퍼스 범위
@@ -140,6 +189,8 @@ def main():
     ap.add_argument("--kriss", default=str(ROOT.parent / "1.4.1.2.CiteSage-KRISS" / "artifacts"))
     args = ap.parse_args()
     srcs = {"scisci": Path(args.scisci), "kriss": Path(args.kriss)}
+
+    stats = landing_stats(srcs)
 
     for key, meta in SETS.items():
         out = DOCS / key
@@ -159,7 +210,7 @@ def main():
                      f'    <h2>{meta["title"]}</h2>\n'
                      f'    <p>{meta["blurb"]}</p>\n'
                      f'    <div class="views">{links}</div>\n  </a>')
-    (DOCS / "index.html").write_text(LANDING.format(cards="\n".join(cards)))
+    (DOCS / "index.html").write_text(LANDING.format(cards="\n".join(cards), **stats))
     (DOCS / ".nojekyll").write_text("")   # keep Jekyll from touching the files
     print(f"wrote {DOCS}/index.html + .nojekyll")
 
